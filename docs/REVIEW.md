@@ -1,4 +1,4 @@
-# 项目书架 1.1.4 · 收录核验材料
+# 项目书架 2.0.0 · 收录核验材料
 
 供社区维护者核对安装来源、功能与验证范围。本页为作者材料，不代表市场审核结论。
 
@@ -6,66 +6,59 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 包名 / 版本 | `dsh-project-bookshelf` / `1.1.4` |
-| 固定源码提交 | [`c0761571a8aa3e3fd8c628598ffb36697bda4748`](https://github.com/zhishengplus/dsh-project-bookshelf/tree/c0761571a8aa3e3fd8c628598ffb36697bda4748) |
+| 包名 / 版本 | `dsh-project-bookshelf` / `2.0.0` |
+| 固定源码提交 | [`60571c8428c1dd4af1f54bc3aa69e7f9e3218d7e`](https://github.com/zhishengplus/dsh-project-bookshelf/tree/60571c8428c1dd4af1f54bc3aa69e7f9e3218d7e) |
 | 安装目录 | 仓库根目录 |
-| 预构建发行包 | [dsh-project-bookshelf-1.1.4.tgz](https://github.com/zhishengplus/dsh-project-bookshelf/releases/download/v1.1.4/dsh-project-bookshelf-1.1.4.tgz) |
-| 大小 / SHA-256 | 28,386 字节 / `d0aa5242e4f81d5f54434a1915f21d335fec5b71799de5c6720b4ded10c7ed18` |
-| 宿主声明 | `engines.dsh: >=0.2.2-rc.3 <0.3.0` |
+| 预构建发行包 | `dsh-project-bookshelf-2.0.0.tgz`（发布后附于对应 Release） |
+| 大小 / SHA-256 | 44,713 字节 / `938f9a4866190c0ce37c75c35fcb4cece3633c4e43abd69c685ce593cbc57357` |
+| 宿主声明 | `engines.dsh: ^0.3.0-rc.2` |
 | 许可证 | [MIT](../LICENSE) |
 
-开放插件市场使用上述完整 Git 提交和仓库根目录；发行附件供下载与校验。根目录已含清单、`cordis.patch.yml`、预构建 `client.js` 和 `index.js`，无需用户构建或修改 DSH 安装文件。
+根目录已含清单、`cordis.patch.yml`、预构建 `client.js` 和 `index.js`，无需用户构建或修改 DSH 安装文件。
 
 ## 功能与实现对应
 
 | 能力 | 实现位置 |
 | --- | --- |
-| 使用每位用户自己的项目、会话 | [src/client.jsx](../src/client.jsx) 读取宿主 `useWorkspaces`、`useSessions`；[src/library.mjs](../src/library.mjs) 投影现有记录，不创建演示书目 |
-| 完整书架与原版视图切换 | `sidebar.workspaces`、`ModeButton` 和持久化模式选择，共用宿主数据 |
-| 项目右键菜单 | [src/project-menu.mjs](../src/project-menu.mjs) 捕获右键项目；主封面、快捷书位和目录使用同一菜单目标，支持 Shift+F10 |
-| 重命名与外观设置 | 独立弹窗调用宿主重命名或元数据服务；原版工作区被替换后也能使用 |
-| 文件夹显示 | 复用宿主原生 workspace 菜单的文件管理器动作与可用性；主机不支持时禁用 |
-| 会话行为 | 打开、新建、归档恢复通过 `ctx.uiWorkspace`，会话右键沿用宿主菜单 |
-| 实时工作与待处理 | `useSessionStatus`、`bookActivity` 与 CSS 转圈；支持减少动画 |
-| 添加项目与封面编辑 | [src/project-flow.mjs](../src/project-flow.mjs) 选择支持的桌面或远程流程；新增工作区观察器打开编辑器；系统选择器不是书架挂载的硬性依赖 |
-| 项目移除保留数据 | 仅调用 `ctx.workspaces.delete`，两个入口都再次确认；插件不删除文件或会话 |
-| 安装清单 | [package.json](../package.json) 声明 `dsh.bundle.patch` 和 `dsh.client`，预构建客户端已纳入源码 |
+| 使用用户自己的项目、会话 | [src/client.jsx](../src/client.jsx) 读取宿主 `useWorkspaces`、`useSessions`、`useSessionStatus`；[src/library.mjs](../src/library.mjs) 投影现有记录，不创建演示书目 |
+| 常驻书目与章节目录 | 每个项目一行（小书脊、名称、时间、分类/会话数/归档数）；展开卡片列会话、状态、置顶、归档与更多；[src/shelf.module.css](../src/shelf.module.css) |
+| 封面与装帧 | [src/ProjectCover.tsx](../src/ProjectCover.tsx)；12 种布色与 12 枚印记；[src/icons.tsx](../src/icons.tsx) 自带图标与印记；[src/library.mjs](../src/library.mjs) 的 `coverText` 统一侧栏、封面墙与设置预览的文案 |
+| 项目设置编辑器 | [src/project-appearance.tsx](../src/project-appearance.tsx)，自有弹窗层 [src/Modal.tsx](../src/Modal.tsx)；名称写回工作区标题，封面属性沿用 1.x 本地存储键 |
+| 封面墙 | 分类筛选、搜索、清除筛选、回车进入、右键菜单；[src/client.jsx](../src/client.jsx)、[src/overlays.module.css](../src/overlays.module.css) |
+| 搜索面板 | 项目、会话标题与宿主对话正文索引；`/` 快捷键（不抢输入框/终端/编辑区）、↑↓/Enter/Esc、combobox/listbox 键盘语义 |
+| 项目与会话菜单 | [src/project-menu.mjs](../src/project-menu.mjs) 捕获项目目标并结合宿主权限与原生“在文件夹显示”“归档全部会话”；会话沿用宿主原生菜单与重命名弹窗 |
+| 生命周期 | 置顶（`dsh.project-bookshelf.prefs.v2`）、归档/恢复（宿主状态）、添加项目（系统选择器或内置文件夹浏览器）、移除项目（仅 `ctx.workspaces.delete`） |
+| 实时状态 | `useSessionStatus` + `bookActivity`（进行中/待处理/未读），支持减少动画 |
+| 模式切换 | `sidebar.workspaces` 注册与释放、`ModeButton`、宿主本地存储记住选择 |
+| 安装清单 | [package.json](../package.json) 声明 `dsh.bundle.patch` 与 `dsh.client`，预构建客户端纳入源码 |
 
 ## 验证记录与边界
 
-实测平台为 **Windows / 官方 DSH Web 0.2.2-rc.3**。macOS 和 Linux 未单独实机验证。
+实测平台为 **Windows / DSH 0.3.0-rc.2（隔离 Web Host）+ Edge（Playwright core）+ 虚构项目库**。macOS 和 Linux 未单独实机验证。
 
 | 范围 | 结果 |
 | --- | --- |
-| 1.1.4 逻辑测试 | `npm test`：10 项通过，含菜单权限、目标捕获与原生动作委托 |
-| 构建 | `npm run build` 成功；包内预构建客户端与发布源码、桌面安装代码一致 |
-| 1.1.4 隔离 UI | 主封面、快捷项目、项目目录右键通过；对应项目的重命名持久化、外观设置、Shift+F10、取消移除、确认移除通过；运行时错误 0 |
-| 文件夹动作 | 通过宿主实际菜单获取动作，测试模拟 OS 交接并核对请求路径；没有以此声称跨平台真实打开文件管理器 |
-| 移除保留数据 | 测试文件内容、会话持久化文件哈希不变；另一个工作区保留 |
-| 1.1.3 已有验证 | 会话栏新建按钮、归档切换、未分组归档、编辑器移除确认与取消通过；1.1.4 沿用这些能力 |
-| 数据隔离 | 1.1.2 已验证两组已有数据及一个空配置，各自读取自己的内容；1.1.4 沿用同一数据源 |
-| 添加与缩放 | 1.1.1 已验证原生/远程选择、三个添加入口和四种窗口；后续沿用布局与流程 |
-| 动态状态 | 1.1.2 隔离模拟工作、等待、停止与减少动画；1.1.4 沿用 |
-
-固定 Git 安装和公开附件的回下载校验结果，在对应社区更新请求中提供。
+| 逻辑测试 | `npm test`：17 项通过（书目投影与计数、封面文案、活动/未读、相对时间、归档过滤、置顶、当前会话归属、项目菜单、目录选择回退） |
+| 构建 | `npm run build` 成功；`client.js` 只要求宿主提供的 `react`、`react/jsx-runtime`、`react-dom`，不引用宿主 UI 基础组件包 |
+| 隔离 UI 端到端 | 16 段流程全部通过、运行时零插件错误：详见 [README](../README.md#开发与验证) 的列表；覆盖书架、切换、折叠、搜索、封面墙、菜单、重命名、设置保存、移除确认与单一取消、归档自动视图与恢复、创建项目、移除保留数据、模式往返 |
+| 文件夹浏览器 | 宿主解析为 browse 能力时，目录列表、路径浏览、选用文件夹、创建并命名项目通过 |
+| 移除保留数据 | 删除工作区后项目文件夹仍存在；该项目的会话日志文件哈希不变；移除确认前取消不会改登记 |
+| 外部边界 | 未测试宿主目录选择器的真实系统对话框（测试中以桌面桥 stub 提供路径）；未测试远程浏览器登录与真实市场审核；`/` 在输入框和编辑区中按设计不触发 |
 
 ## 隐私、权限与安装行为
 
-- 发行包仅 13 个文件，没有个人项目、会话数据库、配置凭据或演示种子。
-- 作者侧以 179 项私人标识及凭据/路径模式扫描源码和安装包，命中 0；私人清单、诊断和真实资料不公开。
+- 发行包 13 个文件，没有个人项目、会话数据库、配置凭据或演示种子。
 - 不新增 HTTP 服务端接口或安装期执行脚本；服务端入口为空 `apply()`。
-- 重命名和移除菜单按被点击项目的宿主权限显示；请求仍由宿主验证。文件夹动作沿用宿主能力。
-- 外观在有元数据服务的宿主中随项目保存；其他版本使用当前客户端存储。包没有官方 DSH/React 运行时依赖，UI 由宿主提供。
-- [screenshots.json](../screenshots.json) 声明 6 张仓库内截图。公开图片、动图全为虚构项目；状态动图明确标注模拟。
+- 重命名、移除、文件夹动作按宿主权限与能力显示，请求仍由宿主验证。
+- 封面属性与置顶只保存在浏览器本地存储；不向外部发送数据。
+- [screenshots.json](../screenshots.json) 声明 5 张仓库内截图；全部来自虚构项目与隔离测试库。
 
-## 1.1.4 项目右键菜单
+## 2.0 界面
 
-![虚构项目右键菜单](media/project-menu-1.1.4.png)
+![常驻书架与章节目录](media/shelf.png)
 
-旧版已有的会话与归档入口、编辑器移除确认仍保留：
+![封面墙](media/cover-wall.png)
 
-![会话与归档](media/project-controls-1.1.3.png)
+![对话内容搜索](media/palette.png)
 
-![编辑器移除确认](media/remove-project-1.1.3.png)
-
-[发行页](https://github.com/zhishengplus/dsh-project-bookshelf/releases/tag/v1.1.4) · [操作演示](../README.md#demo) · [更新记录](../CHANGELOG.md)
+[更新记录](../CHANGELOG.md) · [操作说明](../README.md)
