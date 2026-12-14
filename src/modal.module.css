@@ -1,0 +1,55 @@
+/* Shared overlay skeleton. Individual dialogs own their inner layout. */
+.root {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, var(--dsh-frame-overlay-top, 24px)) 24px;
+}
+.root[data-align='top'] {
+  align-items: flex-start;
+  padding-top: max(12vh, 64px);
+}
+
+.mask {
+  position: absolute;
+  inset: var(--dsh-frame-chrome-top, 0px) 0 0;
+  background: var(--dsw-alias-bg-mask-1);
+  backdrop-filter: var(--dsw-mask-blur);
+  animation: bookshelfFade var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);
+}
+
+.dialog {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  width: min(420px, 100%);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--dsw-radius-lg, 16px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: var(--dsw-elevation-prominent, 0 8px 30px #0004);
+  animation: bookshelfDialog var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);
+  outline: none;
+}
+.dialog:focus-visible { outline: none; }
+
+@keyframes bookshelfFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bookshelfDialog {
+  from { opacity: 0; transform: translateY(4px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mask, .dialog { animation: none; }
+}

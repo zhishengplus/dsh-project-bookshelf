@@ -1,7 +1,7 @@
-{
+﻿{
   "meta": {
     "title": "Project Bookshelf",
-    "description": "Replace the workspace with a bookshelf for your existing projects and conversations. Switch back to the original workspace at any time.",
+    "description": "Turn workspaces into a bookshelf with a persistent project index, chapters and status, a cover wall, project/conversation/message search, and a cover editor. Switch to the original workspace at any time.",
     "detail": "docs/DETAIL.md"
   }
 }

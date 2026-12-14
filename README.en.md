@@ -1,59 +1,90 @@
-# Project Bookshelf · 项目书架
+<div align="center">
 
-Recognize a workspace by its cover. Pick a chapter to reopen the conversation where you left off.
+<img src="icon.svg" width="62" alt="Project Bookshelf icon: three books standing on a shelf">
 
-[Download v1.1.5](https://github.com/zhishengplus/dsh-project-bookshelf/releases/latest) · [中文](README.md)
+# Project Bookshelf
 
-![Six fictional workspaces on the collection shelf](docs/media/catalog.png)
+**Bind your workspaces into books; file every conversation as a chapter.**
+
+[中文](README.md) · Version **2.0.0** (DSH ≥ 0.3.0-rc.2) · [MIT](LICENSE)
+
+</div>
+
+![Project Bookshelf: a persistent project index in the sidebar with the current book open as a table of contents](docs/media/shelf.png)
+
+Project Bookshelf replaces DSH's left workspace list with a compact shelf: every project is a book with a spine and a cover motif, and every conversation is a chapter inside it. It adopts your existing projects and conversations on install and never moves or recreates your data.
+
+## What 2.0 changes
+
+The 1.x idea — recognise projects by their covers and resume by chapter — stays. The parts that felt cumbersome were rebuilt:
+
+- **Projects stay in the sidebar.** Each project is a row with a small book, its name, category and conversation count. One click expands its chapters and switches the conversation pane to it; clicking the open book folds it. Pinned projects lead the shelf.
+- **The cover wall is for browsing and binding.** The header opens a wall of full covers with category filtering and search; Enter or click enters the book. Cover stock colours, motifs and title wrapping were reworked.
+- **One search for projects, conversations and message content.** Click search or press `/` to open a command palette. ↑/↓ select, Enter opens, Esc closes. From two characters on it also queries the host's conversation content index when the deployment enables one.
+- **Status lives on the rows.** Conversation rows show relative time, a working spinner, a waiting dot, unread and pinned marks; book rows roll up working and waiting counts; covers carry the same signal.
+- **Common actions are visible.** Every book row has a “…” menu and the cover wall supports right-click: rename, project settings, pin, show in folder, archive all conversations, remove workspace. Conversations keep DSH's native menu (rename, pin, archive, fork, copy ID, …).
+- **The bindery fits one dialog.** Name, 12 bookcloth colours, 12 cover motifs, category tag, project status and unread dot with a live preview. The project name is stored as the DSH workspace title; when the folder name differs it becomes the cover subtitle.
+- **Archive, add and removal stay reliable.** Open a book to view and restore archived conversations. Adding uses the system folder chooser, falling back to the built-in folder browser on remote hosts. Removing only drops the workspace registration; folders and session logs are kept.
+
+## Using it
+
+### The shelf
+
+| Action | Result |
+| --- | --- |
+| Click a project row | Expand it and switch to its latest (or current) conversation |
+| Click the open project row | Fold its chapter card |
+| Click a chapter | Open that conversation (the current one is marked) |
+| “+ New conversation” in the card | Start a blank conversation in that project |
+| Pencil in the card | Open project settings |
+| “Archived N” / “Show N more” | View archived conversations or expand more chapters |
+| “…” at the end of a row, or right-click | Pin/unpin, rename, project settings, show in folder, archive all conversations, remove project |
+| Hover “…” on a conversation, or right-click | DSH native conversation menu |
+
+The four header buttons are: cover wall, search, add project, switch to original workspace. The chosen view is remembered; in the original view the “Bookshelf mode” button beside New conversation brings the shelf back.
+
+### Cover wall and search
+
+![Cover wall](docs/media/cover-wall.png)
+
+![Searching projects, conversations and message content in the palette](docs/media/palette.png)
+
+- Cover wall: filter by category or search names, categories and folders; Enter opens the first match; right-click a cover for the project menu; the “Add project” card binds a new book.
+- Search panel: matches project names, folders, categories, conversation titles and message snippets returned by the host. Snippets are highlighted and labelled with their project and time.
+- `/` works while focus is in the shelf or on a blank page; it never steals keys from inputs, terminals or editors.
+
+![Project settings](docs/media/editor.png)
+
+### Data and compatibility
+
+- **Project name** is stored in the DSH workspace title (written with `ctx.workspaces.rename`).
+- **Cover cloth, motif, category, status and unread preference** live in browser local storage under the 1.x keys `dsh.project-bookshelf.v1.<workspaceId>`, so covers from 1.x carry over.
+- **Pinned projects** are stored in `dsh.project-bookshelf.prefs.v2`.
+- **Archived conversations** and pinned conversations remain owned by DSH; the plugin reads and restores archived rows without storing archive state.
+- Removing a project only calls the DSH workspace delete endpoint: the folder and conversation history are kept.
+- 2.0 drops the runtime dependency on the host UI primitives package (it ships its own icons, dialog layer and CSS) and depends only on the host-provided React and React DOM. It requires DSH **0.3.0-rc.2** or a 0.3-series release; upgrade DSH before installing 2.0 over an older 1.x install.
+
+### Adding a project
+
+The desktop app uses the system folder chooser. On a remote browser or a host without a system chooser, the built-in folder browser opens (path field, breadcrumbs, parent and use-this-folder). After choosing a folder the bindery dialog opens first; the project is only registered and its cover saved when you click Create project, so Cancel leaves nothing half-created. Projects added from another surface such as the original workspace raise “New project setup”, which can be saved or set up later. A DSH sign-in or model notice on an unconfigured host belongs to DSH, not this plugin.
 
 ## Install
 
-With [Open Plugin Market](https://dshopen.org) enabled, search for **Project Bookshelf** in **Plugins → Discover**. Alternatively, enable **Custom Plugin Index** under experimental plugins and add the author's index:
+- Search for **Project Bookshelf** under Plugins → Discover (subject to the market's listed version).
+- Or download a `.tgz` from [Releases](https://github.com/zhishengplus/dsh-project-bookshelf/releases/latest) and install it as a local plugin; CLI users can run `dsh plugin --profile web add <package path>` (`--profile desktop` inside the Desktop built-in command).
+- Local development: `npm ci && npm test && npm run build`, then install the repository root as a local plugin. The prebuilt `client.js` lives at the repository root.
 
-```text
-https://raw.githubusercontent.com/zhishengplus/dsh-project-bookshelf/main/market.json
-```
-
-For the Web CLI:
+## Development and verification
 
 ```sh
-dsh plugin --profile web add https://github.com/zhishengplus/dsh-project-bookshelf/releases/download/v1.1.5/dsh-project-bookshelf-1.1.5.tgz
+npm ci
+npm test        # pure logic tests
+npm run build   # emits client.js from src/ with esbuild
 ```
 
-The complete release is **1.1.5**. Community catalogs may take time to sync; if an older version is offered, use the author index or release tarball above.
+- Unit tests cover shelf projection, activity and relative-time buckets, archive filtering, pinned ordering, current-conversation ownership (including side/subagent ancestry), project-menu permissions and targets, and directory-picker fallback.
+- 16 end-to-end scenarios passed in an isolated Windows DSH **0.3.0-rc.2** Web host with Edge (Playwright core): shelf rendering and pin ordering, switching projects and chapters, folding, `/` search, title search, message-content search, cover-wall filtering and Enter, project menu pin/rename/settings/removal confirmation, a single-cancel removal confirmation inside settings, session menu rename, automatic archive view for an archive-only book returning to conversations after the last restore, creating a project and saving its cover, removal keeping folders and session logs, and original/bookshelf view round-trip. Zero plugin errors on the runtime console.
+- The folder browser was also verified end-to-end against a host whose directory picker resolves to the browse capability.
+- Screenshots use fictional projects and an isolated test library. macOS and Linux were not verified on hardware. Live status (working/needs you) is read from DSH's status table and covered by tests with fixed status data.
 
-## Open the first book
-
-The plugin replaces the workspace browsing area with a bookshelf by default. Your existing projects become books and their conversations become chapters. Select the featured cover to search by folder, alias, category or conversation title. Pick a chapter to reopen it.
-
-The screenshots use fictional projects. Your installed bookshelf reads the project names, conversation titles and messages from your own DSH instance.
-
-Covers, quick switches and the collection show a live spinner and the number of working conversations. Conversation rows update too. Pending confirmations appear separately, and the spinner stops when work ends. System reduced-motion preferences are respected.
-
-![Working, waiting and completed conversations on the shelf](docs/media/activity.gif)
-
-The animation simulates status changes with fictional projects. Installed copies read live DSH session status.
-
-The gray **+** book at the end of the collection adds a project folder. DSH opens its system chooser on desktop or its directory browser in remote environments, then shows the cover editor. Projects added through the original workspace picker open the same editor. The collection resizes with the window and scrolls its books while keeping search and close controls visible.
-
-Select **Original workspace** at the bottom to use the native list. Select **Bookshelf mode** beside New session to return. Both views share the same projects, conversations, pins and archives. Your view preference survives reloads.
-
-![Switching between the bookshelf and the native workspace](docs/media/switch.gif)
-
-![Opening the collection and choosing a different project](docs/media/browse.gif)
-
-The pencil opens a live cover proof with 12 paper colors and 12 printed motifs. The folder name stays on the cover even when you give the workspace a display alias. Press **Ctrl / ⌘ + Enter** to save. Cover alerts may highlight pending requests or unread completions.
-
-Display names are saved through DSH. Cover preferences use host workspace metadata when available and client-local storage on other versions. Verified on the official DSH Web 0.2.2-rc.3 release on Windows. All public images show fictional workspaces in an isolated profile.
-
-[MIT License](LICENSE) · [Report an issue](https://github.com/zhishengplus/dsh-project-bookshelf/issues)
-
-New session sits beside the conversation heading. The cover toolbar opens archived conversations, including ungrouped ones. Removing a project requires confirmation and keeps its folder and conversation history.
-
-For maintainers: [listing verification notes](docs/REVIEW.md) document pinned installation sources, implementation references and test scope.
-
-## Project actions, one right-click away
-
-![Project context menu using fictional project data](docs/media/project-menu-1.1.4.png)
-
-Right-click the main cover, a quick-switch book or a catalog book to rename, edit project settings, reveal its folder or remove its workspace registration. Shift+F10 opens the same menu. Removal asks for confirmation and keeps files and conversation history. Folder availability follows the DSH host.
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)

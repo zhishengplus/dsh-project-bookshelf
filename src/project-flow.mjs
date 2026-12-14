@@ -19,11 +19,23 @@ export function watchNewProjects(source, onAdded) {
   return release
 }
 
-/** The desktop bridge and native RPC return a path; browse hosts explicitly decline native picking. */
-export async function pickProjectDirectory(desktop, remote) {
-  if (desktop) return {kind:'native',path:await desktop.pick()}
-  const result = await remote.pick()
-  if (result.ok) return {kind:'native',path:result.value}
-  if (result.error.code === 'directory-picker/unavailable' && result.error.details?.capability === 'browse') return {kind:'browse'}
-  throw new Error(result.error.message)
+/**
+ * Ask for a project directory through the host's chooser. When no native
+ * chooser exists (a remote web session, for example) the caller opens the
+ * bookshelf's own folder browser instead. A cancelled chooser is not an error.
+ */
+export async function chooseProjectDirectory({ desktop, uiWorkspace } = {}) {
+  try {
+    if (desktop && typeof desktop.pick === 'function') {
+      const path = await desktop.pick()
+      return { kind: 'native', path: path ?? null }
+    }
+    if (uiWorkspace && typeof uiWorkspace.pickDirectory === 'function') {
+      const path = await uiWorkspace.pickDirectory()
+      return { kind: 'native', path: path || null }
+    }
+    return { kind: 'browse' }
+  } catch {
+    return { kind: 'browse' }
+  }
 }

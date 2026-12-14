@@ -1,54 +1,39 @@
 import type { CSSProperties, ReactNode } from 'react'
-import {
-  IconBranchOutlineRegular, IconChecklistOutlineRegular, IconClockOutlineRegular, IconCodeOutlineRegular,
-  IconDatabaseOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular, IconGlobeOutlineRegular,
-  IconGoalOutlineRegular, IconLayersOutlineRegular, IconLightOutlineRegular, IconListPenOutlineRegular,
-  IconUsersOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+import { CoverMotif, coverMotifs } from './icons'
 import css from './ProjectCover.module.css'
 
-/** Each cover stock has a paper color and a matching high-contrast printing ink. */
+/** Each cloth stock pairs a dyed bookcloth with a high-contrast letterpress ink. */
 const STOCK = {
-  blue: ['#b9d4ed', '#173b5a'], violet: ['#d2c4ef', '#49365e'], green: ['#b1d6be', '#224c3c'],
-  amber: ['#ead0a5', '#533924'], red: ['#e6b7b1', '#59332e'], neutral: ['#c7d0c7', '#24332f'],
-  teal: ['#9fd7d6', '#164a50'], rose: ['#eabdd3', '#623249'], ochre: ['#e3ca83', '#513c16'],
-  peach: ['#f1bc9a', '#66391f'], indigo: ['#b7bfdf', '#2c365f'], sage: ['#c9d4a5', '#394921'],
+  blue: ['#c5d9eb', '#1b3f5e'],
+  violet: ['#d8cbef', '#493665'],
+  green: ['#bfdac6', '#214a39'],
+  amber: ['#efd7a8', '#573a1f'],
+  red: ['#ecc1b9', '#5f312a'],
+  neutral: ['#cfd5cf', '#2b3833'],
+  teal: ['#a8dbda', '#154a50'],
+  rose: ['#efc6da', '#653249'],
+  ochre: ['#e8d08a', '#523d19'],
+  peach: ['#f2c5a5', '#68391f'],
+  indigo: ['#bfc7e6', '#2c3764'],
+  sage: ['#cfd8ad', '#394a21'],
 } as const
-const GLYPHS = {
-  folder: IconFolderCloseRegular, code: IconCodeOutlineRegular, checklist: IconChecklistOutlineRegular,
-  layers: IconLayersOutlineRegular, writing: IconListPenOutlineRegular, globe: IconGlobeOutlineRegular,
-  data: IconDatabaseOutlineRegular, team: IconUsersOutlineRegular, goal: IconGoalOutlineRegular,
-  branch: IconBranchOutlineRegular, time: IconClockOutlineRegular, light: IconLightOutlineRegular,
-} as const
+
 export type ProjectColor = keyof typeof STOCK
-export type ProjectIcon = keyof typeof GLYPHS
+export type ProjectIcon = keyof typeof coverMotifs
 export const coverColors = Object.keys(STOCK) as ProjectColor[]
-export const coverIcons = Object.keys(GLYPHS) as ProjectIcon[]
+export const coverIcons = Object.keys(coverMotifs) as ProjectIcon[]
 
 export function coverInk(color?: string): CSSProperties {
   const [cloth, ink] = color && Object.hasOwn(STOCK, color) ? STOCK[color as ProjectColor] : STOCK.neutral
   return { '--cloth': cloth, '--print': ink } as CSSProperties
 }
 
-export function CoverGlyph({ icon, size = 16, expanded = false }: {
-  icon?: string | undefined; size?: number; expanded?: boolean
-}) {
-  const Glyph = icon && Object.hasOwn(GLYPHS, icon) ? GLYPHS[icon as ProjectIcon] : GLYPHS.folder
-  const Mark = Glyph === GLYPHS.folder && expanded ? IconFolderOpenRegular : Glyph
-  return <Mark size={size} aria-hidden="true" />
-}
-
-/** Full-size jackets, catalog thumbnails and motif selectors use the same printing plate. */
-export function CoverPrint({ icon }: { icon?: string | undefined }) {
-  return <span className={css.print} aria-hidden="true" data-cover-print={icon ?? 'folder'}>
-    <span className={css.offset}><CoverGlyph icon={icon} size={64} /></span>
-    <span className={css.plate}><CoverGlyph icon={icon} size={64} /></span>
-  </span>
-}
-
-/** The scaled binding and fore-edge keep quick switches, the directory and motif choices recognizable as books. */
+/** The scaled cloth binding shared by quick switches, lists and motif choices. */
 export function MiniCover({ icon }: { icon?: string | undefined }) {
-  return <span className={css.mini} aria-hidden="true"><CoverPrint icon={icon} /></span>
+  return <span className={css.mini} aria-hidden="true"><span className={css.print} data-cover-print={icon ?? 'folder'}>
+    <span className={css.offset}><CoverMotif icon={icon} size={64} /></span>
+    <span className={css.plate}><CoverMotif icon={icon} size={64} /></span>
+  </span></span>
 }
 
 export function folderTitle(path?: string): string {
@@ -63,17 +48,25 @@ function BookTitle({ name }: { name: string }) {
   </strong>
 }
 
+/**
+ * Full-size letterpress cover. The project name is the title; when the folder
+ * has a different name it rides underneath as the subtitle.
+ */
 export function ProjectCover({ name, folder, color, icon, imprint, caption, signal }: {
-  name: string; folder?: string | undefined; color: string; icon?: string | undefined; imprint: string; caption?: string | undefined; signal?: ReactNode
+  name: string; folder?: string | undefined; color: string; icon?: string | undefined; imprint?: string | undefined; caption?: string | undefined; signal?: ReactNode
 }) {
-  const title = folder || name
-  return <span className={css.cover} style={coverInk(color)} data-project-cover="" data-color={color}>
+  const title = name || folder || ''
+  const subtitle = folder && name && folder.toLocaleLowerCase() !== name.toLocaleLowerCase() ? folder : ''
+  return <span className={css.cover} style={coverInk(color)} data-project-cover="" data-color={color} title={title}>
     <span className={css.spine} aria-hidden="true" />
-    <CoverPrint icon={icon} />
+    <span className={css.print} aria-hidden="true" data-cover-print={icon ?? 'folder'}>
+      <span className={css.offset}><CoverMotif icon={icon} size={64} /></span>
+      <span className={css.plate}><CoverMotif icon={icon} size={64} /></span>
+    </span>
     <span className={css.face}>
       {imprint && <span className={css.imprint}>{imprint}</span>}
       <BookTitle name={title} />
-      {name && name !== title && <span className={css.alias} title={name}>{name}</span>}
+      {subtitle && <span className={css.alias} title={subtitle}>{subtitle}</span>}
       {caption && <span className={css.caption}>{caption}</span>}
     </span>
     <span className={css.paper} aria-hidden="true" />

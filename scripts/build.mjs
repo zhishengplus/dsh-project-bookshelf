@@ -5,7 +5,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const bundle = await build({
   absWorkingDir: root, entryPoints: ['src/client.jsx'], outfile: 'build/client.js',
   bundle: true, format: 'cjs', platform: 'browser', target: 'es2022', jsx: 'automatic',
-  external: ['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives'],
+  external: ['react', 'react/jsx-runtime', 'react-dom'],
   loader: { '.module.css': 'local-css' }, write: false, legalComments: 'none', charset: 'utf8',
 })
 const js = bundle.outputFiles.find(file => file.path.endsWith('.js')).text

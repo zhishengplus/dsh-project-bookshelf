@@ -4,7 +4,7 @@ window.__ModuleLoader__.load({
   meta() { return {} },
   factory(require) {
     const module = { exports: {} };
-    const BOOKSHELF_STYLES = "/* src/ProjectCover.module.css */\n.ProjectCover_cover {\n  display: block;\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  width: 100%;\n  box-sizing: border-box;\n  color: var(--print);\n  background: var(--cloth);\n  text-align: start;\n  border-radius: 3px 8px 8px 3px;\n  container-type: inline-size;\n}\n.ProjectCover_spine {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 8px;\n  z-index: 1;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 53%, var(--cloth)),\n      var(--cloth) 40%,\n      color-mix(in srgb, var(--print) 32%, var(--cloth)) 84%,\n      var(--cloth));\n  border-right: 1px solid color-mix(in srgb, var(--print) 25%, var(--cloth));\n}\n.ProjectCover_paper {\n  display: block;\n  height: 3px;\n  margin-left: 3px;\n  border-top: 1px solid color-mix(in srgb, var(--print) 35%, var(--cloth));\n  background: color-mix(in srgb, var(--cloth) 75%, var(--print));\n}\n.ProjectCover_face {\n  position: relative;\n  min-height: 109px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  box-sizing: border-box;\n  padding: 12px 34% 11px 21px;\n}\n.ProjectCover_title {\n  max-width: 100%;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow-wrap: anywhere;\n  margin: auto 0 2px;\n  padding-top: 8px;\n  font:\n    500 26px/1.12 Georgia,\n    \"Songti SC\",\n    SimSun,\n    serif;\n  letter-spacing: -.035em;\n}\n.ProjectCover_imprint,\n.ProjectCover_caption,\n.ProjectCover_alias {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 11px;\n  line-height: 16px;\n}\n.ProjectCover_alias {\n  margin: 1px 0 3px;\n  font-weight: 500;\n  font-size: 13px;\n}\n.ProjectCover_imprint {\n  padding-bottom: 2px;\n  border-bottom: 1px solid color-mix(in srgb, var(--print) 40%, transparent);\n}\n.ProjectCover_caption {\n  font-variant-numeric: tabular-nums;\n}\n.ProjectCover_print {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  isolation: isolate;\n  color: var(--print);\n}\n.ProjectCover_cover > .ProjectCover_print {\n  left: auto;\n  width: 32%;\n}\n.ProjectCover_mini {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  overflow: hidden;\n  border-radius: 2px 4px 4px 2px;\n  background: var(--cloth);\n  color: var(--print);\n  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--cloth) 65%, var(--print)), 0 1px 2px #0002;\n}\n.ProjectCover_mini::after {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 1px 0;\n  width: 15%;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 44%, var(--cloth)),\n      var(--cloth) 55%,\n      color-mix(in srgb, var(--print) 27%, var(--cloth)));\n}\n.ProjectCover_mini > .ProjectCover_print {\n  inset: 2% 2% 4% 13%;\n}\n.ProjectCover_print::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--print);\n  opacity: .13;\n  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%);\n}\n.ProjectCover_print::after {\n  content: \"\";\n  position: absolute;\n  inset: auto 8% 8% 17%;\n  height: 3%;\n  border-block: 1px solid currentColor;\n  opacity: .40;\n}\n.ProjectCover_plate,\n.ProjectCover_offset {\n  position: absolute;\n  display: grid;\n  place-items: center;\n  inset: 13% 2% 14% 0;\n  transform: rotate(-9deg);\n}\n.ProjectCover_offset {\n  transform: translate(4%, 5%) rotate(-9deg);\n  opacity: .19;\n}\n.ProjectCover_print svg {\n  width: 100%;\n  height: 100%;\n}\n.ProjectCover_signal {\n  position: absolute;\n  top: 4px;\n  inset-inline-end: 4px;\n  background: var(--print);\n  color: var(--cloth);\n  border-radius: 3px;\n  padding: 1px 4px;\n  font-size: 10px;\n  line-height: 15px;\n}\n@container (max-width: 215px) {\n  .ProjectCover_face {\n    padding-inline-start: 15px;\n  }\n  .ProjectCover_title {\n    font-size: 22px;\n  }\n}\n\n/* src/project-appearance.module.css */\n.project_appearance_dialog.project_appearance_dialog {\n  width: min(840px, 100%);\n  max-height: 100%;\n  min-height: 0;\n  padding: 0;\n  gap: 0;\n}\n.project_appearance_dialogHeader,\n.project_appearance_dialogFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 15px 21px;\n}\n.project_appearance_dialogHeader {\n  justify-content: space-between;\n}\n.project_appearance_dialogHeader h2 {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 26px;\n}\n.project_appearance_closeButton {\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-label-secondary);\n  background: transparent;\n  cursor: pointer;\n}\n.project_appearance_dialogForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.project_appearance_workbench {\n  display: grid;\n  grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);\n  min-height: 0;\n  overflow: auto;\n  border-block: 1px solid var(--dsw-alias-border-l2);\n}\n.project_appearance_preview {\n  box-sizing: border-box;\n  min-width: 0;\n  padding: 22px 16px;\n  border-inline-end: 1px solid var(--dsw-alias-border-l2);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_previewEyebrow {\n  display: block;\n  margin-bottom: 15px;\n  font-size: 12px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_proof {\n  border-radius: 3px 8px 8px 3px;\n  box-shadow: 0 3px 0 -1px color-mix(in srgb, var(--print) 42%, var(--cloth)), 0 8px 15px -10px #0009;\n}\n.project_appearance_directory {\n  display: grid;\n  gap: 4px;\n  margin-top: 20px;\n  font-size: 11px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_directory bdi {\n  overflow-wrap: anywhere;\n  color: var(--dsw-alias-label-primary);\n  user-select: text;\n}\n.project_appearance_editor {\n  min-width: 0;\n  padding: 20px 22px;\n}\n.project_appearance_form {\n  display: grid;\n  gap: 14px;\n}\n.project_appearance_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  margin: 0;\n  border: 0;\n}\n.project_appearance_label {\n  padding: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n}\n.project_appearance_field > legend {\n  margin-bottom: 6px;\n}\n.project_appearance_field input {\n  box-sizing: border-box;\n  width: 100%;\n  min-height: 35px;\n  font-size: 13px;\n}\n.project_appearance_swatches {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n.project_appearance_swatch {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 29px;\n  height: 29px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 50%;\n  color: var(--print);\n  background: transparent;\n  cursor: pointer;\n}\n.project_appearance_swatchPaint {\n  position: absolute;\n  inset: 3px;\n  border-radius: 50%;\n  background: var(--cloth);\n  box-shadow: inset 0 0 0 1px #0001;\n}\n.project_appearance_swatch svg {\n  position: relative;\n}\n.project_appearance_swatch[aria-pressed=true] {\n  border-color: var(--dsw-alias-label-primary);\n}\n.project_appearance_icons {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  gap: 5px;\n}\n.project_appearance_iconOption {\n  min-width: 0;\n  display: grid;\n  grid-template-rows: 26px auto;\n  justify-items: center;\n  align-items: center;\n  gap: 2px;\n  padding: 4px 2px 3px;\n  border: 1px solid transparent;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-label-secondary);\n  background: var(--dsw-alias-interactive-bg-hover);\n  cursor: pointer;\n  font: inherit;\n  font-size: 10px;\n}\n.project_appearance_iconOption > span:last-child {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.project_appearance_sample {\n  width: 22px;\n  height: 26px;\n}\n.project_appearance_iconOption[aria-pressed=true],\n.project_appearance_notification[aria-pressed=true],\n.project_appearance_statusOption[aria-pressed=true] {\n  border-color: var(--dsw-alias-state-business-primary);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_advanced {\n  border-block-start: 1px solid var(--dsw-alias-border-l2);\n  padding-top: 9px;\n}\n.project_appearance_advanced summary {\n  color: var(--dsw-alias-label-primary);\n  cursor: pointer;\n  font-size: 12px;\n  line-height: 24px;\n}\n.project_appearance_advanced summary span {\n  color: var(--dsw-alias-label-secondary);\n  margin-inline-start: 9px;\n  font-size: 11px;\n}\n.project_appearance_advanced > fieldset {\n  margin: 9px 0 0;\n}\n.project_appearance_notifications,\n.project_appearance_statusChoices {\n  display: flex;\n  gap: 5px;\n  flex-wrap: wrap;\n}\n.project_appearance_notification,\n.project_appearance_statusOption {\n  min-height: 30px;\n  padding: 3px 8px;\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  color: var(--dsw-alias-label-secondary);\n  border-radius: var(--dsw-radius-sm);\n  border: 1px solid var(--dsw-alias-border-l2);\n  background: transparent;\n}\n.project_appearance_choiceDot:empty {\n  display: none;\n}\n.project_appearance_choiceDot {\n  display: inline-flex;\n}\n.project_appearance_dialogFooter {\n  justify-content: flex-end;\n}\n.project_appearance_removeButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  margin-inline-end: auto;\n  min-height: 32px;\n  padding: 0 10px;\n  border: 1px solid transparent;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-state-error-primary);\n  background: transparent;\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_removeConfirm {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 12px 21px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent);\n}\n.project_appearance_removeConfirm p {\n  margin: 0;\n  margin-inline-end: auto;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_removeActions {\n  display: flex;\n  flex: none;\n  gap: 8px;\n}\n.project_appearance_removeConfirmButton {\n  min-height: 32px;\n  padding: 0 14px;\n  border: 0;\n  border-radius: var(--dsw-radius-md);\n  color: #fff;\n  background: var(--dsw-alias-state-error-primary);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_removeConfirmButton:hover {\n  filter: brightness(1.08);\n}\n.project_appearance_removeConfirmButton:disabled {\n  opacity: .6;\n  cursor: default;\n}\n.project_appearance_error {\n  margin-top: 12px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 12px;\n  overflow-wrap: anywhere;\n}\n.project_appearance_form button:focus-visible,\n.project_appearance_closeButton:focus-visible,\n.project_appearance_advanced summary:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.project_appearance_form button:disabled,\n.project_appearance_closeButton:disabled {\n  cursor: default;\n  opacity: .6;\n}\n@media (hover: hover) {\n  .project_appearance_closeButton:hover,\n  .project_appearance_iconOption:hover,\n  .project_appearance_notification:hover,\n  .project_appearance_statusOption:hover {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_removeButton:hover {\n    background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n  }\n}\n@media (max-width: 670px) {\n  .project_appearance_workbench {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_preview {\n    padding: 12px 17px;\n    display: grid;\n    grid-template-columns: minmax(140px, 1.4fr) minmax(0, 1fr);\n    align-items: center;\n    gap: 6px 14px;\n    border-inline-end: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l2);\n  }\n  .project_appearance_previewEyebrow {\n    grid-column: 2;\n    align-self: end;\n    margin: 0;\n  }\n  .project_appearance_proof {\n    grid-column: 1;\n    grid-row: 1 / 3;\n  }\n  .project_appearance_directory {\n    grid-column: 2;\n    align-self: start;\n    margin: 0;\n    max-height: 74px;\n    overflow: auto;\n  }\n  .project_appearance_editor {\n    padding: 14px 17px;\n  }\n  .project_appearance_dialogHeader,\n  .project_appearance_dialogFooter {\n    padding: 10px 16px;\n  }\n  .project_appearance_removeConfirm {\n    flex-wrap: wrap;\n    padding: 10px 16px;\n  }\n}\n@media (max-width: 420px) {\n  .project_appearance_icons {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n  .project_appearance_editor {\n    padding-inline: 12px;\n  }\n  .project_appearance_preview {\n    grid-template-columns: minmax(130px, 1.5fr) minmax(0, 1fr);\n  }\n}\n\n/* src/shelf.module.css */\n.shelf_shelf {\n  box-sizing: border-box;\n  min-width: 0;\n  max-height: 100cqh;\n  overflow: auto;\n  scrollbar-width: thin;\n  padding: 4px 12px 10px;\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_shelf[data-wide=false] {\n  padding: 8px 0;\n}\n.shelf_shelf button,\n.shelf_catalogInner button,\n.shelf_pathForm button,\n.shelf_returnButton {\n  font: inherit;\n  color: inherit;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n}\n.shelf_toolbar,\n.shelf_switcher,\n.shelf_libraryButton,\n.shelf_resume,\n.shelf_chapterHead,\n.shelf_adjacent button,\n.shelf_catalogInner header,\n.shelf_pathForm header,\n.shelf_folderTools,\n.shelf_folders button,\n.shelf_returnButton {\n  display: flex;\n  align-items: center;\n}\n.shelf_toolbar {\n  gap: 5px;\n  margin: 0 0 12px;\n}\n.shelf_toolbar strong {\n  margin-right: auto;\n  font-size: 13px;\n  font-weight: 500;\n}\n.shelf_toolbar strong {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.shelf_activity,\n.shelf_activity > span,\n.shelf_chapterStatus {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.shelf_activity {\n  flex: none;\n  font: 500 10px/16px system-ui, sans-serif;\n  gap: 7px;\n  white-space: nowrap;\n}\n.shelf_spinner {\n  display: inline-block;\n  flex: none;\n  width: 10px;\n  height: 10px;\n  box-sizing: border-box;\n  border: 1.5px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: shelf_bookshelfWorking .85s linear infinite;\n}\n.shelf_waitingDot {\n  display: inline-block;\n  flex: none;\n  width: 5px;\n  height: 5px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.shelf_quickTitle {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n@keyframes shelf_bookshelfWorking {\n  to {\n    transform: rotate(360deg);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .shelf_spinner {\n    animation: none;\n  }\n}\n.shelf_toolbar button,\n.shelf_switcher > button:not(.shelf_libraryButton),\n.shelf_chapterHead button,\n.shelf_menu,\n.shelf_rail {\n  width: 28px;\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: 5px;\n}\n.shelf_toolbar button:hover,\n.shelf_switcher > button:hover,\n.shelf_chapterHead button:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_archiveToggle[data-active] {\n  color: var(--dsw-alias-state-business-primary);\n  background: color-mix(in srgb, currentColor 14%, transparent);\n}\n.shelf_archiveToggle[data-active]:hover {\n  background: color-mix(in srgb, currentColor 22%, transparent);\n}\n.shelf_volume {\n  position: relative;\n  isolation: isolate;\n  padding-bottom: 5px;\n}\n.shelf_volume::before,\n.shelf_volume::after {\n  content: \"\";\n  position: absolute;\n  border-radius: 3px 8px 8px 3px;\n  inset: 5px 4px 2px 3px;\n  background: color-mix(in srgb, var(--cloth) 62%, var(--print));\n  z-index: -1;\n}\n.shelf_volume::after {\n  inset: 7px 8px 0 5px;\n  z-index: -2;\n  background: color-mix(in srgb, var(--cloth) 33%, var(--print));\n}\n.shelf_jacket {\n  position: relative;\n  overflow: hidden;\n  border-radius: 3px 8px 8px 3px;\n  color: var(--print);\n  background: var(--cloth);\n}\n.shelf_coverButton {\n  display: block;\n  width: 100%;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: 3px 8px 8px 3px;\n  text-align: start;\n}\n.shelf_jacket:has(.shelf_resume) .shelf_coverButton [data-project-cover] {\n  border-bottom-left-radius: 0;\n  border-bottom-right-radius: 0;\n}\n.shelf_coverButton:hover {\n  filter: brightness(1.035);\n}\n.shelf_shelf .shelf_resume {\n  width: 100%;\n  gap: 7px;\n  padding: 7px 12px 8px;\n  color: var(--cloth);\n  background: var(--print);\n  font-size: 11px;\n  text-align: start;\n}\n.shelf_resume strong,\n.shelf_adjacent button > span:last-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_resume strong {\n  font-weight: 500;\n}\n.shelf_resume svg {\n  margin-left: auto;\n  flex: none;\n}\n.shelf_resume > span {\n  opacity: .8;\n  flex: none;\n}\n.shelf_switcher {\n  gap: 2px;\n  margin-top: 8px;\n  min-width: 0;\n}\n.shelf_libraryButton {\n  gap: 5px;\n  padding: 3px;\n  margin-right: auto;\n  font-size: 12px;\n}\n.shelf_libraryButton small,\n.shelf_chapterHead,\n.shelf_switchView,\n.shelf_message,\n.shelf_chapterOpen small {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_libraryButton small {\n  font-size: 10px;\n}\n.shelf_adjacent {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n  margin-top: 5px;\n}\n.shelf_adjacent button {\n  gap: 8px;\n  min-width: 0;\n  padding: 6px 4px;\n  border-radius: 5px;\n  text-align: start;\n  background: transparent;\n  font-size: 12px;\n}\n.shelf_adjacent button:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_miniBook {\n  width: 23px;\n  height: 29px;\n  flex: none;\n}\n.shelf_chapterHead {\n  justify-content: space-between;\n  gap: 4px;\n  font-size: 12px;\n  margin: 9px 0 2px 2px;\n}\n.shelf_chapterHead > button {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterHead > button:hover {\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_chapters {\n  display: grid;\n  gap: 2px;\n}\n.shelf_chapter {\n  position: relative;\n  display: flex;\n  align-items: center;\n  border-radius: 6px;\n  min-width: 0;\n}\n.shelf_chapter:hover,\n.shelf_chapter:focus-within,\n.shelf_chapter[data-current] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_chapterOpen {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n  padding: 9px 5px 9px 9px;\n  text-align: start;\n  font-size: 13px;\n}\n.shelf_chapterOpen > span {\n  flex: 1;\n  min-width: 0;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.shelf_chapterOpen small {\n  font-size: 10px;\n  white-space: nowrap;\n}\n.shelf_chapterActions {\n  display: flex;\n  flex: none;\n  opacity: 0;\n}\n.shelf_chapter:hover .shelf_chapterActions,\n.shelf_chapter:focus-within .shelf_chapterActions {\n  opacity: 1;\n}\n.shelf_chapter[data-current]::before {\n  position: absolute;\n  content: \"\";\n  height: 50%;\n  left: 0;\n  width: 2px;\n  background: var(--dsw-alias-state-business-primary);\n  border-radius: 2px;\n}\n.shelf_shelf .shelf_more {\n  display: block;\n  font-size: 11px;\n  color: var(--dsw-alias-label-secondary);\n  padding: 7px 9px;\n}\n.shelf_shelf .shelf_switchView {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  width: 100%;\n  margin-top: 14px;\n  padding: 8px 3px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  font-size: 11px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_returnButton {\n  flex: none;\n  gap: 5px;\n  min-height: 32px;\n  padding: 5px 7px;\n  border-radius: 6px;\n  font-size: 11px;\n}\n.shelf_returnButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_message {\n  font-size: 12px;\n  line-height: 1.7;\n  padding: 9px;\n  margin: 0;\n}\n.shelf_catalog.shelf_catalog {\n  width: 740px;\n  max-width: 100%;\n  max-height: 100%;\n  min-height: 0;\n  padding: 0;\n  overflow: hidden;\n}\n.shelf_catalogInner {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  overflow: hidden;\n  padding: 22px clamp(14px, 3vw, 30px) 24px;\n}\n.shelf_catalogInner > header,\n.shelf_filters {\n  flex: none;\n}\n.shelf_catalogInner > header > button {\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 6px;\n}\n.shelf_catalogInner > header > button:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_catalogScroll {\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  padding: 5px;\n  margin: -5px;\n}\n.shelf_catalogInner header,\n.shelf_pathForm header {\n  justify-content: space-between;\n}\n.shelf_catalogInner h2,\n.shelf_pathForm h2 {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font:\n    500 23px/1.2 Georgia,\n    \"Songti SC\",\n    SimSun,\n    serif;\n  margin: 0;\n}\n.shelf_catalogInner h2 small {\n  font: 12px/1.3 system-ui, sans-serif;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_filters {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin: 18px 0;\n  flex-wrap: wrap;\n}\n.shelf_filters input,\n.shelf_filters select,\n.shelf_pathForm input {\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 6px;\n  padding: 7px 10px;\n  font: inherit;\n  font-size: 13px;\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.shelf_filters input {\n  flex: 1;\n  min-width: 120px;\n}\n.shelf_grid {\n  display: grid;\n  gap: 13px;\n  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));\n  align-items: start;\n}\n.shelf_grid > .shelf_addBook {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  align-self: stretch;\n  min-height: 112px;\n  padding: 15px 16px 14px 24px;\n  border-radius: 3px 8px 8px 3px;\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 12%, var(--dsw-alias-bg-layer-2));\n  color: var(--dsw-alias-label-secondary);\n  box-shadow: inset 0 -3px 0 #0002, 0 2px 3px #0002;\n  text-align: center;\n}\n.shelf_addBook::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 3px 0;\n  width: 8px;\n  border-right: 1px solid #8884;\n  background:\n    linear-gradient(\n      90deg,\n      #8885,\n      #8881 45%,\n      #8884 85%,\n      #8881);\n  border-radius: 3px 0 0 3px;\n}\n.shelf_addBookMark {\n  font: 300 33px/1 system-ui, sans-serif;\n}\n.shelf_addBook strong {\n  font-size: 13px;\n  font-weight: 500;\n}\n.shelf_addBookHint {\n  font-size: 10px;\n  opacity: .8;\n  line-height: 1.4;\n}\n.shelf_grid > .shelf_addBook:hover {\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_grid > .shelf_coverButton {\n  box-shadow: 0 2px 3px #0002;\n}\n.shelf_grid > .shelf_coverButton[aria-pressed=true] {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 3px;\n}\n.shelf_grid > :only-child {\n  max-width: 310px;\n}\n.shelf_pathDialog.shelf_pathDialog {\n  width: 600px;\n  max-width: 100%;\n  max-height: 100%;\n  min-height: 0;\n  padding: 22px;\n}\n.shelf_pathForm {\n  display: grid;\n  gap: 14px;\n  min-height: 0;\n}\n.shelf_pathForm label {\n  display: grid;\n  gap: 7px;\n  font-size: 12px;\n}\n.shelf_pathForm footer {\n  display: flex;\n  justify-content: flex-end;\n  gap: 10px;\n}\n.shelf_pathForm footer button,\n.shelf_folderTools button {\n  padding: 7px 10px;\n  border-radius: 5px;\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_folders {\n  max-height: 38vh;\n  overflow: auto;\n  display: grid;\n}\n.shelf_folders button {\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n  border-radius: 5px;\n}\n.shelf_folders button:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_folders button span {\n  margin-left: auto;\n}\n.shelf_error {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 12px;\n  overflow-wrap: anywhere;\n}\n.shelf_pathForm button:disabled {\n  opacity: .5;\n  cursor: default;\n}\n.shelf_shelf button:focus-visible,\n.shelf_catalogInner button:focus-visible,\n.shelf_pathForm button:focus-visible,\n.shelf_returnButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: none) {\n  .shelf_chapterActions {\n    opacity: 1;\n  }\n}\n.shelf_pathForm button[data-danger] {\n  color: var(--dsw-alias-state-danger-primary, #ef6868);\n}\n";
+    const BOOKSHELF_STYLES = "/* src/ProjectCover.module.css */\n.ProjectCover_cover {\n  display: block;\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  width: 100%;\n  box-sizing: border-box;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 4%, transparent) 0 1px,\n      transparent 1px 3px),\n    repeating-linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 3%, transparent) 0 1px,\n      transparent 1px 3px);\n  text-align: start;\n  border-radius: 3px 10px 10px 3px;\n  container-type: inline-size;\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--print) 9%, transparent);\n}\n.ProjectCover_spine {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 9px;\n  z-index: 2;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 55%, var(--cloth)),\n      var(--cloth) 42%,\n      color-mix(in srgb, var(--print) 30%, var(--cloth)) 84%,\n      var(--cloth));\n  border-right: 1px solid color-mix(in srgb, var(--print) 24%, var(--cloth));\n}\n.ProjectCover_spine::before,\n.ProjectCover_spine::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  right: 0;\n  height: 2px;\n  background: color-mix(in srgb, var(--print) 34%, var(--cloth));\n  opacity: .55;\n}\n.ProjectCover_spine::before {\n  top: 15%;\n}\n.ProjectCover_spine::after {\n  bottom: 15%;\n}\n.ProjectCover_paper {\n  display: block;\n  height: 3px;\n  margin-left: 3px;\n  border-top: 1px solid color-mix(in srgb, var(--print) 32%, var(--cloth));\n  background: color-mix(in srgb, var(--cloth) 72%, var(--print));\n}\n.ProjectCover_face {\n  position: relative;\n  min-height: 148px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  box-sizing: border-box;\n  padding: 13px 30% 12px 20px;\n}\n.ProjectCover_title {\n  max-width: 100%;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow-wrap: anywhere;\n  margin: auto 0 2px;\n  padding-top: 10px;\n  font-family:\n    \"Iowan Old Style\",\n    \"Palatino Linotype\",\n    \"Songti SC\",\n    STSong,\n    SimSun,\n    Georgia,\n    serif;\n  font-size: 25px;\n  font-weight: 500;\n  line-height: 1.12;\n  letter-spacing: -.015em;\n  text-wrap: balance;\n}\n.ProjectCover_imprint,\n.ProjectCover_caption,\n.ProjectCover_alias {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 11px;\n  line-height: 16px;\n}\n.ProjectCover_imprint {\n  padding-bottom: 3px;\n  border-bottom: 1px solid color-mix(in srgb, var(--print) 42%, transparent);\n  letter-spacing: .02em;\n}\n.ProjectCover_alias {\n  margin: 1px 0 2px;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 17px;\n  opacity: .86;\n}\n.ProjectCover_caption {\n  font-variant-numeric: tabular-nums;\n  opacity: .85;\n}\n.ProjectCover_print {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  isolation: isolate;\n  color: var(--print);\n}\n.ProjectCover_cover > .ProjectCover_print {\n  left: auto;\n  width: 32%;\n}\n.ProjectCover_print::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--print);\n  opacity: .12;\n  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%);\n}\n.ProjectCover_print::after {\n  content: \"\";\n  position: absolute;\n  inset: auto 8% 8% 17%;\n  height: 3%;\n  border-block: 1px solid currentColor;\n  opacity: .4;\n}\n.ProjectCover_plate,\n.ProjectCover_offset {\n  position: absolute;\n  display: grid;\n  place-items: center;\n  inset: 13% 2% 14% 0;\n  transform: rotate(-9deg);\n}\n.ProjectCover_offset {\n  transform: translate(4%, 5%) rotate(-9deg);\n  opacity: .18;\n}\n.ProjectCover_print svg {\n  width: 100%;\n  height: 100%;\n}\n.ProjectCover_mini {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  overflow: hidden;\n  border-radius: 2px 5px 5px 2px;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow:\n    inset 0 0 0 1px color-mix(in srgb, var(--print) 12%, transparent),\n    inset 0 -2px 0 color-mix(in srgb, var(--cloth) 62%, var(--print)),\n    0 1px 2px #0003;\n}\n.ProjectCover_mini::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 2px 0;\n  width: 16%;\n  z-index: 1;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 46%, var(--cloth)),\n      var(--cloth) 55%,\n      color-mix(in srgb, var(--print) 26%, var(--cloth)));\n}\n.ProjectCover_mini > .ProjectCover_print {\n  inset: 6% 8% 10% 24%;\n}\n.ProjectCover_signal {\n  position: absolute;\n  top: 5px;\n  inset-inline-end: 5px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--print);\n  color: var(--cloth);\n  font-size: 10px;\n  line-height: 15px;\n  font-variant-numeric: tabular-nums;\n}\n@container (max-width: 215px) {\n  .ProjectCover_face {\n    min-height: 138px;\n    padding-inline-start: 16px;\n    padding-right: 29%;\n  }\n  .ProjectCover_title {\n    font-size: 21px;\n  }\n}\n\n/* src/modal.module.css */\n.modal_root {\n  pointer-events: auto;\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: max(24px, var(--dsh-frame-overlay-top, 24px)) 24px;\n}\n.modal_root[data-align=top] {\n  align-items: flex-start;\n  padding-top: max(12vh, 64px);\n}\n.modal_mask {\n  position: absolute;\n  inset: var(--dsh-frame-chrome-top, 0px) 0 0;\n  background: var(--dsw-alias-bg-mask-1);\n  backdrop-filter: var(--dsw-mask-blur);\n  animation: modal_bookshelfFade var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n}\n.modal_dialog {\n  box-sizing: border-box;\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  max-height: 100%;\n  width: min(420px, 100%);\n  overflow: hidden;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 30px #0004);\n  animation: modal_bookshelfDialog var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n  outline: none;\n}\n.modal_dialog:focus-visible {\n  outline: none;\n}\n@keyframes modal_bookshelfFade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@keyframes modal_bookshelfDialog {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(.985);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .modal_mask,\n  .modal_dialog {\n    animation: none;\n  }\n}\n\n/* src/project-appearance.module.css */\n.project_appearance_dialog {\n  width: min(880px, 100%);\n}\n.project_appearance_dialogForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.project_appearance_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 18px 22px 12px;\n}\n.project_appearance_dialogHeader h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n}\n.project_appearance_closeButton {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.project_appearance_workbench {\n  display: grid;\n  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);\n  min-height: 0;\n  overflow: auto;\n  border-block: 1px solid var(--dsw-alias-border-l2);\n}\n.project_appearance_preview {\n  box-sizing: border-box;\n  min-width: 0;\n  padding: 20px 18px;\n  border-inline-end: 1px solid var(--dsw-alias-border-l2);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_previewEyebrow {\n  display: block;\n  margin-bottom: 14px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_proof {\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 4px 0 -1px color-mix(in srgb, var(--print) 36%, var(--cloth)), 0 12px 22px -14px #0009;\n}\n.project_appearance_directory {\n  display: grid;\n  gap: 3px;\n  margin-top: 20px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_folderName {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 500;\n  user-select: text;\n}\n.project_appearance_folderPath {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n  user-select: text;\n}\n.project_appearance_editor {\n  min-width: 0;\n  padding: 18px 22px;\n}\n.project_appearance_form {\n  display: grid;\n  gap: 14px;\n}\n.project_appearance_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  margin: 0;\n  border: 0;\n}\n.project_appearance_label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n}\n.project_appearance_field > legend {\n  margin-bottom: 6px;\n  padding: 0;\n}\n.project_appearance_legendValue {\n  color: var(--dsw-alias-label-tertiary);\n  font-weight: 400;\n}\n.project_appearance_input {\n  box-sizing: border-box;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  outline: none;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n}\n.project_appearance_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.project_appearance_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n  cursor: default;\n}\n.project_appearance_nameRow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.project_appearance_nameRow .project_appearance_input {\n  flex: 1;\n  min-width: 0;\n}\n.project_appearance_textButton {\n  flex: none;\n  height: 28px;\n  padding: 0 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-xs);\n  background: transparent;\n  color: var(--dsw-alias-link, var(--dsw-alias-state-business-primary));\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_swatches {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n.project_appearance_swatch {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--print);\n  cursor: pointer;\n}\n.project_appearance_swatchPaint {\n  position: absolute;\n  inset: 4px;\n  border-radius: 50%;\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow: inset 0 0 0 1px #0001;\n}\n.project_appearance_swatch svg {\n  position: relative;\n}\n.project_appearance_swatch[aria-pressed=true] {\n  border-color: var(--dsw-alias-label-primary);\n}\n.project_appearance_icons {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  gap: 5px;\n}\n.project_appearance_iconOption {\n  min-width: 0;\n  display: grid;\n  grid-template-rows: 30px auto;\n  justify-items: center;\n  align-items: center;\n  gap: 2px;\n  padding: 4px 2px 3px;\n  border: 1px solid transparent;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 16px;\n  cursor: pointer;\n}\n.project_appearance_iconOption > span:last-child {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.project_appearance_iconOption[aria-pressed=true] {\n  border-color: var(--dsw-alias-state-business-primary);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_sample {\n  width: 24px;\n  height: 30px;\n}\n.project_appearance_categoryChips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.project_appearance_categoryChip {\n  height: 24px;\n  padding: 0 9px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 22px;\n  cursor: pointer;\n}\n.project_appearance_categoryChip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_compactRow {\n  display: grid;\n  grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr);\n  gap: 16px;\n  align-items: start;\n}\n.project_appearance_segmented {\n  display: flex;\n  gap: 2px;\n  padding: 2px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_segment {\n  flex: 1;\n  min-width: 0;\n  height: 26px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: calc(var(--dsw-radius-sm) - 2px);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_segment[aria-pressed=true] {\n  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchRow {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  min-height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n.project_appearance_switchText {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchTrack {\n  position: relative;\n  flex: none;\n  margin-inline-start: auto;\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n  background: var(--dsw-alias-border-l2);\n  transition: background-color var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchThumb {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-switch-thumb, #fff);\n  box-shadow: 0 1px 2px #0003;\n  transition: transform var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchTrack {\n  background: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchThumb {\n  transform: translateX(14px);\n}\n.project_appearance_error {\n  margin-top: 12px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 12px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n.project_appearance_dialogFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.project_appearance_removeButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  margin-inline-end: auto;\n  padding: 0 10px;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_outlineButton,\n.project_appearance_primaryButton,\n.project_appearance_removeConfirmButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.project_appearance_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.project_appearance_removeConfirmButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.project_appearance_removeConfirm {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 12px 22px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent);\n}\n.project_appearance_removeConfirm p {\n  margin: 0;\n  margin-inline-end: auto;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_removeActions {\n  display: flex;\n  flex: none;\n  gap: 8px;\n}\n.project_appearance_form button:disabled,\n.project_appearance_closeButton:disabled,\n.project_appearance_switchRow:disabled,\n.project_appearance_textButton:disabled {\n  cursor: default;\n  opacity: .5;\n}\n.project_appearance_form button:focus-visible,\n.project_appearance_closeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.project_appearance_input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .project_appearance_closeButton:hover,\n  .project_appearance_textButton:hover,\n  .project_appearance_iconOption:hover,\n  .project_appearance_segment:hover:not([aria-pressed=true]),\n  .project_appearance_categoryChip:hover {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_iconOption[aria-pressed=true]:hover {\n    background: transparent;\n  }\n  .project_appearance_outlineButton:hover:not(:disabled) {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_primaryButton:hover:not(:disabled) {\n    background: var(--dsw-alias-button-primary-hover);\n  }\n  .project_appearance_removeButton:hover:not(:disabled) {\n    background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n  }\n  .project_appearance_removeConfirmButton:hover:not(:disabled) {\n    filter: brightness(1.08);\n  }\n}\n@media (max-width: 680px) {\n  .project_appearance_workbench {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_preview {\n    display: grid;\n    grid-template-columns: minmax(140px, 1.4fr) minmax(0, 1fr);\n    align-items: center;\n    gap: 6px 14px;\n    padding: 12px 17px;\n    border-inline-end: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l2);\n  }\n  .project_appearance_previewEyebrow {\n    grid-column: 2;\n    align-self: end;\n    margin: 0;\n  }\n  .project_appearance_proof {\n    grid-column: 1;\n    grid-row: 1 / 3;\n  }\n  .project_appearance_directory {\n    grid-column: 2;\n    align-self: start;\n    margin: 0;\n    max-height: 74px;\n    overflow: auto;\n  }\n  .project_appearance_editor {\n    padding: 14px 17px;\n  }\n  .project_appearance_dialogHeader,\n  .project_appearance_dialogFooter {\n    padding: 10px 16px;\n  }\n  .project_appearance_removeConfirm {\n    flex-wrap: wrap;\n    padding: 10px 16px;\n  }\n}\n@media (max-width: 560px) {\n  .project_appearance_icons {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n  .project_appearance_compactRow {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_editor {\n    padding-inline: 12px;\n  }\n  .project_appearance_preview {\n    grid-template-columns: minmax(130px, 1.5fr) minmax(0, 1fr);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .project_appearance_switchTrack,\n  .project_appearance_switchThumb {\n    transition: none;\n  }\n}\n\n/* src/shelf.module.css */\n.shelf_shelf {\n  box-sizing: border-box;\n  min-width: 0;\n  flex: none;\n  max-height: 100cqh;\n  display: flex;\n  flex-direction: column;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_shelf button {\n  font: inherit;\n  color: inherit;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n}\n.shelf_shelf button:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.shelf_header {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  height: 36px;\n  padding-inline: 8px 2px;\n  margin-bottom: 2px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_heading {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n}\n.shelf_headingLabel {\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-tertiary);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.shelf_heading .shelf_activity {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_heading .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_headerActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_iconButton {\n  width: 28px;\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_iconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  padding: 0 8px 14px;\n}\n@container scroll-state(scrollable: bottom) {\n  .shelf_scroll {\n    overflow-y: hidden;\n  }\n}\n.shelf_shelf[data-wide=false] {\n  align-items: center;\n  gap: 4px;\n  padding: 2px 0;\n}\n.shelf_shelf[data-wide=false] .shelf_railButton {\n  width: 36px;\n  height: 36px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_shelf[data-wide=false] .shelf_railButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_activity {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  line-height: 16px;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.shelf_activityItem {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.shelf_spinner {\n  display: inline-block;\n  flex: none;\n  width: 10px;\n  height: 10px;\n  box-sizing: border-box;\n  border: 1.5px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: shelf_bookshelfSpin .85s linear infinite;\n}\n.shelf_waitingDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.shelf_unreadDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_signalDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n@keyframes shelf_bookshelfSpin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shelf_bookSection {\n  position: relative;\n  min-width: 0;\n}\n.shelf_bookSection + .shelf_bookSection {\n  margin-top: 2px;\n}\n.shelf_bookRow {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-md);\n}\n.shelf_bookSection[data-current] .shelf_bookRow::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 11px;\n  bottom: 11px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n  z-index: 1;\n}\n.shelf_bookToggle {\n  flex: 1;\n  min-width: 0;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 6px 4px 6px 6px;\n  border-radius: var(--dsw-radius-md);\n  text-align: start;\n}\n.shelf_bookToggle:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_bookSection[data-expanded] .shelf_bookToggle {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_miniSlot {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.shelf_bookText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.shelf_bookLine {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.shelf_bookName {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13.5px;\n  line-height: 19px;\n  font-weight: 500;\n}\n.shelf_bookTime {\n  flex: none;\n  margin-inline-end: 1px;\n  font-size: 12px;\n  line-height: 19px;\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_bookMeta {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 16px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activity {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_pinMark {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 20px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n}\n.shelf_chevron {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 20px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n  transition: transform 150ms var(--ds-ease-in-out, ease);\n}\n.shelf_chevron[data-open] {\n  transform: rotate(90deg);\n}\n.shelf_bookMenu {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  margin-inline-start: -6px;\n  margin-inline-end: 1px;\n  opacity: .62;\n}\n.shelf_bookToggle:hover + .shelf_bookMenu,\n.shelf_bookSection[data-expanded] .shelf_bookMenu,\n.shelf_bookMenu:focus-within {\n  opacity: 1;\n}\n.shelf_bookBody {\n  margin: 4px 0 8px;\n  padding: 8px 4px 6px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: var(--dsw-radius-md);\n  background: color-mix(in srgb, var(--cloth) 7%, var(--dsw-alias-bg-layer-1));\n}\n.shelf_tocHead {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 0 4px 4px 8px;\n}\n.shelf_tocTitle {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocActions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_tocTextButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 7px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocTextButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_tocIconButton {\n  width: 26px;\n  height: 26px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocIconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_chapters {\n  display: grid;\n  gap: 1px;\n}\n.shelf_chapter {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-sm);\n}\n.shelf_chapter:hover,\n.shelf_chapter:focus-within,\n.shelf_chapter[data-current] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_chapterOpen {\n  flex: 1;\n  min-width: 0;\n  min-height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 2px 6px 9px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_chapterTitle {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_chapter[data-current] .shelf_chapterTitle {\n  font-weight: 500;\n}\n.shelf_chapter[data-current]::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 7px;\n  bottom: 7px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_chapter[data-archived] .shelf_chapterTitle {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterState {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_chapterTime {\n  font-size: 12px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  margin-inline-end: 1px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 2px;\n  min-width: 18px;\n  padding-inline-end: 2px;\n  opacity: .55;\n}\n.shelf_chapter:hover .shelf_chapterActions,\n.shelf_chapter:focus-within .shelf_chapterActions {\n  opacity: 1;\n}\n.shelf_rowIconButton {\n  width: 24px;\n  height: 24px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_rowIconButton:hover {\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_rowError {\n  position: absolute;\n  inset-inline-start: 8px;\n  bottom: 1px;\n  z-index: 1;\n  max-width: calc(100% - 16px);\n  padding: 0 4px;\n  border-radius: var(--dsw-radius-xs);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n  line-height: 12px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_bookFoot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 4px 4px 0;\n}\n.shelf_footButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_footButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_footButton[aria-pressed=true] {\n  color: var(--dsw-alias-label-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n}\n.shelf_message {\n  margin: 0;\n  padding: 4px 9px 6px;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_empty {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 18px 8px;\n}\n.shelf_emptyAction {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 30px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.shelf_emptyAction:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_error {\n  margin: 8px 6px 0;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.shelf_modeButton {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 32px;\n  padding: 5px 8px;\n  border: 0;\n  border-radius: var(--dsw-radius-md);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 17px;\n  cursor: pointer;\n}\n.shelf_modeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_modeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: none) {\n  .shelf_bookMenu {\n    opacity: 1;\n  }\n  .shelf_chapterActions {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .shelf_spinner {\n    animation: none;\n  }\n  .shelf_chevron {\n    transition: none;\n  }\n}\n\n/* src/overlays.module.css */\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button {\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:focus-visible,\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:disabled {\n  cursor: default;\n  opacity: .45;\n}\n.overlays_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 18px 22px 12px;\n}\n.overlays_dialogHeader h2 {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_dialogHeader h2 small {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_closeButton {\n  flex: none;\n  width: 30px;\n  height: 30px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_closeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogDialog {\n  width: min(860px, 100%);\n  max-height: min(820px, 100%);\n}\n.overlays_catalogTools {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 0 22px 14px;\n}\n.overlays_searchBox {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox:focus-within {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_searchBox input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n}\n.overlays_searchBox input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox input::-webkit-search-cancel-button,\n.overlays_searchBox input::-webkit-search-decoration,\n.overlays_paletteInput::-webkit-search-cancel-button,\n.overlays_paletteInput::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.overlays_clearSearch {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.overlays_clearSearch:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_chipRow {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.overlays_chip {\n  height: 26px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 24px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_chip:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_chip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogScroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 6px 22px 24px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  scrollbar-width: thin;\n}\n.overlays_coverGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));\n  gap: 18px 16px;\n  align-items: start;\n  padding-top: 16px;\n}\n.overlays_coverItem {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 6px 14px -10px #0008, 0 2px 3px #0003;\n  text-align: start;\n  transition: transform 140ms var(--ds-ease-in-out, ease), box-shadow 140ms var(--ds-ease-in-out, ease);\n}\n.overlays_coverItem:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 12px 22px -12px #0009, 0 3px 5px #0003;\n}\n.overlays_coverItem[data-current] {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 3px;\n}\n.overlays_addBook {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  min-height: 149px;\n  padding: 14px 12px;\n  border: 1px dashed var(--dsw-alias-border-l3);\n  border-radius: 3px 10px 10px 3px;\n  color: var(--dsw-alias-label-secondary);\n  text-align: center;\n  cursor: pointer;\n}\n.overlays_addBook:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_addBookMark {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 12%, transparent);\n  margin-bottom: 2px;\n}\n.overlays_addBook strong {\n  font-size: 13px;\n  font-weight: 500;\n}\n.overlays_addBookHint {\n  font-size: 12px;\n  line-height: 1.5;\n  opacity: .8;\n}\n.overlays_empty {\n  margin: 0;\n  padding: 28px 10px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_catalogEmpty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  padding: 34px 10px;\n}\n.overlays_catalogEmpty .overlays_empty {\n  padding: 0;\n}\n.overlays_clearFilters {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 12px;\n  border: 0.5px solid var(--dsw-alias-border-l3);\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  cursor: pointer;\n}\n.overlays_clearFilters:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteDialog {\n  width: min(640px, 100%);\n  max-height: min(640px, 100%);\n}\n.overlays_paletteInputRow {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 14px 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteInput {\n  flex: 1;\n  min-width: 0;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 15px;\n  line-height: 22px;\n}\n.overlays_paletteInput::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteClose {\n  flex: none;\n  width: 28px;\n  height: 28px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_paletteClose:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteResults {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 8px;\n  scrollbar-width: thin;\n}\n.overlays_paletteSection + .overlays_paletteSection {\n  margin-top: 6px;\n}\n.overlays_paletteSectionTitle {\n  padding: 8px 10px 4px;\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteRow {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 7px 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  cursor: pointer;\n}\n.overlays_paletteRow[data-active] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_resultMini {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.overlays_resultText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.overlays_resultTitle {\n  font-size: 13px;\n  line-height: 19px;\n  color: var(--dsw-alias-label-primary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultMeta {\n  font-size: 12px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-tertiary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultSnippet {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_paletteNote {\n  padding: 6px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteEmpty {\n  margin: 0;\n  padding: 28px 12px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 14px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n.overlays_paletteHint {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteGallery {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  padding: 0 8px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  color: var(--dsw-alias-label-secondary);\n  white-space: nowrap;\n}\n.overlays_paletteGallery:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_mark {\n  padding: 0 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent);\n  color: inherit;\n}\n.overlays_folderDialog {\n  width: min(620px, 100%);\n  max-height: min(720px, 100%);\n}\n.overlays_folderForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_folderPath {\n  display: grid;\n  gap: 6px;\n  padding: 0 22px 12px;\n}\n.overlays_fieldLabel {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathRow {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.overlays_pathButton {\n  flex: none;\n  width: 32px;\n  height: 32px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_input {\n  box-sizing: border-box;\n  flex: 1;\n  min-width: 0;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  outline: none;\n}\n.overlays_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n}\n.overlays_crumbs {\n  flex: none;\n  display: flex;\n  flex-wrap: nowrap;\n  gap: 2px;\n  overflow-x: auto;\n  padding: 0 22px 10px;\n  scrollbar-width: thin;\n}\n.overlays_crumb {\n  flex: none;\n  max-width: 180px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-xs);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_crumb:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_folderList {\n  flex: 1;\n  min-height: 90px;\n  max-height: 40vh;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 4px 12px;\n  border-block: 1px solid var(--dsw-alias-border-l1);\n  scrollbar-width: thin;\n}\n.overlays_folderRow {\n  width: 100%;\n  height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  cursor: pointer;\n}\n.overlays_folderRow:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_folderRow span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_folderRow svg:last-child {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_folderRow svg:first-child {\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_folderEmpty {\n  margin: 0;\n  padding: 22px 10px;\n  text-align: center;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_error {\n  margin: 0 22px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_smallDialog {\n  width: min(420px, 100%);\n}\n.overlays_smallForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_smallBody {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0 22px;\n}\n.overlays_confirmText {\n  margin: 0;\n  font-size: 14px;\n  line-height: 22px;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_note {\n  margin: 0;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n.overlays_dialogFooter {\n  flex: none;\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.overlays_outlineButton,\n.overlays_primaryButton,\n.overlays_dangerButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font-size: 13px;\n  line-height: 20px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.overlays_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.overlays_dangerButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.overlays_dangerButton:hover:not(:disabled) {\n  filter: brightness(1.08);\n}\n.overlays_outlineButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_primaryButton:hover:not(:disabled) {\n  background: var(--dsw-alias-button-primary-hover);\n}\n@media (max-width: 560px) {\n  .overlays_dialogHeader {\n    padding: 14px 16px 10px;\n  }\n  .overlays_catalogTools {\n    padding: 0 16px 12px;\n  }\n  .overlays_catalogScroll {\n    padding: 4px 16px 18px;\n  }\n  .overlays_coverGrid {\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    gap: 14px 12px;\n  }\n  .overlays_folderPath {\n    padding: 0 16px 10px;\n  }\n  .overlays_crumbs {\n    padding: 0 16px 8px;\n  }\n  .overlays_error {\n    margin: 0 16px 8px;\n  }\n  .overlays_dialogFooter {\n    padding: 12px 16px;\n  }\n  .overlays_smallBody {\n    padding: 0 16px;\n  }\n  .overlays_paletteHint {\n    display: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .overlays_coverItem {\n    transition: none;\n  }\n}\n";
     var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -30,11 +30,164 @@ __export(client_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var import_react2 = require("react");
-var import_dsh_client_ui_primitives3 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react3 = require("react");
 
-// src/ProjectCover.tsx
-var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
+// src/icons.tsx
+var import_jsx_runtime = require("react/jsx-runtime");
+function Icon({ size = 16, children, ...rest }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.6",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      focusable: "false",
+      ...rest,
+      children
+    }
+  );
+}
+var IconSearch = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "11", cy: "11", r: "7" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M16.5 16.5 21 21" })
+] });
+var IconPlus = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 5v14M5 12h14" }) });
+var IconFolder = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" }) });
+var IconFolderPlus = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 11v5M9.5 13.5h5" })
+] });
+var IconGallery = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "4.5", width: "7", height: "6.5", rx: "1.4" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "13", y: "4.5", width: "7", height: "6.5", rx: "1.4" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "13", width: "7", height: "6.5", rx: "1.4" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "13", y: "13", width: "7", height: "6.5", rx: "1.4" })
+] });
+var IconBooks = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "5", width: "4", height: "14", rx: "1" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "10", y: "3.5", width: "4.5", height: "15.5", rx: "1" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "16.5", y: "6.5", width: "3.5", height: "12.5", rx: "1" })
+] });
+var IconClose = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M6 6l12 12M18 6 6 18" }) });
+var IconChevron = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m9 5.5 6.5 6.5L9 18.5" }) });
+var IconPen = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4.5 19.5 8.4 18.6 19 8a2.1 2.1 0 0 0-3-3L5.4 15.6 4.5 19.5z" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m14.2 6.8 3 3" })
+] });
+var IconArchive = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "4.5", width: "16", height: "4", rx: "1" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5.5 8.5v9.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M10 12.5h4" })
+] });
+var IconUnarchive = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "4", y: "4.5", width: "16", height: "4", rx: "1" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5.5 8.5v9.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 16.5v-6M9.4 12.9 12 10.4l2.6 2.5" })
+] });
+var IconTrash = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M10.5 11v5M13.5 11v5" })
+] });
+var IconNewChat = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 4.5H7a2.5 2.5 0 0 0-2.5 2.5v9A2.5 2.5 0 0 0 7 18.5h10a2.5 2.5 0 0 0 2.5-2.5v-4.5" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M17.5 3.8v7M14 7.3h7" })
+] });
+var IconPin = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9.2 4h5.6l1 6.2 3 2.8v1H5.2v-1l3-2.8z" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 14v6" })
+] });
+var IconPinOff = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9.2 4h5.6l1 6.2 3 2.8v1H5.2v-1l3-2.8z" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 14v6M4 4l16 16" })
+] });
+var IconPanel = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "3.5", y: "4.5", width: "17", height: "15", rx: "2.5" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9.5 4.5v15" })
+] });
+var IconCheck = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m5 12.5 4.5 4.5L19 7.5" }) });
+var IconArrowLeft = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M19 12H5m6-6-6 6 6 6" }) });
+var Motif = ({ size = 16, children, ...rest }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+  "svg",
+  {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.55",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+    focusable: "false",
+    ...rest,
+    children
+  }
+);
+var FolderMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Motif, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 7.2a2.2 2.2 0 0 1 2.2-2.2h3.8l2 2h6.8a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z" }) });
+var CodeMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Motif, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14" }) });
+var ChecklistMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", { x: "5", y: "4", width: "14", height: "16", rx: "2" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m8 9 1.4 1.4L11.6 8.2M8 15l1.4 1.4 2.2-2.2M14 9.5h2.5M14 15.5h2.5" })
+] });
+var LayersMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Motif, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 4 20 8l-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4" }) });
+var WritingMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5 19l2.3-6L17 4.2l2.8 2.8L10.2 16.7 5 19z" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m14.3 7 2.7 2.7M5 19h14" })
+] });
+var GlobeMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "8" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", { cx: "12", cy: "12", rx: "3.4", ry: "8" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M4 12h16" })
+] });
+var DataMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", { cx: "12", cy: "6", rx: "6.8", ry: "2.8" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M5.2 6v6c0 1.5 3 2.8 6.8 2.8s6.8-1.3 6.8-2.8V6M5.2 12v6c0 1.5 3 2.8 6.8 2.8s6.8-1.3 6.8-2.8v-6" })
+] });
+var TeamMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "9", cy: "8.5", r: "2.7" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "16.5", cy: "9.5", r: "2.1" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.8 19c.4-3.2 2.4-5 5.2-5s4.8 1.8 5.2 5M14.2 14.6c2.8-.4 5 1.2 5.6 4.4" })
+] });
+var GoalMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "7.8" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "4.2" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "1", fill: "currentColor", stroke: "none" })
+] });
+var BranchMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "6", cy: "6", r: "2" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "6", cy: "18", r: "2" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "18", cy: "8", r: "2" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M6 8v8M18 10c0 4-4 4.4-7 4.4H6" })
+] });
+var TimeMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Motif, { ...props, children: [
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "8" }),
+  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M12 7.4V12l3.2 2" })
+] });
+var LightMotif = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Motif, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M9 17.6h6M10.2 20.5h3.6M8.4 15.2a6 6 0 1 1 7.2 0c-.8.7-1.2 1.5-1.2 2.4h-4.8c0-.9-.4-1.7-1.2-2.4z" }) });
+var coverMotifs = {
+  folder: FolderMotif,
+  code: CodeMotif,
+  checklist: ChecklistMotif,
+  layers: LayersMotif,
+  writing: WritingMotif,
+  globe: GlobeMotif,
+  data: DataMotif,
+  team: TeamMotif,
+  goal: GoalMotif,
+  branch: BranchMotif,
+  time: TimeMotif,
+  light: LightMotif
+};
+function CoverMotif({ icon, ...rest }) {
+  const Glyph = icon && Object.prototype.hasOwnProperty.call(coverMotifs, icon) ? coverMotifs[icon] : coverMotifs.folder;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Glyph, { ...rest });
+}
 
 // src/ProjectCover.module.css
 var ProjectCover_default = {
@@ -47,118 +200,264 @@ var ProjectCover_default = {
   caption: "ProjectCover_caption",
   alias: "ProjectCover_alias",
   print: "ProjectCover_print",
-  mini: "ProjectCover_mini",
   plate: "ProjectCover_plate",
   offset: "ProjectCover_offset",
+  mini: "ProjectCover_mini",
   signal: "ProjectCover_signal"
 };
 
 // src/ProjectCover.tsx
-var import_jsx_runtime = require("react/jsx-runtime");
+var import_jsx_runtime2 = require("react/jsx-runtime");
 var STOCK = {
-  blue: ["#b9d4ed", "#173b5a"],
-  violet: ["#d2c4ef", "#49365e"],
-  green: ["#b1d6be", "#224c3c"],
-  amber: ["#ead0a5", "#533924"],
-  red: ["#e6b7b1", "#59332e"],
-  neutral: ["#c7d0c7", "#24332f"],
-  teal: ["#9fd7d6", "#164a50"],
-  rose: ["#eabdd3", "#623249"],
-  ochre: ["#e3ca83", "#513c16"],
-  peach: ["#f1bc9a", "#66391f"],
-  indigo: ["#b7bfdf", "#2c365f"],
-  sage: ["#c9d4a5", "#394921"]
-};
-var GLYPHS = {
-  folder: import_dsh_client_ui_primitives.IconFolderCloseRegular,
-  code: import_dsh_client_ui_primitives.IconCodeOutlineRegular,
-  checklist: import_dsh_client_ui_primitives.IconChecklistOutlineRegular,
-  layers: import_dsh_client_ui_primitives.IconLayersOutlineRegular,
-  writing: import_dsh_client_ui_primitives.IconListPenOutlineRegular,
-  globe: import_dsh_client_ui_primitives.IconGlobeOutlineRegular,
-  data: import_dsh_client_ui_primitives.IconDatabaseOutlineRegular,
-  team: import_dsh_client_ui_primitives.IconUsersOutlineRegular,
-  goal: import_dsh_client_ui_primitives.IconGoalOutlineRegular,
-  branch: import_dsh_client_ui_primitives.IconBranchOutlineRegular,
-  time: import_dsh_client_ui_primitives.IconClockOutlineRegular,
-  light: import_dsh_client_ui_primitives.IconLightOutlineRegular
+  blue: ["#c5d9eb", "#1b3f5e"],
+  violet: ["#d8cbef", "#493665"],
+  green: ["#bfdac6", "#214a39"],
+  amber: ["#efd7a8", "#573a1f"],
+  red: ["#ecc1b9", "#5f312a"],
+  neutral: ["#cfd5cf", "#2b3833"],
+  teal: ["#a8dbda", "#154a50"],
+  rose: ["#efc6da", "#653249"],
+  ochre: ["#e8d08a", "#523d19"],
+  peach: ["#f2c5a5", "#68391f"],
+  indigo: ["#bfc7e6", "#2c3764"],
+  sage: ["#cfd8ad", "#394a21"]
 };
 var coverColors = Object.keys(STOCK);
-var coverIcons = Object.keys(GLYPHS);
+var coverIcons = Object.keys(coverMotifs);
 function coverInk(color) {
   const [cloth, ink] = color && Object.hasOwn(STOCK, color) ? STOCK[color] : STOCK.neutral;
   return { "--cloth": cloth, "--print": ink };
 }
-function CoverGlyph({ icon, size = 16, expanded = false }) {
-  const Glyph = icon && Object.hasOwn(GLYPHS, icon) ? GLYPHS[icon] : GLYPHS.folder;
-  const Mark = Glyph === GLYPHS.folder && expanded ? import_dsh_client_ui_primitives.IconFolderOpenRegular : Glyph;
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, { size, "aria-hidden": "true" });
-}
-function CoverPrint({ icon }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: ProjectCover_default.print, "aria-hidden": "true", "data-cover-print": icon ?? "folder", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.offset, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoverGlyph, { icon, size: 64 }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.plate, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoverGlyph, { icon, size: 64 }) })
-  ] });
-}
 function MiniCover({ icon }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.mini, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoverPrint, { icon }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.mini, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: ProjectCover_default.print, "data-cover-print": icon ?? "folder", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.offset, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CoverMotif, { icon, size: 64 }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.plate, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CoverMotif, { icon, size: 64 }) })
+  ] }) });
 }
 function folderTitle(path) {
   return path?.split(/[\\/]/).filter(Boolean).at(-1) ?? path ?? "";
 }
 function BookTitle({ name }) {
   const tokens = name.match(/[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+|[-_.]+|[^A-Za-z0-9_.-]+/g) ?? [name];
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { className: ProjectCover_default.title, "data-project-title": "", title: name, children: tokens.map((token, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-    index > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("wbr", {}),
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: ProjectCover_default.title, "data-project-title": "", title: name, children: tokens.map((token, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+    index > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("wbr", {}),
     token
   ] }, index)) });
 }
 function ProjectCover({ name, folder, color, icon, imprint, caption, signal }) {
-  const title = folder || name;
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: ProjectCover_default.cover, style: coverInk(color), "data-project-cover": "", "data-color": color, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.spine, "aria-hidden": "true" }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoverPrint, { icon }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: ProjectCover_default.face, children: [
-      imprint && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.imprint, children: imprint }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookTitle, { name: title }),
-      name && name !== title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.alias, title: name, children: name }),
-      caption && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.caption, children: caption })
+  const title = name || folder || "";
+  const subtitle = folder && name && folder.toLocaleLowerCase() !== name.toLocaleLowerCase() ? folder : "";
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: ProjectCover_default.cover, style: coverInk(color), "data-project-cover": "", "data-color": color, title, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.spine, "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: ProjectCover_default.print, "aria-hidden": "true", "data-cover-print": icon ?? "folder", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.offset, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CoverMotif, { icon, size: 64 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.plate, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CoverMotif, { icon, size: 64 }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.paper, "aria-hidden": "true" }),
-    signal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: ProjectCover_default.signal, children: signal })
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: ProjectCover_default.face, children: [
+      imprint && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.imprint, children: imprint }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BookTitle, { name: title }),
+      subtitle && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.alias, title: subtitle, children: subtitle }),
+      caption && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.caption, children: caption })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.paper, "aria-hidden": "true" }),
+    signal && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: ProjectCover_default.signal, children: signal })
   ] });
 }
 
 // src/project-appearance.tsx
-var import_react = require("react");
-var import_dsh_client_ui_primitives2 = require("@deepseek-ai/dsh-client-ui-primitives");
+var import_react2 = require("react");
 
-// src/project-locales.ts
-var projectZh = {
+// src/Modal.tsx
+var import_react = require("react");
+var import_react_dom = require("react-dom");
+
+// src/modal.module.css
+var modal_default = {
+  root: "modal_root",
+  mask: "modal_mask",
+  bookshelfFade: "modal_bookshelfFade",
+  dialog: "modal_dialog",
+  bookshelfDialog: "modal_bookshelfDialog"
+};
+
+// src/Modal.tsx
+var import_jsx_runtime3 = require("react/jsx-runtime");
+var stacks = /* @__PURE__ */ new WeakMap();
+var focusable = 'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex="0"]';
+function Modal({ title, onClose, children, className, align = "center" }) {
+  const dialog = (0, import_react.useRef)(null);
+  const closeRef = (0, import_react.useRef)(onClose);
+  closeRef.current = onClose;
+  (0, import_react.useLayoutEffect)(() => {
+    const element = dialog.current;
+    if (element === null) return;
+    const doc = element.ownerDocument;
+    const previous = doc.activeElement instanceof HTMLElement ? doc.activeElement : void 0;
+    const stack = stacks.get(doc) ?? [];
+    stacks.set(doc, stack);
+    const layer = { element, close: () => closeRef.current() };
+    stack.push(layer);
+    const initial = element.querySelector("[data-modal-autofocus]") ?? element.querySelector(focusable) ?? element;
+    if (!element.contains(doc.activeElement)) initial.focus({ preventScroll: true });
+    const keydown = (event) => {
+      if (stack.at(-1) !== layer || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.key === "Escape" && !event.shiftKey) {
+        event.preventDefault();
+        if (!event.repeat) closeRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [...element.querySelectorAll(focusable)].filter((item) => !item.closest("[inert], [hidden]"));
+      const first = items[0] ?? element;
+      const last = items.at(-1) ?? element;
+      const atEdge = event.shiftKey ? doc.activeElement === first : doc.activeElement === last;
+      if (doc.activeElement === element || !element.contains(doc.activeElement) || atEdge) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    };
+    doc.addEventListener("keydown", keydown);
+    return () => {
+      doc.removeEventListener("keydown", keydown);
+      const index = stack.indexOf(layer);
+      if (index >= 0) stack.splice(index, 1);
+      if (stack.length === 0) stacks.delete(doc);
+      if (index === stack.length && previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, []);
+  return (0, import_react_dom.createPortal)(
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: modal_default.root, "data-align": align, role: "presentation", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: modal_default.mask, "aria-hidden": "true", onClick: () => closeRef.current() }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        "div",
+        {
+          ref: dialog,
+          tabIndex: -1,
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-label": title,
+          className: className ? `${modal_default.dialog} ${className}` : modal_default.dialog,
+          children
+        }
+      )
+    ] }),
+    document.body
+  );
+}
+
+// src/locales.ts
+var zh = {
+  "shelf.title": "项目书架",
+  "shelf.original": "原版工作区",
+  "shelf.mode": "书架模式",
+  "shelf.gallery": "封面墙",
+  "shelf.search": "搜索项目或会话",
+  "shelf.add": "添加项目",
+  "shelf.addHint": "选择文件夹，装帧封面",
+  "shelf.rail": "项目书架",
+  "shelf.loading": "正在载入项目…",
+  "shelf.empty": "还没有项目。添加一个文件夹，开始第一本书。",
+  "shelf.emptyAdd": "添加第一个项目",
+  "shelf.chapters": "会话",
+  "shelf.archived": "已归档",
+  "shelf.archivedCount": "已归档 {n}",
+  "shelf.archivedCompact": "归档 {n}",
+  "shelf.unarchiveView": "返回会话",
+  "shelf.restore": "恢复会话",
+  "shelf.newSession": "新会话",
+  "shelf.count": "{n} 个会话",
+  "shelf.countOne": "{n} 个会话",
+  "shelf.countCompact": "{n} 会话",
+  "shelf.countCompactOne": "{n} 会话",
+  "shelf.more": "显示其余 {n} 个",
+  "shelf.less": "收起",
+  "shelf.untitled": "未命名会话",
+  "shelf.blank": "新会话",
+  "shelf.ungrouped": "未分组",
+  "shelf.noChapters": "还没有会话",
+  "shelf.noArchived": "没有归档会话",
+  "shelf.running": "进行中",
+  "shelf.runningCount": "{n} 段对话进行中",
+  "shelf.waiting": "待处理",
+  "shelf.waitingCount": "{n} 段待处理",
+  "shelf.unread": "有新进展",
+  "shelf.menu": "项目操作",
+  "shelf.sessionMenu": "会话操作",
+  "shelf.pin": "置顶项目",
+  "shelf.unpin": "取消置顶",
+  "shelf.pinned": "已置顶",
+  "shelf.projectSettings": "项目设置",
+  "shelf.storageError": "无法保存视图设置，请检查浏览器存储权限",
+  "shelf.searchProject": "项目",
+  "shelf.searchSession": "会话",
+  "shelf.searchContent": "对话内容",
+  "shelf.recent": "最近会话",
+  "shelf.searchEmpty": "没有匹配的项目、会话或消息",
+  "shelf.searchHint": "输入项目名、分类或对话内容",
+  "shelf.searchKeys": "↑↓ 选择 · Enter 打开 · Esc 关闭",
+  "shelf.searching": "正在搜索对话内容…",
+  "shelf.searchMore": "还有更多匹配，输入更具体的词缩小范围",
+  "shelf.searchFailed": "对话内容搜索不可用",
+  "shelf.clearSearch": "清除搜索",
+  "shelf.clearFilters": "清除筛选",
+  "shelf.openGallery": "浏览封面墙",
+  "shelf.path": "项目文件夹路径",
+  "shelf.chooseFolder": "浏览文件夹",
+  "shelf.useFolder": "使用此文件夹",
+  "shelf.browseFolder": "选择项目文件夹",
+  "shelf.parent": "上一级",
+  "shelf.foldersEmpty": "这个文件夹是空的",
+  "shelf.close": "关闭",
+  "shelf.categoryAll": "全部",
+  "shelf.filterCategory": "按分类筛选",
+  "shelf.galleryEmpty": "没有匹配的项目",
+  "shelf.gallerySearch": "搜索项目、分类或文件夹",
+  "shelf.renameTitle": "重命名项目",
+  "shelf.renameLabel": "项目名称",
+  "shelf.rename": "重命名",
+  "shelf.removeTitle": "移除项目",
+  "shelf.removeConfirm": "把“{name}”从书架移除？",
+  "shelf.removeNote": "只移除项目登记，项目文件夹和会话历史都会保留。",
+  "shelf.cancel": "取消",
+  "shelf.save": "保存",
+  "shelf.confirmRemove": "确认移除",
+  "shelf.revealPath": "项目文件夹：{path}",
+  "time.now": "刚刚",
+  "time.minutes": "{n}分钟前",
+  "time.hours": "{n}小时前",
+  "time.days": "{n}天前",
+  "time.months": "{n}个月前",
+  "time.years": "{n}年前",
   "project.create.title": "新建项目",
-  "project.edit.title": "项目外观设置",
+  "project.edit.title": "项目设置",
+  "project.setup.title": "新项目设置",
+  "project.setup.action": "保存",
+  "project.setup.dismiss": "稍后设置",
   "project.create.action": "创建项目",
   "project.edit.action": "保存设置",
+  "project.creating": "正在创建…",
+  "project.saving": "正在保存…",
   "project.name.label": "项目名称",
   "project.name.placeholder": "使用文件夹名称",
-  "project.color.label": "颜色",
-  "project.color.blue": "蓝色",
-  "project.color.violet": "紫色",
-  "project.color.green": "绿色",
-  "project.color.amber": "橙色",
-  "project.color.red": "红色",
-  "project.color.neutral": "灰色",
-  "project.icon.label": "图标",
+  "project.name.reset": "改用文件夹名",
+  "project.color.label": "书封底色",
+  "project.color.blue": "雾蓝",
+  "project.color.violet": "丁香",
+  "project.color.green": "苔绿",
+  "project.color.amber": "麦芽",
+  "project.color.red": "砖红",
+  "project.color.neutral": "石灰",
+  "project.color.teal": "青瓷",
+  "project.color.rose": "蔷薇",
+  "project.color.ochre": "赭黄",
+  "project.color.peach": "杏桃",
+  "project.color.indigo": "靛青",
+  "project.color.sage": "鼠尾草",
+  "project.icon.label": "封面印记",
   "project.icon.folder": "文件夹",
   "project.icon.code": "代码",
   "project.icon.checklist": "清单",
   "project.icon.layers": "分层",
-  "project.color.teal": "青瓷",
-  "project.color.rose": "蔷薇",
-  "project.color.ochre": "麦金",
-  "project.color.peach": "杏桃",
-  "project.color.indigo": "靛青",
-  "project.color.sage": "鼠尾草",
   "project.icon.writing": "写作",
   "project.icon.globe": "网站",
   "project.icon.data": "数据",
@@ -167,53 +466,132 @@ var projectZh = {
   "project.icon.branch": "分支",
   "project.icon.time": "日程",
   "project.icon.light": "灵感",
-  "project.options": "书封提醒与状态",
-  "project.preview.directory": "项目文件夹",
-  "project.preview.cover": "书架封面",
   "project.category.label": "分类标签",
   "project.category.placeholder": "例如：工作、个人",
-  "project.notifications.label": "书封提醒",
-  "project.notifications.all": "全部通知",
-  "project.notifications.mentions": "仅待处理事项",
-  "project.notifications.none": "不通知",
   "project.status.label": "项目状态",
-  "project.status.developing": "开发中",
+  "project.status.developing": "进行中",
   "project.status.completed": "已完成",
+  "project.unread.label": "未读标记",
+  "project.unread.hint": "在封面上显示未读圆点",
+  "project.preview.cover": "封面预览",
+  "project.preview.directory": "项目文件夹",
   "project.remove.action": "移除项目",
-  "project.remove.confirm": "只移除这本书的项目登记，文件夹和其中的会话历史都会保留。",
+  "project.remove.confirm": "把“{name}”从书架移除？只移除项目登记；项目文件夹和其中的会话历史都会保留。",
   "project.cancel": "取消",
-  "project.close": "关闭",
-  "project.studio.subtitle": "预览项目外观，区分不同工作",
-  "project.preview.label": "项目实时预览",
-  "project.preview.session": "项目会话",
-  "project.preview.description": "颜色、图标与分类会显示在项目侧栏，方便一眼找到正在做的事",
-  "project.studio.saveHint": "保存后应用到侧栏"
+  "project.close": "关闭"
 };
-var projectEn = {
+var en = {
+  "shelf.title": "Project bookshelf",
+  "shelf.original": "Original workspace",
+  "shelf.mode": "Bookshelf mode",
+  "shelf.gallery": "Cover wall",
+  "shelf.search": "Search projects and conversations",
+  "shelf.add": "Add project",
+  "shelf.addHint": "Choose a folder and design its cover",
+  "shelf.rail": "Project bookshelf",
+  "shelf.loading": "Loading projects…",
+  "shelf.empty": "No projects yet. Add a folder to start your first book.",
+  "shelf.emptyAdd": "Add your first project",
+  "shelf.chapters": "Conversations",
+  "shelf.archived": "Archived",
+  "shelf.archivedCount": "Archived {n}",
+  "shelf.archivedCompact": "{n} archived",
+  "shelf.unarchiveView": "Back to conversations",
+  "shelf.restore": "Restore conversation",
+  "shelf.newSession": "New conversation",
+  "shelf.count": "{n} conversations",
+  "shelf.countOne": "{n} conversation",
+  "shelf.countCompact": "{n} chats",
+  "shelf.countCompactOne": "{n} chat",
+  "shelf.more": "Show {n} more",
+  "shelf.less": "Show fewer",
+  "shelf.untitled": "Untitled conversation",
+  "shelf.blank": "New conversation",
+  "shelf.ungrouped": "Ungrouped",
+  "shelf.noChapters": "No conversations yet",
+  "shelf.noArchived": "No archived conversations",
+  "shelf.running": "In progress",
+  "shelf.runningCount": "{n} working",
+  "shelf.waiting": "Needs you",
+  "shelf.waitingCount": "{n} awaiting you",
+  "shelf.unread": "New activity",
+  "shelf.menu": "Project actions",
+  "shelf.sessionMenu": "Conversation actions",
+  "shelf.pin": "Pin project",
+  "shelf.unpin": "Unpin project",
+  "shelf.pinned": "Pinned",
+  "shelf.projectSettings": "Project settings",
+  "shelf.storageError": "Could not save view settings. Check browser storage permissions.",
+  "shelf.searchProject": "Projects",
+  "shelf.searchSession": "Conversations",
+  "shelf.searchContent": "Message content",
+  "shelf.recent": "Recent conversations",
+  "shelf.searchEmpty": "No matching projects, conversations, or messages",
+  "shelf.searchHint": "Search project names, categories, or message content",
+  "shelf.searchKeys": "↑↓ select · Enter open · Esc close",
+  "shelf.searching": "Searching message content…",
+  "shelf.searchMore": "More matches exist — type a more specific query",
+  "shelf.searchFailed": "Message content search is unavailable",
+  "shelf.clearSearch": "Clear search",
+  "shelf.clearFilters": "Clear filters",
+  "shelf.openGallery": "Browse the cover wall",
+  "shelf.path": "Project folder path",
+  "shelf.chooseFolder": "Browse folders",
+  "shelf.useFolder": "Use this folder",
+  "shelf.browseFolder": "Choose a project folder",
+  "shelf.parent": "Parent folder",
+  "shelf.foldersEmpty": "This folder is empty",
+  "shelf.close": "Close",
+  "shelf.categoryAll": "All",
+  "shelf.filterCategory": "Filter by category",
+  "shelf.galleryEmpty": "No matching projects",
+  "shelf.gallerySearch": "Search projects, categories, or folders",
+  "shelf.renameTitle": "Rename project",
+  "shelf.renameLabel": "Project name",
+  "shelf.rename": "Rename",
+  "shelf.removeTitle": "Remove project",
+  "shelf.removeConfirm": "Remove “{name}” from the shelf?",
+  "shelf.removeNote": "Only the project registration is removed. The project folder and its conversation history are kept.",
+  "shelf.cancel": "Cancel",
+  "shelf.save": "Save",
+  "shelf.confirmRemove": "Remove",
+  "shelf.revealPath": "Project folder: {path}",
+  "time.now": "now",
+  "time.minutes": "{n}min",
+  "time.hours": "{n}h",
+  "time.days": "{n}d",
+  "time.months": "{n}mo",
+  "time.years": "{n}y",
   "project.create.title": "New project",
-  "project.edit.title": "Project appearance",
+  "project.edit.title": "Project settings",
+  "project.setup.title": "New project setup",
+  "project.setup.action": "Save",
+  "project.setup.dismiss": "Set up later",
   "project.create.action": "Create project",
   "project.edit.action": "Save settings",
+  "project.creating": "Creating…",
+  "project.saving": "Saving…",
   "project.name.label": "Project name",
-  "project.name.placeholder": "Use folder name",
-  "project.color.label": "Color",
-  "project.color.blue": "Blue",
-  "project.color.violet": "Violet",
-  "project.color.green": "Green",
-  "project.color.amber": "Amber",
-  "project.color.red": "Red",
-  "project.color.neutral": "Gray",
-  "project.icon.label": "Icon",
+  "project.name.placeholder": "Use the folder name",
+  "project.name.reset": "Use folder name",
+  "project.color.label": "Cover cloth",
+  "project.color.blue": "Mist blue",
+  "project.color.violet": "Lilac",
+  "project.color.green": "Moss",
+  "project.color.amber": "Malt",
+  "project.color.red": "Brick",
+  "project.color.neutral": "Stone",
+  "project.color.teal": "Celadon",
+  "project.color.rose": "Rose",
+  "project.color.ochre": "Ochre",
+  "project.color.peach": "Peach",
+  "project.color.indigo": "Indigo",
+  "project.color.sage": "Sage",
+  "project.icon.label": "Cover motif",
   "project.icon.folder": "Folder",
   "project.icon.code": "Code",
   "project.icon.checklist": "Checklist",
   "project.icon.layers": "Layers",
-  "project.color.teal": "Teal",
-  "project.color.rose": "Rose",
-  "project.color.ochre": "Wheat",
-  "project.color.peach": "Apricot",
-  "project.color.indigo": "Indigo",
-  "project.color.sage": "Sage",
   "project.icon.writing": "Writing",
   "project.icon.globe": "Web",
   "project.icon.data": "Data",
@@ -222,241 +600,452 @@ var projectEn = {
   "project.icon.branch": "Branch",
   "project.icon.time": "Schedule",
   "project.icon.light": "Ideas",
-  "project.options": "Cover alerts and status",
-  "project.preview.directory": "Project folder",
-  "project.preview.cover": "Shelf cover",
   "project.category.label": "Category tag",
   "project.category.placeholder": "For example: Work, Personal",
-  "project.notifications.label": "Cover alerts",
-  "project.notifications.all": "All notifications",
-  "project.notifications.mentions": "Pending requests only",
-  "project.notifications.none": "No notifications",
   "project.status.label": "Project status",
-  "project.status.developing": "Developing",
+  "project.status.developing": "In progress",
   "project.status.completed": "Completed",
+  "project.unread.label": "Unread badge",
+  "project.unread.hint": "Show an unread dot on the cover",
+  "project.preview.cover": "Cover preview",
+  "project.preview.directory": "Project folder",
   "project.remove.action": "Remove project",
-  "project.remove.confirm": "Only this project registration is removed. The folder and its conversations are kept.",
+  "project.remove.confirm": "Remove “{name}” from the shelf? Only the project registration is removed; the project folder and its conversation history are kept.",
   "project.cancel": "Cancel",
-  "project.close": "Close",
-  "project.studio.subtitle": "Preview the identity of your project",
-  "project.preview.label": "Live project preview",
-  "project.preview.session": "Project conversation",
-  "project.preview.description": "Color, icon and category appear in your sidebar, so each project is easy to find",
-  "project.studio.saveHint": "Save to apply in the sidebar"
+  "project.close": "Close"
 };
-function projectTranslate(language, t) {
-  return (key) => {
-    const translated = t?.(key);
-    return translated !== void 0 && translated !== key ? translated : language.toLowerCase().startsWith("zh") ? projectZh[key] : projectEn[key];
+function createCopy(language) {
+  const table = (language || "zh").toLowerCase().startsWith("zh") ? zh : en;
+  const t = (key, vars) => {
+    let text = table[key] ?? zh[key] ?? key;
+    if (vars !== void 0) {
+      for (const [name, value] of Object.entries(vars)) text = text.split("{" + name + "}").join(String(value));
+    }
+    return text;
   };
+  return { language, t };
+}
+function conversationCount(t, n) {
+  return t(n === 1 ? "shelf.countOne" : "shelf.count", { n });
+}
+
+// src/library.mjs
+var prefix = "dsh.project-bookshelf.v1.";
+var PREFS_KEY = "dsh.project-bookshelf.prefs.v2";
+function readCover(storage, id) {
+  try {
+    const value = JSON.parse(storage.getItem(prefix + id));
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+function writeCover(storage, id, value) {
+  storage.setItem(prefix + id, JSON.stringify(value));
+}
+function readPrefs(storage) {
+  try {
+    const value = JSON.parse(storage.getItem(PREFS_KEY));
+    if (!value || typeof value !== "object" || Array.isArray(value)) return { pinnedProjects: [] };
+    const pinned = Array.isArray(value.pinnedProjects) ? [...new Set(value.pinnedProjects.filter((id) => typeof id === "string" && id))] : [];
+    return { pinnedProjects: pinned };
+  } catch {
+    return { pinnedProjects: [] };
+  }
+}
+function writePrefs(storage, value) {
+  const pinned = Array.isArray(value?.pinnedProjects) ? [...new Set(value.pinnedProjects.filter((id) => typeof id === "string" && id))] : [];
+  try {
+    storage.setItem(PREFS_KEY, JSON.stringify({ pinnedProjects: pinned }));
+  } catch {
+  }
+  return { pinnedProjects: pinned };
+}
+function currentSessionId(sessions) {
+  const byId = sessions?.byId ?? {};
+  let session = Object.values(byId).find((row) => (row?.retainedBy?.mainView ?? 0) > 0);
+  const seen = /* @__PURE__ */ new Set();
+  while ((session?.origin === "subagent" || session?.origin === "side") && session.parentId !== void 0 && !seen.has(session.id)) {
+    seen.add(session.id);
+    const parent = byId[session.parentId];
+    if (parent === void 0) break;
+    session = parent;
+  }
+  return session?.id;
+}
+function chapterList(ids, byId, archived, { archives = false, current, pinned = [] } = {}) {
+  const pins = new Set(pinned);
+  return ids.filter((id) => archived.has(id) === archives).map((id) => byId[id]).filter((session) => session && (!session.blank || current !== void 0 && session.id === current) && session.origin !== "subagent" && session.origin !== "side").sort((a, b) => Number(b.id === current && b.blank === true) - Number(a.id === current && a.blank === true) || Number(pins.has(b.id)) - Number(pins.has(a.id)) || (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+}
+function basename(path) {
+  return path?.split(/[\\/]/).filter(Boolean).at(-1) || "";
+}
+function buildBooks(workspaces, sessions, saved, ungroupedName, options = {}) {
+  const archived = new Set(workspaces.archivedSessionIds ?? []);
+  const pinnedSessions = workspaces.pinnedSessionIds ?? [];
+  const pinnedProjects = new Set(options.pinnedProjects ?? []);
+  const current = options.current ?? currentSessionId(sessions);
+  const grouped = new Set((workspaces.items ?? []).flatMap((row) => row.sessionIds ?? []));
+  const loose = (sessions.ids ?? []).filter((id) => {
+    if (grouped.has(id)) return false;
+    const session = sessions.byId?.[id];
+    return session !== void 0 && session.origin !== "subagent" && session.origin !== "side";
+  });
+  const rows = [...workspaces.items ?? []];
+  if (loose.length) rows.push({ path: "", title: ungroupedName, sessionIds: loose });
+  const books = rows.map((row) => {
+    const key = row.workspaceId || "ungrouped";
+    const value = saved(key) ?? {};
+    const folder = basename(row.path);
+    const hostTitle = typeof row.title === "string" ? row.title.trim() : "";
+    const savedName = typeof value.name === "string" ? value.name.trim() : "";
+    const name = hostTitle || savedName || folder || ungroupedName;
+    const memberIds = (row.sessionIds ?? []).filter((id) => typeof id === "string");
+    let activeCount = 0, archivedCount = 0, lastActiveAt = 0;
+    const counted = /* @__PURE__ */ new Set();
+    for (const id of memberIds) {
+      if (counted.has(id)) continue;
+      counted.add(id);
+      const session = sessions.byId?.[id];
+      if (!session || session.origin === "subagent" || session.origin === "side") continue;
+      if (typeof session.updatedAt === "number" && session.updatedAt > lastActiveAt) lastActiveAt = session.updatedAt;
+      if (session.blank) continue;
+      if (archived.has(id)) archivedCount++;
+      else activeCount++;
+    }
+    if (lastActiveAt === 0) {
+      const parsed = Date.parse(row.updatedAt ?? "");
+      if (Number.isFinite(parsed)) lastActiveAt = parsed;
+    }
+    return {
+      key,
+      id: row.workspaceId,
+      path: row.path || "",
+      folder: folder || name,
+      name,
+      category: typeof value.category === "string" ? value.category.trim() : "",
+      color: typeof value.color === "string" ? value.color : "",
+      icon: typeof value.icon === "string" ? value.icon : "folder",
+      status: value.status === "completed" ? "completed" : "developing",
+      // Older builds offered three levels; only "show the dot" and "hide it" differed in effect.
+      notifications: value.notifications === "all" ? "all" : "none",
+      pinned: row.workspaceId !== void 0 && pinnedProjects.has(row.workspaceId),
+      memberIds,
+      activeCount,
+      archivedCount,
+      lastActiveAt,
+      allSessions: memberIds.map((id) => sessions.byId?.[id]).filter(Boolean),
+      chapters: chapterList(memberIds, sessions.byId ?? {}, archived, { current, pinned: pinnedSessions }),
+      current
+    };
+  });
+  return [...books.filter((book) => book.pinned), ...books.filter((book) => !book.pinned)];
+}
+function coverText(t, { category = "", status = "developing", hasProject = true, activeCount = 0, archivedCount = 0 } = {}) {
+  const categoryText = typeof category === "string" ? category.trim() : "";
+  const statusText = t(status === "completed" ? "project.status.completed" : "project.status.developing");
+  const imprint = categoryText || (hasProject ? statusText : t("shelf.ungrouped"));
+  const parts = [];
+  if (categoryText) parts.push(statusText);
+  parts.push(t(activeCount === 1 ? "shelf.countOne" : "shelf.count", { n: activeCount }));
+  if (archivedCount > 0) parts.push(t("shelf.archivedCount", { n: archivedCount }));
+  return { imprint, caption: parts.join(" · ") };
+}
+function categoryList(books) {
+  return [...new Set(books.map((book) => book.category).filter(Boolean))];
+}
+function matchBook(book, query) {
+  const needle = query.trim().toLocaleLowerCase();
+  if (!needle) return true;
+  return [book.name, book.folder, book.category, book.path].some((value) => typeof value === "string" && value.toLocaleLowerCase().includes(needle));
+}
+function searchableSessions(books, archived) {
+  const seen = /* @__PURE__ */ new Set();
+  const rows = [];
+  for (const book of books) {
+    for (const id of book.memberIds) {
+      if (seen.has(id) || archived.has(id)) continue;
+      seen.add(id);
+      const session = book.allSessions.find((row) => row.id === id);
+      if (!session || session.blank || session.origin === "subagent" || session.origin === "side") continue;
+      rows.push({ session, book });
+    }
+  }
+  return rows.sort((a, b) => (b.session.updatedAt ?? 0) - (a.session.updatedAt ?? 0));
+}
+function bookActivity(book, statuses) {
+  let running = 0, waiting = 0, unread = 0;
+  for (const id of new Set(book.memberIds ?? [])) {
+    const status = statuses.get(id);
+    if (status?.pendingInteraction) waiting++;
+    else if (status?.running) running++;
+    if (status?.completionUnread) unread++;
+  }
+  return { running, waiting, unread };
+}
+function relativeTime(at, now) {
+  if (typeof at !== "number" || !Number.isFinite(at)) return { unit: "now", n: 0 };
+  const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
+  const diff = Math.max(0, now - at);
+  if (diff < MIN) return { unit: "now", n: 0 };
+  if (diff < HOUR) return { unit: "minutes", n: Math.floor(diff / MIN) };
+  if (diff < DAY) return { unit: "hours", n: Math.floor(diff / HOUR) };
+  if (diff < 30 * DAY) return { unit: "days", n: Math.floor(diff / DAY) };
+  if (diff < 365 * DAY) return { unit: "months", n: Math.floor(diff / (30 * DAY)) };
+  return { unit: "years", n: Math.floor(diff / (365 * DAY)) };
 }
 
 // src/project-appearance.module.css
 var project_appearance_default = {
   dialog: "project_appearance_dialog",
-  dialogHeader: "project_appearance_dialogHeader",
-  dialogFooter: "project_appearance_dialogFooter",
-  closeButton: "project_appearance_closeButton",
   dialogForm: "project_appearance_dialogForm",
+  dialogHeader: "project_appearance_dialogHeader",
+  closeButton: "project_appearance_closeButton",
   workbench: "project_appearance_workbench",
   preview: "project_appearance_preview",
   previewEyebrow: "project_appearance_previewEyebrow",
   proof: "project_appearance_proof",
   directory: "project_appearance_directory",
+  folderName: "project_appearance_folderName",
+  folderPath: "project_appearance_folderPath",
   editor: "project_appearance_editor",
   form: "project_appearance_form",
   field: "project_appearance_field",
   label: "project_appearance_label",
+  legendValue: "project_appearance_legendValue",
+  input: "project_appearance_input",
+  nameRow: "project_appearance_nameRow",
+  textButton: "project_appearance_textButton",
   swatches: "project_appearance_swatches",
   swatch: "project_appearance_swatch",
   swatchPaint: "project_appearance_swatchPaint",
   icons: "project_appearance_icons",
   iconOption: "project_appearance_iconOption",
   sample: "project_appearance_sample",
-  notification: "project_appearance_notification",
-  statusOption: "project_appearance_statusOption",
-  advanced: "project_appearance_advanced",
-  notifications: "project_appearance_notifications",
-  statusChoices: "project_appearance_statusChoices",
-  choiceDot: "project_appearance_choiceDot",
+  categoryChips: "project_appearance_categoryChips",
+  categoryChip: "project_appearance_categoryChip",
+  compactRow: "project_appearance_compactRow",
+  segmented: "project_appearance_segmented",
+  segment: "project_appearance_segment",
+  switchRow: "project_appearance_switchRow",
+  switchText: "project_appearance_switchText",
+  switchTrack: "project_appearance_switchTrack",
+  switchThumb: "project_appearance_switchThumb",
+  error: "project_appearance_error",
+  dialogFooter: "project_appearance_dialogFooter",
   removeButton: "project_appearance_removeButton",
-  removeConfirm: "project_appearance_removeConfirm",
-  removeActions: "project_appearance_removeActions",
+  outlineButton: "project_appearance_outlineButton",
+  primaryButton: "project_appearance_primaryButton",
   removeConfirmButton: "project_appearance_removeConfirmButton",
-  error: "project_appearance_error"
+  removeConfirm: "project_appearance_removeConfirm",
+  removeActions: "project_appearance_removeActions"
 };
 
 // src/project-appearance.tsx
-var import_jsx_runtime2 = require("react/jsx-runtime");
-var NOTIFICATIONS = ["all", "mentions", "none"];
+var import_jsx_runtime4 = require("react/jsx-runtime");
 var STATUSES = ["developing", "completed"];
 function ProjectAppearance({
   value,
   defaultName,
   onChange,
   disabled = false,
-  t,
-  language = "zh-CN",
-  categories = []
+  categories = [],
+  language = "zh-CN"
 }) {
-  const text = projectTranslate(language, t);
-  const listId = (0, import_react.useId)();
+  const { t } = createCopy(language);
+  const nameId = (0, import_react2.useId)();
+  const categoryId = (0, import_react2.useId)();
+  const categoryListId = (0, import_react2.useId)();
   const suggestions = [...new Set(categories.map((category) => category.trim()).filter(Boolean))];
   const update = (key, next) => {
     onChange({ ...value, [key]: next });
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: project_appearance_default.form, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: project_appearance_default.field, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.label, children: text("project.name.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        import_dsh_client_ui_primitives2.Input,
-        {
-          value: value.name,
-          placeholder: defaultName || text("project.name.placeholder"),
-          "aria-label": text("project.name.label"),
-          disabled,
-          maxLength: 120,
-          "data-modal-autofocus": true,
-          onChange: (event) => {
-            update("name", event.target.value);
+  const showUnread = value.notifications === "all";
+  const folder = defaultName || folderTitle("");
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.form, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.field, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { className: project_appearance_default.label, htmlFor: nameId, children: t("project.name.label") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.nameRow, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "input",
+          {
+            id: nameId,
+            className: project_appearance_default.input,
+            value: value.name,
+            disabled,
+            maxLength: 120,
+            placeholder: defaultName || t("project.name.placeholder"),
+            "data-modal-autofocus": true,
+            onChange: (event) => {
+              update("name", event.target.value);
+            }
           }
-        }
-      )
+        ),
+        folder && value.name.trim() !== "" && value.name.trim() !== folder && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "button",
+          {
+            type: "button",
+            className: project_appearance_default.textButton,
+            disabled,
+            onClick: () => {
+              update("name", folder);
+            },
+            children: t("project.name.reset")
+          }
+        )
+      ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("legend", { className: project_appearance_default.label, children: text("project.color.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.swatches, children: coverColors.map((color) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("legend", { className: project_appearance_default.label, children: [
+        t("project.color.label"),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.legendValue, children: t(`project.color.${value.color}`) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.swatches, children: coverColors.map((color) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
         {
           type: "button",
           className: project_appearance_default.swatch,
           "data-color": color,
           style: coverInk(color),
-          title: text(`project.color.${color}`),
-          "aria-label": text(`project.color.${color}`),
+          title: t(`project.color.${color}`),
+          "aria-label": t(`project.color.${color}`),
           "aria-pressed": value.color === color,
           disabled,
           onClick: () => {
             update("color", color);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.swatchPaint }),
-            value.color === color && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.IconCheckOutlineRegular, { size: 12 })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.swatchPaint }),
+            value.color === color && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IconCheck, { size: 13 })
           ]
         },
         color
       )) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("legend", { className: project_appearance_default.label, children: text("project.icon.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.icons, style: coverInk(value.color), children: coverIcons.map((icon) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { className: project_appearance_default.label, children: t("project.icon.label") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.icons, style: coverInk(value.color), children: coverIcons.map((icon) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "button",
         {
           type: "button",
           className: project_appearance_default.iconOption,
-          "aria-label": text(`project.icon.${icon}`),
+          title: t(`project.icon.${icon}`),
+          "aria-label": t(`project.icon.${icon}`),
           "aria-pressed": value.icon === icon,
           disabled,
           onClick: () => {
             update("icon", icon);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.sample, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(MiniCover, { icon }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: text(`project.icon.${icon}`) })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.sample, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(MiniCover, { icon }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t(`project.icon.${icon}`) })
           ]
         },
         icon
       )) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: project_appearance_default.field, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.label, children: text("project.category.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        import_dsh_client_ui_primitives2.Input,
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.field, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { className: project_appearance_default.label, htmlFor: categoryId, children: t("project.category.label") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "input",
         {
+          id: categoryId,
+          className: project_appearance_default.input,
           value: value.category,
-          placeholder: text("project.category.placeholder"),
-          list: suggestions.length ? listId : void 0,
-          "aria-label": text("project.category.label"),
           disabled,
           maxLength: 40,
+          placeholder: t("project.category.placeholder"),
+          list: suggestions.length ? categoryListId : void 0,
           onChange: (event) => {
             update("category", event.target.value);
           }
         }
-      )
-    ] }),
-    suggestions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("datalist", { id: listId, children: suggestions.map((category) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: category }, category)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: project_appearance_default.advanced, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { children: [
-        text("project.options"),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
-          text(`project.notifications.${value.notifications}`),
-          " · ",
-          text(`project.status.${value.status}`)
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("legend", { className: project_appearance_default.label, children: text("project.notifications.label") }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.notifications, children: NOTIFICATIONS.map((mode) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: project_appearance_default.notification,
-            "aria-pressed": value.notifications === mode,
-            disabled,
-            onClick: () => {
-              update("notifications", mode);
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.choiceDot, "aria-hidden": "true", children: value.notifications === mode && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.IconCheckOutlineRegular, { size: 10 }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: text(`project.notifications.${mode}`) })
-            ]
+      ),
+      suggestions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.categoryChips, children: suggestions.map((category) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "button",
+        {
+          type: "button",
+          className: project_appearance_default.categoryChip,
+          "aria-pressed": value.category.trim() === category,
+          disabled,
+          onClick: () => {
+            update("category", value.category.trim() === category ? "" : category);
           },
-          mode
-        )) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("legend", { className: project_appearance_default.label, children: text("project.status.label") }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.statusChoices, children: STATUSES.map((status) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          children: category
+        },
+        category
+      )) }),
+      suggestions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("datalist", { id: categoryListId, children: suggestions.map((category) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: category }, category)) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.compactRow, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { className: project_appearance_default.label, children: t("project.status.label") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.segmented, children: STATUSES.map((status) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
           "button",
           {
             type: "button",
-            className: project_appearance_default.statusOption,
+            className: project_appearance_default.segment,
             "aria-pressed": value.status === status,
             disabled,
             onClick: () => {
               update("status", status);
             },
-            children: text(`project.status.${status}`)
+            children: t(`project.status.${status}`)
           },
           status
         )) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.field, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.label, children: t("project.unread.label") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+          "button",
+          {
+            type: "button",
+            role: "switch",
+            "aria-checked": showUnread,
+            className: project_appearance_default.switchRow,
+            disabled,
+            onClick: () => {
+              update("notifications", showUnread ? "none" : "all");
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.switchText, children: t("project.unread.hint") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.switchTrack, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.switchThumb }) })
+            ]
+          }
+        )
       ] })
     ] })
   ] });
 }
 function ProjectAppearanceDialog(props) {
-  return props.open ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ProjectAppearanceDialogContent, { ...props }) : null;
+  return props.open ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProjectAppearanceDialogContent, { ...props }) : null;
 }
 function ProjectAppearanceDialogContent({
   mode,
+  setup = false,
   defaultName,
   initialValue,
   path,
   categories,
+  activeCount = 0,
+  archivedCount = 0,
   onSubmit,
   onRemove,
   onClose,
-  t,
   language = "zh-CN"
 }) {
-  const text = projectTranslate(language, t);
-  const [value, setValue] = (0, import_react.useState)(initialValue);
-  const [pending, setPending] = (0, import_react.useState)(false);
-  const [error, setError] = (0, import_react.useState)(null);
-  const [confirming, setConfirming] = (0, import_react.useState)(false);
-  const saving = (0, import_react.useRef)(false);
+  const { t } = createCopy(language);
+  const [value, setValue] = (0, import_react2.useState)(initialValue);
+  const [pending, setPending] = (0, import_react2.useState)(false);
+  const [error, setError] = (0, import_react2.useState)(null);
+  const [confirming, setConfirming] = (0, import_react2.useState)(false);
+  const saving = (0, import_react2.useRef)(false);
   const folder = folderTitle(path) || defaultName;
+  const title = t(setup ? "project.setup.title" : mode === "create" ? "project.create.title" : "project.edit.title");
+  const actionLabel = t(setup ? "project.setup.action" : mode === "create" ? "project.create.action" : "project.edit.action");
+  const dismissLabel = t(setup ? "project.setup.dismiss" : "project.cancel");
+  const preview = coverText(t, { category: value.category, status: value.status, hasProject: true, activeCount, archivedCount });
   const close = () => {
     if (!pending) onClose();
   };
@@ -493,96 +1082,86 @@ function ProjectAppearanceDialogContent({
       setPending(false);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-    import_dsh_client_ui_primitives2.Modal,
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Modal, { title, onClose: close, className: project_appearance_default.dialog, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    "form",
     {
-      headless: true,
-      open: true,
-      onClose: close,
-      title: text(mode === "create" ? "project.create.title" : "project.edit.title"),
-      className: project_appearance_default.dialog,
+      className: project_appearance_default.dialogForm,
+      onSubmit: (event) => {
+        event.preventDefault();
+        void submit();
+      },
+      onKeyDown: (event) => {
+        if (event.key !== "Enter") return;
+        if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+        if (event.ctrlKey || event.metaKey) {
+          event.preventDefault();
+          void submit();
+          return;
+        }
+        if (event.target instanceof HTMLInputElement) event.preventDefault();
+      },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: project_appearance_default.dialogHeader, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: text(mode === "create" ? "project.create.title" : "project.edit.title") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: project_appearance_default.closeButton, "aria-label": text("project.close"), disabled: pending, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.IconCloseOutlineRegular, { size: 16 }) })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: project_appearance_default.dialogHeader, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: project_appearance_default.closeButton, "aria-label": t("project.close"), disabled: pending, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IconClose, { size: 16 }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-          "form",
-          {
-            className: project_appearance_default.dialogForm,
-            onSubmit: (event) => {
-              event.preventDefault();
-              void submit();
-            },
-            onKeyDown: (event) => {
-              if (event.key !== "Enter") return;
-              if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
-              if (event.ctrlKey || event.metaKey) {
-                event.preventDefault();
-                void submit();
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.workbench, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("aside", { className: project_appearance_default.preview, style: coverInk(value.color), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.previewEyebrow, children: t("project.preview.cover") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.proof, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              ProjectCover,
+              {
+                folder,
+                name: value.name.trim() || folder,
+                icon: value.icon,
+                color: value.color,
+                imprint: preview.imprint,
+                caption: preview.caption
               }
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: project_appearance_default.workbench, "data-color": value.color, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: project_appearance_default.preview, "data-project-preview": "", "data-color": value.color, "data-status": value.status, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: project_appearance_default.previewEyebrow, children: text("project.preview.cover") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.proof, style: coverInk(value.color), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                    ProjectCover,
-                    {
-                      folder,
-                      name: value.name.trim() || folder,
-                      icon: value.icon,
-                      color: value.color,
-                      imprint: value.category.trim() || text(`project.status.${value.status}`),
-                      caption: value.category.trim() ? text(`project.status.${value.status}`) : void 0
-                    }
-                  ) }),
-                  path && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: project_appearance_default.directory, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: text("project.preview.directory") }),
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("bdi", { title: path, children: folder })
-                  ] })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: project_appearance_default.editor, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ProjectAppearance, { value, defaultName: folder, onChange: change, disabled: pending, t, language, categories }),
-                  error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: project_appearance_default.error, role: "alert", children: error })
-                ] })
-              ] }),
-              confirming && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: project_appearance_default.removeConfirm, role: "alert", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: text("project.remove.confirm") }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: project_appearance_default.removeActions, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.Button, { type: "button", variant: "outline", disabled: pending, onClick: () => {
-                    setConfirming(false);
-                  }, children: text("project.cancel") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: project_appearance_default.removeConfirmButton, disabled: pending, onClick: () => {
-                    void remove();
-                  }, children: text("project.remove.action") })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("footer", { className: project_appearance_default.dialogFooter, children: [
-                onRemove !== void 0 && !confirming && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                  "button",
-                  {
-                    type: "button",
-                    className: project_appearance_default.removeButton,
-                    disabled: pending,
-                    onClick: () => {
-                      setConfirming(true);
-                    },
-                    children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.IconTrashOutlineRegular, { size: 14 }),
-                      text("project.remove.action")
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.Button, { type: "button", variant: "outline", disabled: pending, onClick: close, children: text("project.cancel") }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_dsh_client_ui_primitives2.Button, { type: "submit", variant: "primary", disabled: pending, "aria-busy": pending, children: text(mode === "create" ? "project.create.action" : "project.edit.action") })
-              ] })
-            ]
-          }
-        )
+            ) }),
+            path && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.directory, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t("project.preview.directory") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("bdi", { className: project_appearance_default.folderName, title: path, children: folderTitle(path) || path }),
+              folderTitle(path) && folderTitle(path) !== path && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.folderPath, title: path, children: path })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: project_appearance_default.editor, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProjectAppearance, { value, defaultName: folder, onChange: change, disabled: pending, language, categories }),
+            error !== null && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.error, role: "alert", children: error })
+          ] })
+        ] }),
+        confirming ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.removeConfirm, role: "alert", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: t("project.remove.confirm", { name: value.name.trim() || folder }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.removeActions, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: project_appearance_default.outlineButton, disabled: pending, onClick: () => {
+              setConfirming(false);
+            }, children: t("project.cancel") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: project_appearance_default.removeConfirmButton, disabled: pending, onClick: () => {
+              void remove();
+            }, children: t("shelf.confirmRemove") })
+          ] })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("footer", { className: project_appearance_default.dialogFooter, children: [
+          onRemove !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: project_appearance_default.removeButton,
+              disabled: pending,
+              onClick: () => {
+                setConfirming(true);
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IconTrash, { size: 14 }),
+                t("project.remove.action")
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: project_appearance_default.outlineButton, disabled: pending, onClick: close, children: dismissLabel }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "submit", className: project_appearance_default.primaryButton, disabled: pending, "aria-busy": pending, children: actionLabel })
+        ] })
       ]
     }
-  );
+  ) });
 }
 
 // src/project-identity.ts
@@ -593,111 +1172,6 @@ function automaticProjectColor(key) {
   return colors[hash % colors.length];
 }
 
-// src/library.mjs
-var prefix = "dsh.project-bookshelf.v1.";
-function readCover(storage, id) {
-  try {
-    const value = JSON.parse(storage.getItem(prefix + id));
-    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  } catch {
-    return {};
-  }
-}
-function writeCover(storage, id, value) {
-  storage.setItem(prefix + id, JSON.stringify(value));
-}
-function chapterList(ids, byId, archived, { archives = false, current, pinned = [] } = {}) {
-  const pins = new Set(pinned);
-  return ids.filter((id) => archived.has(id) === archives).map((id) => byId[id]).filter((session) => session && (!session.blank || current !== void 0 && session.id === current) && session.origin !== "subagent").sort((a, b) => Number(b.id === current && b.blank) - Number(a.id === current && a.blank) || Number(pins.has(b.id)) - Number(pins.has(a.id)) || b.updatedAt - a.updatedAt);
-}
-function buildBooks(workspaces, sessions, saved, ungroupedName) {
-  const archived = new Set(workspaces.archivedSessionIds);
-  const current = Object.values(sessions.byId).find((s) => s.retainedBy?.mainView)?.id;
-  const grouped = new Set(workspaces.items.flatMap((row) => row.sessionIds));
-  const loose = sessions.ids.filter((id) => !grouped.has(id) && sessions.byId[id]?.origin !== "subagent");
-  const rows = [...workspaces.items];
-  if (loose.length) rows.push({ path: "", title: ungroupedName, sessionIds: loose });
-  return rows.map((row) => {
-    const key = row.workspaceId || "ungrouped";
-    const value = saved(key);
-    const text = (field, fallback) => typeof value[field] === "string" ? value[field] : row[field] || fallback;
-    const name = text("name", row.title);
-    return {
-      key,
-      id: row.workspaceId,
-      path: row.path,
-      folder: row.path.split(/[\\/]/).filter(Boolean).at(-1) || name,
-      name,
-      category: text("category", ""),
-      color: text("color", ""),
-      icon: text("icon", "folder"),
-      status: text("status", "developing"),
-      notifications: text("notifications", "all"),
-      memberIds: row.sessionIds,
-      allSessions: row.sessionIds.map((id) => sessions.byId[id]).filter(Boolean),
-      chapters: chapterList(row.sessionIds, sessions.byId, archived, { current, pinned: workspaces.pinnedSessionIds })
-    };
-  });
-}
-function matchBook(book, query) {
-  const needle = query.trim().toLocaleLowerCase();
-  return [book.folder, book.name, book.category].some((value) => value.toLocaleLowerCase().includes(needle));
-}
-function bookActivity(book, statuses) {
-  let running = 0, waiting = 0;
-  for (const id of new Set(book.memberIds)) {
-    const status = statuses.get(id);
-    if (status?.pendingInteraction) waiting++;
-    else if (status?.running) running++;
-  }
-  return { running, waiting };
-}
-
-// src/shelf.module.css
-var shelf_default = {
-  shelf: "shelf_shelf",
-  catalogInner: "shelf_catalogInner",
-  pathForm: "shelf_pathForm",
-  returnButton: "shelf_returnButton",
-  toolbar: "shelf_toolbar",
-  switcher: "shelf_switcher",
-  libraryButton: "shelf_libraryButton",
-  resume: "shelf_resume",
-  chapterHead: "shelf_chapterHead",
-  adjacent: "shelf_adjacent",
-  folderTools: "shelf_folderTools",
-  folders: "shelf_folders",
-  activity: "shelf_activity",
-  chapterStatus: "shelf_chapterStatus",
-  spinner: "shelf_spinner",
-  bookshelfWorking: "shelf_bookshelfWorking",
-  waitingDot: "shelf_waitingDot",
-  quickTitle: "shelf_quickTitle",
-  menu: "shelf_menu",
-  rail: "shelf_rail",
-  archiveToggle: "shelf_archiveToggle",
-  volume: "shelf_volume",
-  jacket: "shelf_jacket",
-  coverButton: "shelf_coverButton",
-  switchView: "shelf_switchView",
-  message: "shelf_message",
-  chapterOpen: "shelf_chapterOpen",
-  miniBook: "shelf_miniBook",
-  chapters: "shelf_chapters",
-  chapter: "shelf_chapter",
-  chapterActions: "shelf_chapterActions",
-  more: "shelf_more",
-  catalog: "shelf_catalog",
-  filters: "shelf_filters",
-  catalogScroll: "shelf_catalogScroll",
-  grid: "shelf_grid",
-  addBook: "shelf_addBook",
-  addBookMark: "shelf_addBookMark",
-  addBookHint: "shelf_addBookHint",
-  pathDialog: "shelf_pathDialog",
-  error: "shelf_error"
-};
-
 // src/project-menu.mjs
 var projectMenuTarget = (book) => book?.id ? { kind: "bookshelf-project", value: book } : void 0;
 function registerProjectMenus(ctx, request) {
@@ -705,14 +1179,34 @@ function registerProjectMenus(ctx, request) {
     id: "project-bookshelf.actions",
     target: "bookshelf-project",
     order: 100,
-    observe: (book) => [ctx.workspaces.list, ctx.locale, ...["rename", "delete"].map((action) => ctx.remoteAccess.source("workspace", book.id, "workspace/" + action))],
+    observe: (book) => [
+      ctx.workspaces.list,
+      ctx.locale,
+      ...["rename", "delete"].map((action) => ctx.remoteAccess.source("workspace", book.id, "workspace/" + action))
+    ],
     resolve: async (book, signal) => {
       if (!ctx.workspaces.list.getSnapshot().items.some((row) => row.workspaceId === book.id)) return [];
       const zh2 = ctx.locale.getLocale().active.toLowerCase().startsWith("zh");
       const allowed = (action) => ctx.remoteAccess.source("workspace", book.id, "workspace/" + action).getSnapshot();
       const entries = [];
-      if (allowed("rename")) entries.push({ id: "rename", label: zh2 ? "重命名" : "Rename", icon: { key: "workspace.rename" }, run: () => request({ action: "rename", book }) });
-      entries.push({ id: "settings", label: zh2 ? "项目设置" : "Project settings", icon: { key: "project-bookshelf.settings" }, run: () => request({ action: "settings", book }) });
+      entries.push({
+        id: book.pinned ? "unpin" : "pin",
+        label: book.pinned ? zh2 ? "取消置顶" : "Unpin project" : zh2 ? "置顶项目" : "Pin project",
+        icon: { key: book.pinned ? "project-bookshelf.unpin" : "project-bookshelf.pin" },
+        run: () => request({ action: book.pinned ? "unpin" : "pin", book })
+      });
+      if (allowed("rename")) entries.push({
+        id: "rename",
+        label: zh2 ? "重命名" : "Rename",
+        icon: { key: "workspace.rename" },
+        run: () => request({ action: "rename", book })
+      });
+      entries.push({
+        id: "settings",
+        label: zh2 ? "项目设置" : "Project settings",
+        icon: { key: "project-bookshelf.settings" },
+        run: () => request({ action: "settings", book })
+      });
       const target = { kind: "workspace", value: { workspaceId: book.id, path: book.path, displayTitle: book.name } };
       const native = ctx.contextMenus.resolve(target);
       let views;
@@ -723,17 +1217,28 @@ function registerProjectMenus(ctx, request) {
       } finally {
         native.dispose();
       }
-      const convert = (view) => ({ ...view, children: view.children?.map(convert), run: async () => {
-        const fresh = ctx.contextMenus.resolve(target);
-        try {
-          await fresh.ready;
-          fresh.select(view.id);
-        } finally {
-          fresh.dispose();
+      const convert = (view) => ({
+        ...view,
+        children: view.children?.map(convert),
+        run: async () => {
+          const fresh = ctx.contextMenus.resolve(target);
+          try {
+            await fresh.ready;
+            fresh.select(view.id);
+          } finally {
+            fresh.dispose();
+          }
         }
-      } });
+      });
       entries.push(...views.filter((view) => !["workspace.rename", "workspace.delete", "workspace.appearance"].some((owner) => view.id.includes(encodeURIComponent(owner) + "/"))).map(convert));
-      if (allowed("delete")) entries.push({ id: "delete", label: zh2 ? "删除工作区" : "Remove workspace", icon: { key: "workspace.delete" }, danger: true, separatorBefore: true, run: () => request({ action: "delete", book }) });
+      if (allowed("delete")) entries.push({
+        id: "delete",
+        label: zh2 ? "移除项目" : "Remove project",
+        icon: { key: "workspace.delete" },
+        danger: true,
+        separatorBefore: true,
+        run: () => request({ action: "delete", book })
+      });
       return entries;
     }
   }));
@@ -760,80 +1265,526 @@ function watchNewProjects(source, onAdded) {
   update();
   return release;
 }
-async function pickProjectDirectory(desktop, remote) {
-  if (desktop) return { kind: "native", path: await desktop.pick() };
-  const result = await remote.pick();
-  if (result.ok) return { kind: "native", path: result.value };
-  if (result.error.code === "directory-picker/unavailable" && result.error.details?.capability === "browse") return { kind: "browse" };
-  throw new Error(result.error.message);
+async function chooseProjectDirectory({ desktop, uiWorkspace } = {}) {
+  try {
+    if (desktop && typeof desktop.pick === "function") {
+      const path = await desktop.pick();
+      return { kind: "native", path: path ?? null };
+    }
+    if (uiWorkspace && typeof uiWorkspace.pickDirectory === "function") {
+      const path = await uiWorkspace.pickDirectory();
+      return { kind: "native", path: path || null };
+    }
+    return { kind: "browse" };
+  } catch {
+    return { kind: "browse" };
+  }
 }
 
+// src/shelf.module.css
+var shelf_default = {
+  shelf: "shelf_shelf",
+  header: "shelf_header",
+  heading: "shelf_heading",
+  headingLabel: "shelf_headingLabel",
+  activity: "shelf_activity",
+  activityItem: "shelf_activityItem",
+  headerActions: "shelf_headerActions",
+  iconButton: "shelf_iconButton",
+  scroll: "shelf_scroll",
+  railButton: "shelf_railButton",
+  spinner: "shelf_spinner",
+  bookshelfSpin: "shelf_bookshelfSpin",
+  waitingDot: "shelf_waitingDot",
+  unreadDot: "shelf_unreadDot",
+  signalDot: "shelf_signalDot",
+  bookSection: "shelf_bookSection",
+  bookRow: "shelf_bookRow",
+  bookToggle: "shelf_bookToggle",
+  miniSlot: "shelf_miniSlot",
+  bookText: "shelf_bookText",
+  bookLine: "shelf_bookLine",
+  bookName: "shelf_bookName",
+  bookTime: "shelf_bookTime",
+  bookMeta: "shelf_bookMeta",
+  pinMark: "shelf_pinMark",
+  chevron: "shelf_chevron",
+  bookMenu: "shelf_bookMenu",
+  bookBody: "shelf_bookBody",
+  tocHead: "shelf_tocHead",
+  tocTitle: "shelf_tocTitle",
+  tocActions: "shelf_tocActions",
+  tocTextButton: "shelf_tocTextButton",
+  tocIconButton: "shelf_tocIconButton",
+  chapters: "shelf_chapters",
+  chapter: "shelf_chapter",
+  chapterOpen: "shelf_chapterOpen",
+  chapterTitle: "shelf_chapterTitle",
+  chapterState: "shelf_chapterState",
+  chapterTime: "shelf_chapterTime",
+  chapterActions: "shelf_chapterActions",
+  rowIconButton: "shelf_rowIconButton",
+  rowError: "shelf_rowError",
+  bookFoot: "shelf_bookFoot",
+  footButton: "shelf_footButton",
+  message: "shelf_message",
+  empty: "shelf_empty",
+  emptyAction: "shelf_emptyAction",
+  error: "shelf_error",
+  modeButton: "shelf_modeButton"
+};
+
+// src/overlays.module.css
+var overlays_default = {
+  paletteDialog: "overlays_paletteDialog",
+  catalogDialog: "overlays_catalogDialog",
+  folderDialog: "overlays_folderDialog",
+  smallDialog: "overlays_smallDialog",
+  dialogHeader: "overlays_dialogHeader",
+  closeButton: "overlays_closeButton",
+  catalogTools: "overlays_catalogTools",
+  searchBox: "overlays_searchBox",
+  paletteInput: "overlays_paletteInput",
+  clearSearch: "overlays_clearSearch",
+  chipRow: "overlays_chipRow",
+  chip: "overlays_chip",
+  catalogScroll: "overlays_catalogScroll",
+  coverGrid: "overlays_coverGrid",
+  coverItem: "overlays_coverItem",
+  addBook: "overlays_addBook",
+  addBookMark: "overlays_addBookMark",
+  addBookHint: "overlays_addBookHint",
+  empty: "overlays_empty",
+  catalogEmpty: "overlays_catalogEmpty",
+  clearFilters: "overlays_clearFilters",
+  paletteInputRow: "overlays_paletteInputRow",
+  paletteClose: "overlays_paletteClose",
+  paletteResults: "overlays_paletteResults",
+  paletteSection: "overlays_paletteSection",
+  paletteSectionTitle: "overlays_paletteSectionTitle",
+  paletteRow: "overlays_paletteRow",
+  resultMini: "overlays_resultMini",
+  resultText: "overlays_resultText",
+  resultTitle: "overlays_resultTitle",
+  resultMeta: "overlays_resultMeta",
+  resultSnippet: "overlays_resultSnippet",
+  paletteNote: "overlays_paletteNote",
+  paletteEmpty: "overlays_paletteEmpty",
+  paletteFooter: "overlays_paletteFooter",
+  paletteHint: "overlays_paletteHint",
+  paletteGallery: "overlays_paletteGallery",
+  mark: "overlays_mark",
+  folderForm: "overlays_folderForm",
+  folderPath: "overlays_folderPath",
+  fieldLabel: "overlays_fieldLabel",
+  pathRow: "overlays_pathRow",
+  pathButton: "overlays_pathButton",
+  input: "overlays_input",
+  crumbs: "overlays_crumbs",
+  crumb: "overlays_crumb",
+  folderList: "overlays_folderList",
+  folderRow: "overlays_folderRow",
+  folderEmpty: "overlays_folderEmpty",
+  error: "overlays_error",
+  smallForm: "overlays_smallForm",
+  smallBody: "overlays_smallBody",
+  confirmText: "overlays_confirmText",
+  note: "overlays_note",
+  field: "overlays_field",
+  dialogFooter: "overlays_dialogFooter",
+  outlineButton: "overlays_outlineButton",
+  primaryButton: "overlays_primaryButton",
+  dangerButton: "overlays_dangerButton"
+};
+
 // src/client.jsx
-var import_jsx_runtime3 = require("react/jsx-runtime");
+var import_jsx_runtime5 = require("react/jsx-runtime");
 var same = (value) => value;
-var zh = { shelf: "项目书架", native: "原版工作区", bookshelf: "书架模式", library: "全部项目", browse: "选择项目", search: "搜索项目、会话或分类", chapters: "会话", resume: "继续", edit: "编辑封面", new: "新会话", none: "这个项目还没有会话", empty: "添加文件夹，开始你的第一本书", add: "添加项目", addHint: "选择文件夹，设计封面", close: "关闭", status: "开发中", done: "已完成", unnamed: "未命名会话", blank: "新会话", ungrouped: "未分组", count: "个会话", unmatched: "没有匹配的项目或会话", more: "展开其余会话", less: "收起会话", activity: "待处理", running: "工作中", runningCount: (n) => n + " 段对话工作中", waitingCount: (n) => n + " 段待处理", unread: "有新进展", category: "全部分类", path: "项目文件夹路径", loading: "正在载入项目…", archived: "已归档", showArchived: "查看归档", hideArchived: "返回会话", restore: "恢复会话", menu: "会话操作", chooseFolder: "浏览文件夹", useFolder: "使用此文件夹", browseFolder: "选择项目文件夹", parent: "上一级", storage: "无法保存视图设置，请检查浏览器存储权限" };
-var en = { shelf: "Project Bookshelf", native: "Original workspace", bookshelf: "Bookshelf mode", library: "All projects", browse: "Choose a project", search: "Search projects, conversations or categories", chapters: "Conversations", resume: "Resume", edit: "Edit cover", new: "New session", none: "No conversations yet", empty: "Add a folder to start your first book", add: "Add project", addHint: "Choose a folder and design its cover", close: "Close", status: "In progress", done: "Completed", unnamed: "Untitled conversation", blank: "New session", ungrouped: "Ungrouped", count: "sessions", unmatched: "No matching projects or conversations", more: "Show remaining conversations", less: "Show fewer", activity: "Needs attention", running: "Working", runningCount: (n) => n + " working", waitingCount: (n) => n + " awaiting you", unread: "New activity", category: "All categories", path: "Project folder path", loading: "Loading projects…", archived: "Archived", showArchived: "View archives", hideArchived: "Back to conversations", restore: "Restore conversation", menu: "Conversation actions", chooseFolder: "Browse folders", useFolder: "Use this folder", browseFolder: "Choose project folder", parent: "Parent folder", storage: "Cannot save view preference. Check browser storage permissions." };
+var CHAPTER_LIMIT = 8;
+var CHANGE_EVENT = "dsh-project-bookshelf:change";
+var errorMessage = (error) => error instanceof Error ? error.message : String(error);
+var normalizePath = (value) => String(value ?? "").replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
 function useCopy(actions) {
-  const language = (0, import_react2.useSyncExternalStore)(actions.subscribeLocale, actions.language);
-  return [language.toLowerCase().startsWith("zh") ? zh : en, language];
+  const language = (0, import_react3.useSyncExternalStore)(actions.subscribeLocale, actions.language);
+  return (0, import_react3.useMemo)(() => createCopy(language), [language]);
+}
+function useNow() {
+  const [now, setNow] = (0, import_react3.useState)(() => Date.now());
+  (0, import_react3.useEffect)(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 6e4);
+    return () => window.clearInterval(timer);
+  }, []);
+  return now;
+}
+function formatWhen(t, at, now) {
+  const bucket = relativeTime(at, now);
+  return t("time." + bucket.unit, { n: bucket.n });
+}
+function fullDate(at, language) {
+  if (typeof at !== "number" || !Number.isFinite(at)) return "";
+  try {
+    return new Date(at).toLocaleString(language.toLowerCase().startsWith("zh") ? "zh-CN" : "en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  } catch {
+    return new Date(at).toLocaleString();
+  }
 }
 function Activity({ activity, copy, compact = false }) {
-  if (!activity.running && !activity.waiting) return null;
-  const label = [activity.running && copy.runningCount(activity.running), activity.waiting && copy.waitingCount(activity.waiting)].filter(Boolean).join(" · ");
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: shelf_default.activity, role: "status", "aria-label": label, title: label, "data-project-activity": "", "data-running": activity.running, "data-waiting": activity.waiting, children: [
-    activity.running > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.spinner, "aria-hidden": "true" }),
-      compact ? activity.running : copy.runningCount(activity.running)
+  const { running, waiting } = activity;
+  if (!running && !waiting) return null;
+  const label = [
+    running ? copy.t("shelf.runningCount", { n: running }) : "",
+    waiting ? copy.t("shelf.waitingCount", { n: waiting }) : ""
+  ].filter(Boolean).join(" · ");
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.activity, role: "status", "aria-label": label, title: label, "data-project-activity": "", children: [
+    running > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.activityItem, "data-running": "", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.spinner, "aria-hidden": "true" }),
+      compact ? running : copy.t("shelf.runningCount", { n: running })
     ] }),
-    activity.waiting > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.waitingDot, "aria-hidden": "true" }),
-      compact ? activity.waiting : copy.waitingCount(activity.waiting)
+    waiting > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.activityItem, "data-waiting": "", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.waitingDot, "aria-hidden": "true" }),
+      compact ? waiting : copy.t("shelf.waitingCount", { n: waiting })
     ] })
   ] });
 }
+function CoverSignal({ activity, showUnread, copy }) {
+  if (activity.running > 0 || activity.waiting > 0) return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity, copy, compact: true });
+  if (showUnread && activity.unread > 0) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.signalDot, role: "status", "aria-label": copy.t("shelf.unread"), title: copy.t("shelf.unread") });
+  }
+  return null;
+}
 function NewChapter({ book, actions, useWorkspaceAccess, copy }) {
   const allowed = useWorkspaceAccess(book.id, "session/create");
-  return allowed && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", title: copy.new, "aria-label": copy.new, onClick: () => actions.start(book.id), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconNewChatOutlineRegular, { size: 16 }) });
+  if (!allowed) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+    "button",
+    {
+      type: "button",
+      className: shelf_default.tocTextButton,
+      title: copy.t("shelf.newSession"),
+      onClick: () => actions.start(book.id),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconNewChat, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: copy.t("shelf.newSession") })
+      ]
+    }
+  );
 }
-function Chapter({ session, archived, current, copy, actions, useContextMenu, renderFactorySlot }) {
+function Chapter({ session, archived, current, pinned, status, copy, actions, useContextMenu, renderFactorySlot, language, now }) {
   const { getTriggerProps } = useContextMenu();
-  const [error, setError] = (0, import_react2.useState)("");
-  const title = session.blank ? copy.blank : session.title || copy.unnamed;
+  const [error, setError] = (0, import_react3.useState)("");
+  const title = session.blank ? copy.t("shelf.blank") : session.title?.trim() || copy.t("shelf.untitled");
   const target = session.blank ? void 0 : { kind: "session", value: { sessionId: session.id, displayTitle: title } };
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.chapter, "data-current": current || void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+  const pending = !archived && Boolean(status?.pendingInteraction);
+  const running = !archived && !pending && Boolean(status?.running ?? session.running);
+  const unread = !archived && !pending && !running && Boolean(status?.completionUnread);
+  const when = formatWhen(copy.t, session.updatedAt, now);
+  const stamp = fullDate(session.updatedAt, language);
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.chapter, "data-current": current || void 0, "data-archived": archived || void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
       "button",
       {
         type: "button",
         className: shelf_default.chapterOpen,
-        "aria-current": current || void 0,
+        "aria-current": current ? "true" : void 0,
+        "aria-disabled": archived || void 0,
+        title: stamp ? title + " · " + stamp : title,
         ...getTriggerProps(target),
-        title,
         onClick: () => {
           if (!archived) actions.open(session.id);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: title }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { className: shelf_default.chapterStatus, children: session.pending ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.waitingDot, "aria-hidden": "true" }),
-            copy.activity
-          ] }) : session.running ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.spinner, "aria-hidden": "true" }),
-            copy.running
-          ] }) : session.unread ? "●" : archived ? copy.archived : "" })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.chapterTitle, children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.chapterState, children: [
+            pending && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.waitingDot, role: "img", "aria-label": copy.t("shelf.waiting"), title: copy.t("shelf.waiting") }),
+            running && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.spinner, role: "img", "aria-label": copy.t("shelf.running"), title: copy.t("shelf.running") }),
+            unread && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.unreadDot, role: "img", "aria-label": copy.t("shelf.unread"), title: copy.t("shelf.unread") }),
+            pinned && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.pinMark, title: copy.t("shelf.pinned"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPin, { size: 11 }) }),
+            session.updatedAt !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("time", { className: shelf_default.chapterTime, dateTime: new Date(session.updatedAt).toISOString(), children: when })
+          ] })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.chapterActions, children: [
-      archived && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", title: copy.restore, "aria-label": copy.restore, onClick: () => actions.restore(session.id).catch((e) => setError(e.message)), children: "↶" }),
-      target && renderFactorySlot("contextMenu.button", { target, label: copy.menu, className: shelf_default.menu })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.chapterActions, children: [
+      archived && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "button",
+        {
+          type: "button",
+          className: shelf_default.rowIconButton,
+          title: copy.t("shelf.restore"),
+          "aria-label": copy.t("shelf.restore"),
+          onClick: () => {
+            actions.restore(session.id).catch((error2) => {
+              setError(errorMessage(error2));
+            });
+          },
+          children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconUnarchive, { size: 14 })
+        }
+      ),
+      target && renderFactorySlot("contextMenu.button", { target, label: copy.t("shelf.sessionMenu"), size: "row" })
     ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { role: "alert", className: shelf_default.error, children: error })
+    error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { role: "alert", className: shelf_default.rowError, children: error })
+  ] });
+}
+function Highlight({ text, query }) {
+  const value = typeof text === "string" ? text : "";
+  const needle = query.trim();
+  if (!needle) return value;
+  const lower = value.toLocaleLowerCase();
+  const target = needle.toLocaleLowerCase();
+  if (!target || !lower.includes(target)) return value;
+  const parts = [];
+  let from = 0;
+  while (from < value.length) {
+    const at = lower.indexOf(target, from);
+    if (at === -1) {
+      parts.push(value.slice(from));
+      break;
+    }
+    if (at > from) parts.push(value.slice(from, at));
+    parts.push(/* @__PURE__ */ (0, import_jsx_runtime5.jsx)("mark", { className: overlays_default.mark, children: value.slice(at, at + target.length) }, at));
+    from = at + target.length;
+  }
+  return parts;
+}
+function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, searchSessions }) {
+  const { t, language } = copy;
+  const [query, setQuery] = (0, import_react3.useState)("");
+  const [active, setActive] = (0, import_react3.useState)(0);
+  const [remote, setRemote] = (0, import_react3.useState)({ query: "", status: "idle", items: [], hasMore: false, failed: false });
+  const listRef = (0, import_react3.useRef)(null);
+  const needle = query.trim().toLocaleLowerCase();
+  const all = (0, import_react3.useMemo)(() => searchableSessions(books, archived), [books, archived]);
+  const projectMatches = (0, import_react3.useMemo)(() => needle ? books.filter((book) => matchBook(book, query)).slice(0, 12) : [], [books, needle, query]);
+  const localSessions = (0, import_react3.useMemo)(() => needle ? all.filter((row) => (row.session.title?.trim() || "").toLocaleLowerCase().includes(needle)).slice(0, 12) : [], [all, needle]);
+  const recent = (0, import_react3.useMemo)(() => needle ? [] : all.slice(0, 9), [all, needle]);
+  (0, import_react3.useEffect)(() => {
+    const q = query.trim();
+    if (!q || q.length < 2) {
+      setRemote({ query: q, status: "idle", items: [], hasMore: false, failed: false });
+      return;
+    }
+    const controller = new AbortController();
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      setRemote({ query: q, status: "loading", items: [], hasMore: false, failed: false });
+      Promise.resolve(searchSessions(q, controller.signal)).then((result) => {
+        if (!alive || controller.signal.aborted) return;
+        setRemote({
+          query: q,
+          status: "ready",
+          items: Array.isArray(result?.items) ? result.items : [],
+          hasMore: Boolean(result?.hasMore),
+          failed: Boolean(result?.failed)
+        });
+      }).catch(() => {
+        if (alive && !controller.signal.aborted) setRemote({ query: q, status: "error", items: [], hasMore: false, failed: true });
+      });
+    }, 300);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, searchSessions]);
+  const contentRows = (0, import_react3.useMemo)(() => {
+    const q = query.trim();
+    if (!q || remote.query !== q || remote.items.length === 0) return [];
+    const results = [];
+    const seen = new Set(localSessions.map((row) => row.session.id));
+    for (const item of remote.items) {
+      const id = item?.sessionId;
+      if (typeof id !== "string" || seen.has(id) || archived.has(id)) continue;
+      const session = sessions.byId[id];
+      if (!session || session.blank || session.origin === "subagent" || session.origin === "side") continue;
+      const book = books.find((row) => row.memberIds.includes(id));
+      if (!book) continue;
+      seen.add(id);
+      results.push({ session, book, snippet: typeof item.snippet === "string" ? item.snippet : "" });
+      if (results.length >= 8) break;
+    }
+    return results;
+  }, [query, remote, localSessions, sessions, books, archived]);
+  const sections = [];
+  if (!needle) {
+    if (recent.length) sections.push({ id: "recent", title: t("shelf.recent"), items: recent.map((row) => ({ kind: "session", row })) });
+  } else {
+    if (projectMatches.length) sections.push({ id: "projects", title: t("shelf.searchProject"), items: projectMatches.map((book) => ({ kind: "book", book })) });
+    if (localSessions.length) sections.push({ id: "sessions", title: t("shelf.searchSession"), items: localSessions.map((row) => ({ kind: "session", row })) });
+    const currentQuery = remote.query === query.trim();
+    const searching = currentQuery && remote.status === "loading";
+    const failed = currentQuery && remote.failed;
+    if (contentRows.length || searching || failed) sections.push({
+      id: "content",
+      title: t("shelf.searchContent"),
+      items: contentRows.map((row) => ({ kind: "content", row })),
+      searching,
+      failed,
+      hasMore: currentQuery && remote.status === "ready" && remote.hasMore && contentRows.length > 0
+    });
+  }
+  const flat = sections.flatMap((section) => section.items);
+  (0, import_react3.useEffect)(() => {
+    setActive(0);
+  }, [query]);
+  (0, import_react3.useEffect)(() => {
+    if (active >= flat.length) setActive(flat.length ? flat.length - 1 : 0);
+  }, [active, flat.length]);
+  (0, import_react3.useEffect)(() => {
+    listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [active, flat.length, query]);
+  function activate(item) {
+    if (!item) return;
+    if (item.kind === "book") onOpenBook(item.book);
+    else onOpenSession(item.row.session, item.row.book);
+  }
+  function onInputKeyDown(event) {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (flat.length) setActive((index) => (index + 1) % flat.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (flat.length) setActive((index) => (index - 1 + flat.length) % flat.length);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      activate(flat[active]);
+    }
+  }
+  function statusOf(session) {
+    const status = statuses.get(session.id);
+    if (status?.pendingInteraction) return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.waitingDot, title: t("shelf.waiting") });
+    if (status?.running) return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.spinner, title: t("shelf.running") });
+    return null;
+  }
+  function sessionRow(item, index) {
+    const { session, book } = item.row;
+    const title = session.title?.trim() || t("shelf.untitled");
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      "button",
+      {
+        type: "button",
+        id: "bookshelf-search-option-" + index,
+        role: "option",
+        className: overlays_default.paletteRow,
+        "aria-selected": index === active,
+        "data-active": index === active || void 0,
+        onMouseMove: () => {
+          if (active !== index) setActive(index);
+        },
+        onClick: () => activate(item),
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultMini, style: coverInk(book.color), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(MiniCover, { icon: book.icon }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.resultText, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultTitle, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Highlight, { text: title, query }) }),
+            item.kind === "content" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultSnippet, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Highlight, { text: item.row.snippet, query }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.resultMeta, children: [
+              book.name,
+              " · ",
+              formatWhen(t, session.updatedAt, now)
+            ] })
+          ] }),
+          statusOf(session)
+        ]
+      },
+      session.id
+    );
+  }
+  let runningIndex = 0;
+  const rendered = sections.map((section) => {
+    const start = runningIndex;
+    runningIndex += section.items.length;
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.paletteSection, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: overlays_default.paletteSectionTitle, children: section.title }),
+      section.items.map((item, offset) => {
+        const index = start + offset;
+        if (item.kind === "book") {
+          const book = item.book;
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              id: "bookshelf-search-option-" + index,
+              role: "option",
+              className: overlays_default.paletteRow,
+              "aria-selected": index === active,
+              "data-active": index === active || void 0,
+              onMouseMove: () => {
+                if (active !== index) setActive(index);
+              },
+              onClick: () => activate(item),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultMini, style: coverInk(book.color), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(MiniCover, { icon: book.icon }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.resultText, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultTitle, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Highlight, { text: book.name, query }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultMeta, children: [book.category, conversationCount(t, book.activeCount)].filter(Boolean).join(" · ") })
+                ] })
+              ]
+            },
+            book.key
+          );
+        }
+        return sessionRow(item, index);
+      }),
+      section.searching && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: overlays_default.paletteNote, children: t("shelf.searching") }),
+      section.failed && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: overlays_default.paletteNote, children: t("shelf.searchFailed") }),
+      section.hasMore && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: overlays_default.paletteNote, children: t("shelf.searchMore") })
+    ] }, section.id);
+  });
+  const queryFailed = remote.failed && remote.query === query.trim();
+  const empty = needle !== "" && flat.length === 0 && remote.status !== "loading" && !queryFailed;
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Modal, { title: t("shelf.search"), onClose, align: "top", className: overlays_default.paletteDialog, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.paletteInputRow, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 16 }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "input",
+        {
+          className: overlays_default.paletteInput,
+          "data-modal-autofocus": true,
+          type: "search",
+          autoComplete: "off",
+          spellCheck: false,
+          role: "combobox",
+          "aria-expanded": "true",
+          "aria-controls": "bookshelf-search-results",
+          "aria-autocomplete": "list",
+          "aria-activedescendant": flat.length ? "bookshelf-search-option-" + active : void 0,
+          "aria-label": t("shelf.search"),
+          placeholder: t("shelf.searchHint"),
+          value: query,
+          onChange: (event) => setQuery(event.target.value),
+          onKeyDown: onInputKeyDown
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.paletteClose, "aria-label": t("shelf.close"), onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 15 }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.paletteResults, id: "bookshelf-search-results", role: "listbox", "aria-label": t("shelf.search"), ref: listRef, children: [
+      rendered,
+      empty && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.paletteEmpty, children: t("shelf.searchEmpty") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("footer", { className: overlays_default.paletteFooter, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.paletteHint, children: t("shelf.searchKeys") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: overlays_default.paletteGallery, onClick: onOpenGallery, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconGallery, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("shelf.openGallery") })
+      ] })
+    ] })
   ] });
 }
 function FolderBrowser({ actions, copy, close, choose }) {
-  const [listing, setListing] = (0, import_react2.useState)(null), [path, setPath] = (0, import_react2.useState)(""), [error, setError] = (0, import_react2.useState)(""), [busy, setBusy] = (0, import_react2.useState)(false);
-  const generation = (0, import_react2.useRef)(0), committing = (0, import_react2.useRef)(false);
+  const { t } = copy;
+  const [listing, setListing] = (0, import_react3.useState)(null);
+  const [path, setPath] = (0, import_react3.useState)("");
+  const [error, setError] = (0, import_react3.useState)("");
+  const [busy, setBusy] = (0, import_react3.useState)(false);
+  const generation = (0, import_react3.useRef)(0);
+  const committing = (0, import_react3.useRef)(false);
   async function browse(next) {
     const request = ++generation.current;
     setBusy(true);
@@ -844,57 +1795,183 @@ function FolderBrowser({ actions, copy, close, choose }) {
         setListing(result);
         setPath(result.path);
       }
-    } catch (e) {
-      if (request === generation.current) setError(e.message);
+    } catch (reason) {
+      if (request === generation.current) setError(errorMessage(reason));
     } finally {
       if (request === generation.current) setBusy(false);
     }
   }
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     void browse();
     return () => {
       generation.current++;
     };
   }, []);
-  async function submit(e) {
-    e.preventDefault();
+  async function submit(event) {
+    event.preventDefault();
     if (committing.current || !path.trim()) return;
     committing.current = true;
     setBusy(true);
     setError("");
     try {
       await choose(path.trim());
-    } catch (e2) {
-      setError(e2.message);
+    } catch (reason) {
+      setError(errorMessage(reason));
+      setBusy(false);
     } finally {
       committing.current = false;
+    }
+  }
+  const crumbs = Array.isArray(listing?.crumbs) ? listing.crumbs : [];
+  const entries = (listing?.entries ?? []).filter((entry) => !entry.hidden);
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Modal, { title: t("shelf.browseFolder"), onClose: () => {
+    if (!committing.current) close();
+  }, className: overlays_default.folderDialog, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { className: overlays_default.folderForm, onSubmit: submit, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: overlays_default.dialogHeader, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: t("shelf.browseFolder") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.closeButton, "aria-label": t("shelf.close"), disabled: busy, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 16 }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.folderPath, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { className: overlays_default.fieldLabel, htmlFor: "bookshelf-folder-path", children: t("shelf.path") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.pathRow, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "button",
+          {
+            type: "button",
+            className: overlays_default.pathButton,
+            title: t("shelf.parent"),
+            "aria-label": t("shelf.parent"),
+            disabled: busy || crumbs.length < 2,
+            onClick: () => {
+              void browse(crumbs[crumbs.length - 2]?.path);
+            },
+            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconArrowLeft, { size: 15 })
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "input",
+          {
+            id: "bookshelf-folder-path",
+            className: overlays_default.input,
+            "data-modal-autofocus": true,
+            value: path,
+            required: true,
+            disabled: busy,
+            spellCheck: false,
+            onChange: (event) => setPath(event.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.outlineButton, disabled: busy, onClick: () => {
+          void browse(path || void 0);
+        }, children: t("shelf.chooseFolder") })
+      ] })
+    ] }),
+    crumbs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: overlays_default.crumbs, "aria-label": t("shelf.path"), children: crumbs.map((crumb) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        className: overlays_default.crumb,
+        disabled: busy,
+        title: crumb.path,
+        onClick: () => {
+          void browse(crumb.path);
+        },
+        children: crumb.name || crumb.path
+      },
+      crumb.path
+    )) }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.folderList, "aria-busy": busy, children: [
+      entries.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: overlays_default.folderRow,
+          disabled: busy,
+          onClick: () => {
+            void browse(entry.path);
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconFolder, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: entry.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconChevron, { size: 13 })
+          ]
+        },
+        entry.path
+      )),
+      !busy && listing && entries.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.folderEmpty, children: t("shelf.foldersEmpty") })
+    ] }),
+    error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { role: "alert", className: overlays_default.error, children: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("footer", { className: overlays_default.dialogFooter, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.outlineButton, disabled: busy, onClick: close, children: t("shelf.cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "submit", className: overlays_default.primaryButton, disabled: busy || !path.trim(), children: t("shelf.useFolder") })
+    ] })
+  ] }) });
+}
+function ProjectActionDialog({ request, actions, copy, onRemoved, close }) {
+  const deleting = request.action === "delete";
+  const [name, setName] = (0, import_react3.useState)(request.book.name);
+  const [busy, setBusy] = (0, import_react3.useState)(false);
+  const [error, setError] = (0, import_react3.useState)("");
+  const working = (0, import_react3.useRef)(false);
+  const title = deleting ? copy.t("shelf.removeTitle") : copy.t("shelf.renameTitle");
+  async function submit(event) {
+    event.preventDefault();
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      if (deleting) await onRemoved(request.book.id);
+      else await actions.rename(request.book.id, name.trim());
+      close();
+    } catch (reason) {
+      setError(errorMessage(reason));
+    } finally {
+      working.current = false;
       setBusy(false);
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.Modal, { open: true, headless: true, title: copy.browseFolder, onClose: () => {
-    if (!committing.current) close();
-  }, className: shelf_default.pathDialog, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: shelf_default.pathForm, onSubmit: submit, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: copy.browseFolder }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "aria-label": copy.close, disabled: busy, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconCloseOutlineRegular, { size: 16 }) })
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Modal, { title, onClose: () => {
+    if (!working.current) close();
+  }, className: overlays_default.smallDialog, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("form", { className: overlays_default.smallForm, onSubmit: submit, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: overlays_default.dialogHeader, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.closeButton, "aria-label": copy.t("shelf.close"), disabled: busy, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 16 }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-      copy.path,
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { "data-modal-autofocus": true, value: path, required: true, disabled: busy, onChange: (e) => setPath(e.target.value) })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.smallBody, children: [
+      deleting ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.confirmText, children: copy.t("shelf.removeConfirm", { name: request.book.name }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.note, children: copy.t("shelf.removeNote") })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: overlays_default.field, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.fieldLabel, children: copy.t("shelf.renameLabel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "input",
+          {
+            className: overlays_default.input,
+            "data-modal-autofocus": true,
+            value: name,
+            disabled: busy,
+            maxLength: 120,
+            onChange: (event) => {
+              setName(event.target.value);
+              setError("");
+            }
+          }
+        )
+      ] }),
+      error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { role: "alert", className: overlays_default.error, children: error })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.folderTools, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: busy, onClick: () => void browse(path || void 0), children: copy.chooseFolder }),
-      listing?.crumbs?.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: busy, onClick: () => void browse(listing.crumbs.at(-2).path), children: copy.parent })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: shelf_default.folders, "aria-busy": busy, children: listing?.entries?.filter((entry) => !entry.hidden).map((entry) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", disabled: busy, onClick: () => void browse(entry.path), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconFolderOpenRegular, { size: 16 }),
-      entry.name,
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "›" })
-    ] }, entry.path)) }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { role: "alert", className: shelf_default.error, children: error }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("footer", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: busy, onClick: close, children: copy.close }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "submit", disabled: busy || !path.trim(), children: copy.useFolder })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("footer", { className: overlays_default.dialogFooter, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.outlineButton, disabled: busy, onClick: close, children: copy.t("shelf.cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "button",
+        {
+          type: "submit",
+          className: deleting ? overlays_default.dangerButton : overlays_default.primaryButton,
+          disabled: busy || !deleting && !name.trim(),
+          children: deleting ? copy.t("shelf.confirmRemove") : copy.t("shelf.rename")
+        }
+      )
     ] })
   ] }) });
 }
@@ -902,335 +1979,743 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   const workspaces = useWorkspaces(same);
   const sessions = useSessions(same);
   const statuses = useSessionStatus(same);
-  const [copy, language] = useCopy(actions);
+  const copy = useCopy(actions);
+  const { t, language } = copy;
   const { bindScrollerRef } = useSectionScroller();
-  const [catalog, setCatalog] = (0, import_react2.useState)(false);
-  const [query, setQuery] = (0, import_react2.useState)("");
-  const [category, setCategory] = (0, import_react2.useState)("");
-  const [selected, select] = (0, import_react2.useState)("");
-  const [all, showAll] = (0, import_react2.useState)(false);
-  const [archives, showArchives] = (0, import_react2.useState)(false);
-  const [edit, setEdit] = (0, import_react2.useState)(null);
   const { getTriggerProps } = useContextMenu();
-  const [projectAction, setProjectAction] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => actions.projectMenu.subscribe((request) => {
-    setCatalog(false);
-    if (request.action === "settings") setEdit(request.book);
-    else setProjectAction(request);
-  }), []);
-  const [picking, setPicking] = (0, import_react2.useState)(false);
-  const [version, refresh] = (0, import_react2.useState)(0);
-  const [error, setError] = (0, import_react2.useState)("");
-  const adding = (0, import_react2.useRef)(false);
-  const previousCurrent = (0, import_react2.useRef)();
-  const current = Object.values(sessions.byId).find((s) => s.retainedBy?.mainView)?.id;
-  (0, import_react2.useEffect)(() => {
-    const update = (e) => {
-      if (!e.key || e.key.startsWith("dsh.project-bookshelf.v1.")) refresh((v) => v + 1);
+  const now = useNow();
+  const rootRef = (0, import_react3.useRef)(null);
+  const [catalog, setCatalog] = (0, import_react3.useState)(false);
+  const [catalogQuery, setCatalogQuery] = (0, import_react3.useState)("");
+  const [catalogCategory, setCatalogCategory] = (0, import_react3.useState)("");
+  const [searchOpen, setSearchOpen] = (0, import_react3.useState)(false);
+  const [expandedKey, setExpandedKey] = (0, import_react3.useState)(void 0);
+  const [archives, setArchives] = (0, import_react3.useState)(false);
+  const [showAll, setShowAll] = (0, import_react3.useState)(false);
+  const [edit, setEdit] = (0, import_react3.useState)(null);
+  const [projectAction, setProjectAction] = (0, import_react3.useState)(null);
+  const [picking, setPicking] = (0, import_react3.useState)(false);
+  const [creating, setCreating] = (0, import_react3.useState)(null);
+  const [prefs, setPrefs] = (0, import_react3.useState)(() => readPrefs(window.localStorage));
+  const [version, refresh] = (0, import_react3.useState)(0);
+  const [error, setError] = (0, import_react3.useState)("");
+  const adding = (0, import_react3.useRef)(false);
+  const togglePinRef = (0, import_react3.useRef)(null);
+  (0, import_react3.useEffect)(() => {
+    const reload = () => {
+      refresh((value) => value + 1);
+      setPrefs(readPrefs(window.localStorage));
     };
-    window.addEventListener("storage", update);
-    window.addEventListener("dsh-project-bookshelf:cover", update);
+    const onStorage = (event) => {
+      if (!event.key || event.key.startsWith("dsh.project-bookshelf.")) reload();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(CHANGE_EVENT, reload);
     return () => {
-      window.removeEventListener("storage", update);
-      window.removeEventListener("dsh-project-bookshelf:cover", update);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(CHANGE_EVENT, reload);
     };
   }, []);
-  const books = (0, import_react2.useMemo)(() => buildBooks(workspaces, sessions, (id) => readCover(window.localStorage, id), copy.ungrouped).map((b) => ({
-    ...b,
-    color: coverColors.includes(b.color) ? b.color : automaticProjectColor(b.key),
-    icon: coverIcons.includes(b.icon) ? b.icon : "folder"
-  })), [workspaces, sessions, version, copy]);
-  (0, import_react2.useEffect)(() => {
-    if (!current) return;
-    const previous = previousCurrent.current;
-    previousCurrent.current = current;
-    if (previous === void 0 && selected) return;
-    const owner = books.find((b) => b.memberIds.includes(current));
-    if (owner) {
-      select(owner.key);
-      showAll(false);
+  const books = (0, import_react3.useMemo)(() => buildBooks(workspaces, sessions, (id) => readCover(window.localStorage, id), t("shelf.ungrouped"), {
+    pinnedProjects: prefs.pinnedProjects
+  }).map((book) => ({
+    ...book,
+    color: coverColors.includes(book.color) ? book.color : automaticProjectColor(book.key),
+    icon: coverIcons.includes(book.icon) ? book.icon : "folder"
+  })), [workspaces, sessions, version, t, prefs]);
+  const archivedSet = (0, import_react3.useMemo)(() => new Set(workspaces.archivedSessionIds ?? []), [workspaces.archivedSessionIds]);
+  const pinnedSessionSet = (0, import_react3.useMemo)(() => new Set(workspaces.pinnedSessionIds ?? []), [workspaces.pinnedSessionIds]);
+  const current = (0, import_react3.useMemo)(() => currentSessionId(sessions), [sessions]);
+  const ownerKey = (0, import_react3.useMemo)(() => current ? books.find((book) => book.memberIds.includes(current))?.key : void 0, [current, books]);
+  const categories = (0, import_react3.useMemo)(() => categoryList(books), [books]);
+  const expanded = expandedKey === void 0 ? ownerKey ?? books[0]?.key ?? null : expandedKey === "" ? null : expandedKey;
+  const expandedBook = expanded ? books.find((book) => book.key === expanded) : void 0;
+  const expandedRef = (0, import_react3.useRef)(expanded);
+  expandedRef.current = expanded;
+  (0, import_react3.useEffect)(() => {
+    if (!ownerKey) return;
+    if (expandedRef.current === ownerKey) return;
+    setExpandedKey(ownerKey);
+    setShowAll(false);
+    const book = books.find((item) => item.key === ownerKey);
+    setArchives(Boolean(book && book.activeCount === 0 && book.archivedCount > 0));
+  }, [ownerKey]);
+  (0, import_react3.useEffect)(() => {
+    if (expandedKey && expandedKey !== "" && books.length > 0 && !books.some((book) => book.key === expandedKey)) {
+      setExpandedKey(void 0);
+      setArchives(false);
+      setShowAll(false);
     }
-  }, [current]);
-  const book = books.find((b) => b.key === selected) || books.find((b) => b.memberIds.includes(current)) || books[0];
+  }, [books, expandedKey]);
+  (0, import_react3.useEffect)(() => {
+    if (archives && expandedBook && expandedBook.archivedCount === 0) setArchives(false);
+  }, [archives, expandedBook]);
+  (0, import_react3.useEffect)(() => {
+    const onKeyDown = (event) => {
+      if (event.key !== "/" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"], [role="combobox"]')) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      event.preventDefault();
+      setSearchOpen(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+  (0, import_react3.useEffect)(() => actions.projectMenu.subscribe((request) => {
+    setCatalog(false);
+    setSearchOpen(false);
+    if (request.action === "settings") setEdit(request.book);
+    else if (request.action === "pin" || request.action === "unpin") togglePinRef.current?.(request.book.id);
+    else setProjectAction(request);
+  }), []);
   const canCreate = useRemoteAccess("workspace/create");
   const canAdd = canCreate;
-  const canRemove = useWorkspaceAccess(edit?.id || book?.id || "", "workspace/delete");
-  async function adopt(path) {
-    const project = await actions.create(path);
-    select(project.workspaceId);
+  const canRemove = useWorkspaceAccess(edit?.id || "", "workspace/delete");
+  const activityOf = (book) => bookActivity(book, statuses);
+  const totalActivity = bookActivity({ memberIds: books.flatMap((book) => book.memberIds) }, statuses);
+  function reveal(book) {
+    if (!book) return;
+    if (current && book.memberIds.includes(current)) return;
+    const latest = book.chapters.filter((session) => !session.blank).reduce((latest2, session) => !latest2 || (session.updatedAt ?? 0) > (latest2.updatedAt ?? 0) ? session : latest2, void 0);
+    if (latest) actions.open(latest.id);
+    else if (book.id) actions.start(book.id);
+  }
+  function prefersArchive(book) {
+    return Boolean(book && book.activeCount === 0 && book.archivedCount > 0);
+  }
+  function expandBook(book) {
+    setExpandedKey(book.key);
+    setShowAll(false);
+    setArchives(prefersArchive(book));
+    reveal(book);
+  }
+  function choose(book) {
+    setCatalog(false);
+    setCatalogQuery("");
+    setCatalogCategory("");
+    setSearchOpen(false);
+    expandBook(book);
+  }
+  function toggleBook(book) {
+    if (expanded === book.key) {
+      setExpandedKey("");
+      setArchives(false);
+      setShowAll(false);
+      return;
+    }
+    expandBook(book);
+  }
+  function closeCatalog() {
+    setCatalog(false);
+    setCatalogQuery("");
+    setCatalogCategory("");
+  }
+  function openCatalog() {
+    setCatalogQuery("");
+    setCatalogCategory("");
+    setCatalog(true);
+  }
+  function openSearch() {
+    setSearchOpen(true);
+  }
+  function beginCreate(path) {
     setPicking(false);
-    actions.start(project.workspaceId);
+    if (!path) return;
+    setCatalog(false);
+    setSearchOpen(false);
+    const target = normalizePath(path);
+    const existing = books.find((book) => book.id && book.path && normalizePath(book.path) === target);
+    if (existing) {
+      setExpandedKey(existing.key);
+      setShowAll(false);
+      setArchives(prefersArchive(existing));
+      reveal(existing);
+      return;
+    }
+    setCreating({ path, folder: folderTitle(path) || path });
   }
   async function beginAdd() {
     if (adding.current) return;
     adding.current = true;
     setError("");
     setCatalog(false);
+    setSearchOpen(false);
     try {
       const picked = await actions.pickFolder();
       if (picked.kind === "browse") setPicking(true);
-      else if (picked.path) await adopt(picked.path);
-    } catch (e) {
-      setError(e.message);
+      else if (picked.path) beginCreate(picked.path);
+    } catch (reason) {
+      setError(errorMessage(reason));
     } finally {
       adding.current = false;
     }
   }
-  const categories = [...new Set(books.map((b) => b.category).filter(Boolean))];
-  const needle = query.trim().toLocaleLowerCase();
-  const filtered = books.filter((b) => (!category || category === b.category) && (matchBook(b, query) || b.allSessions.some((s) => s.title?.toLocaleLowerCase().includes(needle))));
-  const openCatalog = () => {
-    setQuery("");
-    setCategory("");
-    setCatalog(true);
-  };
-  function reveal(b) {
-    if (!b) return;
-    if (current && b.memberIds.includes(current)) return;
-    const latest = b.chapters.filter((s) => !s.blank).reduce((latest2, s) => !latest2 || s.updatedAt > latest2.updatedAt ? s : latest2, void 0);
-    if (latest) actions.open(latest.id);
-    else if (b.id) actions.start(b.id);
+  function togglePin(id) {
+    if (!id) return;
+    const pinned = prefs.pinnedProjects.includes(id) ? prefs.pinnedProjects.filter((value) => value !== id) : [id, ...prefs.pinnedProjects];
+    const next = writePrefs(window.localStorage, { pinnedProjects: pinned });
+    setPrefs(next);
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
-  const choose = (b) => {
-    select(b.key);
-    showAll(false);
-    showArchives(false);
-    setCatalog(false);
-    setQuery("");
-    reveal(b);
-  };
-  const bookSessions = book ? chapterList(book.memberIds, sessions.byId, new Set(workspaces.archivedSessionIds), { archives, current, pinned: workspaces.pinnedSessionIds }) : [];
-  const first = book?.chapters.filter((s) => !s.blank).reduce((latest, s) => !latest || s.updatedAt > latest.updatedAt ? s : latest, void 0);
-  const activityOf = (b) => bookActivity(b, statuses);
-  const totalActivity = bookActivity({ memberIds: books.flatMap((b) => b.memberIds) }, statuses);
-  const adjacent = books.filter((b) => b.key !== book?.key).slice(0, 2);
-  const visible = (all ? bookSessions : bookSessions.slice(0, 12)).map((s) => ({ ...s, pending: statuses.get(s.id)?.pendingInteraction, running: statuses.get(s.id)?.running, unread: statuses.get(s.id)?.completionUnread }));
-  function cover(b) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectCover, { ...b, imprint: b.category || (b.id ? b.status === "completed" ? copy.done : copy.status : ""), caption: b.chapters.filter((s) => !s.blank).length + " " + copy.count, signal: activityOf(b).running || activityOf(b).waiting ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Activity, { activity: activityOf(b), copy }) : b.notifications === "all" && b.chapters.some((s) => statuses.get(s.id)?.completionUnread) ? copy.unread : void 0 });
-  }
+  togglePinRef.current = togglePin;
   async function save(value) {
-    await actions.save(edit.id, value);
-    select(edit.id);
-    refresh((v) => v + 1);
-    reveal(edit);
+    const id = edit.id;
+    await actions.save(id, value);
+    setExpandedKey(id);
+    if (edit) reveal(edit);
   }
-  async function remove(id) {
+  async function removeProject(id) {
     await actions.remove(id);
-    select("");
-    showArchives(false);
-    refresh((v) => v + 1);
+    setExpandedKey(void 0);
+    setArchives(false);
+    setShowAll(false);
+    if (prefs.pinnedProjects.includes(id)) {
+      const next = writePrefs(window.localStorage, { pinnedProjects: prefs.pinnedProjects.filter((value) => value !== id) });
+      setPrefs(next);
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    }
+    refresh((value) => value + 1);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { ref: wide ? bindScrollerRef : void 0, className: shelf_default.shelf, "data-bookshelf": "", "data-wide": wide, children: wide ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: shelf_default.toolbar, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { children: [
-          copy.shelf,
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Activity, { activity: totalActivity, copy, compact: true })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "aria-label": copy.search, title: copy.search, onClick: openCatalog, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconSearchOutlineRegular, { size: 16 }) }),
-        canAdd && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "aria-label": copy.add, title: copy.add, onClick: beginAdd, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconFolderOpenRegular, { size: 16 }) })
-      ] }),
-      book ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: shelf_default.volume, style: coverInk(book.color), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.jacket, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: shelf_default.coverButton, ...getTriggerProps(projectMenuTarget(book)), title: copy.browse, "aria-label": copy.browse, onClick: openCatalog, children: cover(book) }),
-          first && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: shelf_default.resume, onClick: () => actions.open(first.id), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: copy.resume }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: first.title || copy.unnamed }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconChevronRightOutlineRegular, { size: 14 })
-          ] })
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.switcher, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: shelf_default.libraryButton, onClick: openCatalog, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconLayersOutlineRegular, { size: 15 }),
-            copy.library,
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: books.filter((b) => b.id).length }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconChevronRightOutlineRegular, { size: 12 })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+  function toNative() {
+    try {
+      actions.mode.set(true);
+    } catch {
+      setError(t("shelf.storageError"));
+    }
+  }
+  function cover(book) {
+    const activity = activityOf(book);
+    const showUnread = book.notifications === "all";
+    const preview = coverText(t, {
+      category: book.category,
+      status: book.status,
+      hasProject: Boolean(book.id),
+      activeCount: book.activeCount,
+      archivedCount: book.archivedCount
+    });
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      ProjectCover,
+      {
+        name: book.name,
+        folder: book.folder,
+        color: book.color,
+        icon: book.icon,
+        imprint: preview.imprint,
+        caption: preview.caption,
+        signal: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(CoverSignal, { activity, showUnread, copy })
+      }
+    );
+  }
+  function renderBook(book) {
+    const open = expanded === book.key;
+    const isOwner = Boolean(current && book.memberIds.includes(current));
+    const activity = activityOf(book);
+    const showUnread = book.notifications === "all";
+    const meta = [
+      book.category,
+      t(book.activeCount === 1 ? "shelf.countCompactOne" : "shelf.countCompact", { n: book.activeCount }),
+      book.archivedCount > 0 ? t("shelf.archivedCompact", { n: book.archivedCount }) : ""
+    ].filter(Boolean).join(" · ");
+    const archivedChapters = open ? chapterList(book.memberIds, sessions.byId, archivedSet, {
+      archives: true,
+      current,
+      pinned: workspaces.pinnedSessionIds ?? []
+    }) : [];
+    const allChapters = archives ? archivedChapters : book.chapters ?? [];
+    const visible = allChapters.slice(0, showAll ? allChapters.length : CHAPTER_LIMIT);
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      "section",
+      {
+        className: shelf_default.bookSection,
+        style: coverInk(book.color),
+        "data-book": book.key,
+        "data-expanded": open || void 0,
+        "data-current": isOwner || void 0,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookRow, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
                 type: "button",
-                className: shelf_default.archiveToggle,
-                "data-active": archives || void 0,
-                "aria-pressed": archives,
-                title: archives ? copy.hideArchived : copy.showArchived,
-                "aria-label": archives ? copy.hideArchived : copy.showArchived,
+                className: shelf_default.bookToggle,
+                "aria-expanded": open,
+                title: book.path ? `${book.name} — ${book.path}` : book.name,
+                ...getTriggerProps(projectMenuTarget(book)),
                 onClick: () => {
-                  showArchives(!archives);
-                  showAll(false);
+                  toggleBook(book);
                 },
-                children: archives ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconArchiveCheckOutlineRegular, { size: 16 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconArchiveOutlineRegular, { size: 16 })
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.miniSlot, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(MiniCover, { icon: book.icon }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.bookText, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.bookLine, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: shelf_default.bookName, children: book.name }),
+                      book.lastActiveAt > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                        "time",
+                        {
+                          className: shelf_default.bookTime,
+                          dateTime: new Date(book.lastActiveAt).toISOString(),
+                          children: formatWhen(t, book.lastActiveAt, now)
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { className: shelf_default.bookMeta, children: meta })
+                  ] }),
+                  book.pinned && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.pinMark, title: t("shelf.pinned"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPin, { size: 12 }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity, copy, compact: true }),
+                  showUnread && activity.unread > 0 && activity.running === 0 && activity.waiting === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.unreadDot, title: t("shelf.unread"), role: "img", "aria-label": t("shelf.unread") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.chevron, "data-open": open || void 0, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconChevron, { size: 14 }) })
+                ]
               }
             ),
-            book.id && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", title: copy.edit, "aria-label": copy.edit, onClick: () => setEdit(book), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconListPenOutlineRegular, { size: 16 }) })
+            book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.bookMenu, children: renderFactorySlot("contextMenu.button", { target: projectMenuTarget(book), label: t("shelf.menu"), size: "row" }) })
+          ] }),
+          open && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookBody, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.tocHead, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.tocTitle, children: archives ? t("shelf.archived") : t("shelf.chapters") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.tocActions, children: [
+                book.id && !archives && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NewChapter, { book, actions, useWorkspaceAccess, copy }),
+                book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: shelf_default.tocIconButton,
+                    title: t("shelf.projectSettings"),
+                    "aria-label": t("shelf.projectSettings"),
+                    onClick: () => {
+                      setEdit(book);
+                    },
+                    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPen, { size: 15 })
+                  }
+                )
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: shelf_default.chapters, children: visible.map((session) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              Chapter,
+              {
+                session,
+                archived: archives,
+                current: session.id === current,
+                pinned: pinnedSessionSet.has(session.id),
+                status: statuses.get(session.id),
+                copy,
+                actions,
+                useContextMenu,
+                renderFactorySlot,
+                language,
+                now
+              },
+              session.id
+            )) }),
+            allChapters.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: shelf_default.message, children: archives ? t("shelf.noArchived") : t("shelf.noChapters") }),
+            (book.archivedCount > 0 || archives || allChapters.length > CHAPTER_LIMIT) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookFoot, children: [
+              (book.archivedCount > 0 || archives) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: shelf_default.footButton,
+                  "aria-pressed": archives,
+                  onClick: () => {
+                    setArchives(!archives);
+                    setShowAll(false);
+                  },
+                  children: [
+                    archives ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconUnarchive, { size: 13 }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconArchive, { size: 13 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: archives ? t("shelf.unarchiveView") : t("shelf.archivedCount", { n: book.archivedCount }) })
+                  ]
+                }
+              ),
+              allChapters.length > CHAPTER_LIMIT && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: shelf_default.footButton,
+                  onClick: () => {
+                    setShowAll(!showAll);
+                  },
+                  children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: showAll ? t("shelf.less") : t("shelf.more", { n: allChapters.length - CHAPTER_LIMIT }) })
+                }
+              )
+            ] })
           ] })
+        ]
+      },
+      book.key
+    );
+  }
+  const rail = /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { ref: rootRef, className: shelf_default.shelf, "data-bookshelf": "", "data-wide": "false", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        className: shelf_default.railButton,
+        title: t("shelf.rail"),
+        "aria-label": t("shelf.rail"),
+        onClick: () => {
+          expandSidebar();
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconBooks, { size: 18 })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        className: shelf_default.railButton,
+        title: t("shelf.search"),
+        "aria-label": t("shelf.search"),
+        "aria-keyshortcuts": "/",
+        onClick: () => {
+          expandSidebar();
+          openSearch();
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 18 })
+      }
+    ),
+    canAdd && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      "button",
+      {
+        type: "button",
+        className: shelf_default.railButton,
+        title: t("shelf.add"),
+        "aria-label": t("shelf.add"),
+        onClick: () => {
+          expandSidebar();
+          void beginAdd();
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconFolderPlus, { size: 18 })
+      }
+    )
+  ] });
+  const catalogBooks = books.filter((book) => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery));
+  const catalogFiltered = catalogQuery.trim() !== "" || catalogCategory !== "";
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+    !wide ? rail : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { ref: rootRef, className: shelf_default.shelf, "data-bookshelf": "", "data-wide": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: shelf_default.header, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.heading, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.headingLabel, children: t("shelf.title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity: totalActivity, copy, compact: true })
         ] }),
-        adjacent.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: shelf_default.adjacent, children: adjacent.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", ...getTriggerProps(projectMenuTarget(b)), onClick: () => choose(b), style: coverInk(b.color), title: b.name, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.miniBook, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(MiniCover, { icon: b.icon }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.quickTitle, children: b.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Activity, { activity: activityOf(b), copy, compact: true })
-        ] }, b.key)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.chapterHead, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: archives ? copy.archived : copy.chapters }),
-          book.id && !archives && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(NewChapter, { book, actions, useWorkspaceAccess, copy })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: shelf_default.chapters, children: visible.map((s) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Chapter, { session: s, archived: archives, current: s.id === current, ...{ copy, actions, useContextMenu, renderFactorySlot } }, s.id)) }),
-        !bookSessions.length && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: shelf_default.message, children: archives ? copy.archived + " · 0" : copy.none }),
-        bookSessions.length > 12 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: shelf_default.more, onClick: () => showAll(!all), children: all ? copy.less : copy.more + " " + (bookSessions.length - 12) })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: shelf_default.message, children: workspaces.phase === "pending" ? copy.loading : copy.empty }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: shelf_default.switchView, onClick: () => {
-        try {
-          actions.mode.set(true);
-        } catch {
-          setError(copy.storage);
-        }
-      }, children: [
-        copy.native,
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconChevronRightOutlineRegular, { size: 12 })
-      ] }),
-      error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { role: "alert", className: shelf_default.error, children: error })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: shelf_default.rail, "aria-label": copy.shelf, title: copy.shelf, onClick: () => {
-      expandSidebar();
-      openCatalog();
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconLayersOutlineRegular, { size: 18 }) }) }),
-    catalog && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.Modal, { open: true, headless: true, title: copy.library, onClose: () => {
-      setCatalog(false);
-      setQuery("");
-    }, className: shelf_default.catalog, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.catalogInner, "data-bookshelf-catalog": "", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h2", { children: [
-          copy.library,
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: books.filter((b) => b.id).length })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "aria-label": copy.close, onClick: () => {
-          setCatalog(false);
-          setQuery("");
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconCloseOutlineRegular, { size: 18 }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.filters, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-          "input",
-          {
-            "data-modal-autofocus": true,
-            type: "search",
-            "aria-label": copy.search,
-            placeholder: copy.search,
-            value: query,
-            onChange: (e) => setQuery(e.target.value),
-            onKeyDown: (e) => {
-              if (e.key === "Enter" && !e.nativeEvent.isComposing && filtered[0]) choose(filtered[0]);
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.headerActions, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: shelf_default.iconButton,
+              title: t("shelf.gallery"),
+              "aria-label": t("shelf.gallery"),
+              onClick: openCatalog,
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconGallery, { size: 16 })
             }
-          }
-        ),
-        categories.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("select", { "aria-label": copy.category, value: category, onChange: (e) => setCategory(e.target.value), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "", children: copy.category }),
-          categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { children: c }, c))
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: shelf_default.iconButton,
+              title: t("shelf.search") + " (/)",
+              "aria-label": t("shelf.search"),
+              "aria-keyshortcuts": "/",
+              onClick: openSearch,
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 16 })
+            }
+          ),
+          canAdd && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: shelf_default.iconButton,
+              title: t("shelf.add"),
+              "aria-label": t("shelf.add"),
+              onClick: beginAdd,
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconFolderPlus, { size: 16 })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: shelf_default.iconButton,
+              title: t("shelf.original"),
+              "aria-label": t("shelf.original"),
+              onClick: toNative,
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPanel, { size: 16 })
+            }
+          )
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.catalogScroll, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: shelf_default.grid, children: [
-          filtered.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: shelf_default.coverButton, ...getTriggerProps(projectMenuTarget(b)), "aria-pressed": b.key === book?.key, onClick: () => choose(b), "aria-label": b.name, children: cover(b) }, b.key)),
-          canAdd && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: shelf_default.addBook, "aria-label": copy.add, onClick: beginAdd, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.addBookMark, "aria-hidden": "true", children: "+" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: copy.add }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: shelf_default.addBookHint, children: copy.addHint })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { ref: bindScrollerRef, className: shelf_default.scroll, children: [
+        books.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: shelf_default.empty, children: workspaces.phase === "pending" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: shelf_default.message, children: t("shelf.loading") }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: shelf_default.message, children: t("shelf.empty") }),
+          canAdd && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: shelf_default.emptyAction, onClick: beginAdd, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPlus, { size: 14 }),
+            t("shelf.emptyAdd")
+          ] })
+        ] }) }) : books.map(renderBook),
+        error && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { role: "alert", className: shelf_default.error, children: error })
+      ] })
+    ] }),
+    searchOpen && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      SearchPalette,
+      {
+        books,
+        sessions,
+        archived: archivedSet,
+        statuses,
+        copy,
+        now,
+        searchSessions: actions.searchSessions,
+        onClose: () => setSearchOpen(false),
+        onOpenBook: (book) => {
+          choose(book);
+        },
+        onOpenSession: (session, book) => {
+          actions.open(session.id);
+          setExpandedKey(book.key);
+          setSearchOpen(false);
+        },
+        onOpenGallery: () => {
+          setSearchOpen(false);
+          openCatalog();
+        }
+      }
+    ),
+    catalog && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Modal, { title: t("shelf.gallery"), onClose: closeCatalog, className: overlays_default.catalogDialog, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: overlays_default.dialogHeader, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { children: [
+          t("shelf.gallery"),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: books.filter((book) => book.id).length })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.closeButton, "aria-label": t("shelf.close"), onClick: closeCatalog, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 18 }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogTools, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.searchBox, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "input",
+            {
+              "data-modal-autofocus": true,
+              type: "search",
+              "aria-label": t("shelf.search"),
+              placeholder: t("shelf.gallerySearch"),
+              value: catalogQuery,
+              onChange: (event) => setCatalogQuery(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key === "Enter" && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0]);
+              }
+            }
+          ),
+          catalogQuery !== "" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: overlays_default.clearSearch,
+              "aria-label": t("shelf.clearSearch"),
+              title: t("shelf.clearSearch"),
+              onClick: () => setCatalogQuery(""),
+              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 13 })
+            }
+          )
+        ] }),
+        categories.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.chipRow, role: "group", "aria-label": t("shelf.filterCategory"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: overlays_default.chip,
+              "aria-pressed": catalogCategory === "",
+              onClick: () => setCatalogCategory(""),
+              children: t("shelf.categoryAll")
+            }
+          ),
+          categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: overlays_default.chip,
+              "aria-pressed": catalogCategory === category,
+              onClick: () => setCatalogCategory(category),
+              children: category
+            },
+            category
+          ))
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogScroll, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.coverGrid, children: [
+          catalogBooks.map((book) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: overlays_default.coverItem,
+              "data-current": book.key === ownerKey || void 0,
+              "aria-current": book.key === ownerKey ? "true" : void 0,
+              ...getTriggerProps(projectMenuTarget(book)),
+              "aria-label": book.name,
+              onClick: () => choose(book),
+              children: cover(book)
+            },
+            book.key
+          )),
+          canAdd && !catalogFiltered && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: overlays_default.addBook, "aria-label": t("shelf.add"), onClick: beginAdd, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.addBookMark, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPlus, { size: 26 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("shelf.add") }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.addBookHint, children: t("shelf.addHint") })
           ] })
         ] }),
-        !filtered.length && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: shelf_default.message, children: copy.unmatched })
+        catalogBooks.length === 0 && (catalogFiltered ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogEmpty, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.empty, children: t("shelf.galleryEmpty") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "button",
+            {
+              type: "button",
+              className: overlays_default.clearFilters,
+              onClick: () => {
+                setCatalogQuery("");
+                setCatalogCategory("");
+              },
+              children: t("shelf.clearFilters")
+            }
+          )
+        ] }) : !canAdd ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: overlays_default.empty, children: t("shelf.galleryEmpty") }) : null)
       ] })
-    ] }) }),
-    projectAction && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectActionDialog, { request: projectAction, actions, language, close: () => setProjectAction(null) }, projectAction.book.id + projectAction.action),
-    picking && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(FolderBrowser, { actions, copy, close: () => setPicking(false), choose: adopt }),
-    edit && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    ] }),
+    projectAction && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      ProjectActionDialog,
+      {
+        request: projectAction,
+        actions,
+        copy,
+        onRemoved: removeProject,
+        close: () => setProjectAction(null)
+      },
+      projectAction.book.id + projectAction.action
+    ),
+    picking && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(FolderBrowser, { actions, copy, close: () => setPicking(false), choose: (path) => {
+      beginCreate(path);
+    } }),
+    creating && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
       ProjectAppearanceDialog,
       {
         open: true,
-        mode: edit.id ? "edit" : "create",
+        mode: "create",
+        language,
+        path: creating.path,
+        defaultName: creating.folder,
+        categories,
+        activeCount: 0,
+        archivedCount: 0,
+        initialValue: { name: creating.folder, color: automaticProjectColor(creating.path), icon: "folder", category: "", notifications: "all", status: "developing" },
+        onClose: () => setCreating(null),
+        onSubmit: async (value) => {
+          const project = await actions.create(creating.path, { managed: true });
+          await actions.save(project.workspaceId, value);
+          setCreating(null);
+          setExpandedKey(project.workspaceId);
+          actions.start(project.workspaceId);
+        }
+      },
+      creating.path
+    ),
+    edit && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+      ProjectAppearanceDialog,
+      {
+        open: true,
+        mode: "edit",
         language,
         path: edit.path,
         defaultName: edit.folder || folderTitle(edit.path),
         initialValue: edit,
         categories,
+        activeCount: edit.activeCount,
+        archivedCount: edit.archivedCount,
         onClose: () => setEdit(null),
         onSubmit: save,
-        onRemove: edit.id && canRemove ? () => remove(edit.id) : void 0
+        onRemove: edit.id && canRemove ? () => removeProject(edit.id) : void 0
       }
     )
   ] });
 }
-function ProjectActionDialog({ request, actions, language, close }) {
-  const zh2 = language.toLowerCase().startsWith("zh"), deleting = request.action === "delete";
-  const [name, setName] = (0, import_react2.useState)(request.book.name), [busy, setBusy] = (0, import_react2.useState)(false), [error, setError] = (0, import_react2.useState)("");
-  const working = (0, import_react2.useRef)(false);
-  const title = deleting ? zh2 ? "删除工作区" : "Remove workspace" : zh2 ? "重命名" : "Rename";
-  async function submit(e) {
-    e.preventDefault();
-    if (working.current) return;
-    working.current = true;
-    setBusy(true);
-    setError("");
-    try {
-      if (deleting) await actions.remove(request.book.id);
-      else await actions.rename(request.book.id, name.trim());
-      close();
-    } catch (e2) {
-      setError(e2.message);
-    } finally {
-      working.current = false;
-      setBusy(false);
-    }
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.Modal, { open: true, headless: true, title, onClose: () => {
-    if (!working.current) close();
-  }, className: shelf_default.pathDialog, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: shelf_default.pathForm, onSubmit: submit, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("header", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: title }) }),
-    deleting ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: zh2 ? "从工作区移除“" + request.book.name + "”？项目文件和历史会话会保留。" : "Remove “" + request.book.name + "” from the workspace? Project files and conversation history are kept." }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-      zh2 ? "项目名称" : "Project name",
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { "data-modal-autofocus": true, value: name, disabled: busy, onChange: (e) => setName(e.target.value) })
-    ] }),
-    error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { role: "alert", className: shelf_default.error, children: error }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("footer", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: busy, onClick: close, children: zh2 ? "取消" : "Cancel" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "submit", disabled: busy, "data-danger": deleting || void 0, children: deleting ? zh2 ? "确认移除" : "Confirm removal" : zh2 ? "保存" : "Save" })
-    ] })
-  ] }) });
-}
 function NewProjectSetup({ actions }) {
-  const queue = (0, import_react2.useSyncExternalStore)(actions.setup.subscribe, actions.setup.getSnapshot);
-  const [copy, language] = useCopy(actions);
+  const queue = (0, import_react3.useSyncExternalStore)(actions.setup.subscribe, actions.setup.getSnapshot);
+  const copy = useCopy(actions);
   const project = queue[0];
   if (!project) return null;
-  const saved = readCover(localStorage, project.workspaceId);
-  const initial = { name: project.title || "", color: automaticProjectColor(project.workspaceId), icon: "folder", category: "", notifications: "all", status: "developing", ...saved };
-  const categories = actions.workspaceSource.getSnapshot().items.map((row) => readCover(localStorage, row.workspaceId).category || row.category).filter(Boolean);
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ProjectAppearanceDialog, { open: true, mode: "create", language, path: project.path, defaultName: folderTitle(project.path), initialValue: initial, categories, onClose: () => actions.setup.dismiss(project.workspaceId), onSubmit: (value) => actions.save(project.workspaceId, value) }, project.workspaceId);
+  const saved = readCover(window.localStorage, project.workspaceId);
+  const folder = folderTitle(project.path) || project.title || "";
+  const initial = {
+    name: project.title || folder,
+    color: saved.color && coverColors.includes(saved.color) ? saved.color : automaticProjectColor(project.workspaceId),
+    icon: saved.icon && coverIcons.includes(saved.icon) ? saved.icon : "folder",
+    category: typeof saved.category === "string" ? saved.category : "",
+    notifications: saved.notifications === "all" ? "all" : "none",
+    status: saved.status === "completed" ? "completed" : "developing"
+  };
+  const categories = actions.workspaceSource.getSnapshot().items.map((row) => readCover(window.localStorage, row.workspaceId).category).filter((category) => typeof category === "string" && category.trim());
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+    ProjectAppearanceDialog,
+    {
+      open: true,
+      mode: "create",
+      setup: true,
+      language: copy.language,
+      path: project.path,
+      defaultName: folder,
+      initialValue: initial,
+      categories,
+      activeCount: 0,
+      archivedCount: 0,
+      onClose: () => actions.setup.dismiss(project.workspaceId),
+      onSubmit: (value) => actions.save(project.workspaceId, value)
+    },
+    project.workspaceId
+  );
 }
 function ModeButton({ children, wide, actions }) {
-  const native = (0, import_react2.useSyncExternalStore)(actions.mode.subscribe, actions.mode.get);
-  const [copy] = useCopy(actions);
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+  const native = (0, import_react3.useSyncExternalStore)(actions.mode.subscribe, actions.mode.get);
+  const copy = useCopy(actions);
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
     children,
-    native && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: shelf_default.returnButton, title: copy.bookshelf, "aria-label": copy.bookshelf, onClick: () => actions.mode.set(false), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_dsh_client_ui_primitives3.IconLayersOutlineRegular, { size: 16 }),
-      wide && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: copy.bookshelf })
-    ] })
+    native && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: shelf_default.modeButton,
+        title: copy.t("shelf.mode"),
+        "aria-label": copy.t("shelf.mode"),
+        onClick: () => {
+          try {
+            actions.mode.set(false);
+          } catch {
+          }
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconBooks, { size: 16 }),
+          wide && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: copy.t("shelf.mode") })
+        ]
+      }
+    )
   ] });
 }
-var inject = ["slots", "uiWorkspace", "workspaces", "uiSession", "remoteAccess", "locale", "contextMenus", "remote"];
-function apply(ctx) {
-  const remotePicker = () => {
-    try {
-      return ctx.remote && ctx.remote.directoryPicker;
-    } catch {
-      return void 0;
-    }
-  };
+var inject = ["slots", "uiWorkspace", "workspaces", "sessions", "locale", "contextMenus", "remoteAccess"];
+var safeGet = (key) => {
   try {
-    localStorage.setItem("dsh.project-bookshelf.mount", String(Date.now()));
+    return window.localStorage.getItem(key);
   } catch {
+    return null;
   }
-  let native = localStorage.getItem("dsh.project-bookshelf.native") === "true";
+};
+var safeSet = (key, value) => {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+};
+function apply(ctx) {
+  safeSet("dsh.project-bookshelf.mount", String(Date.now()));
+  let native = safeGet("dsh.project-bookshelf.native") === "true";
   const listeners = /* @__PURE__ */ new Set();
   const mode = {
     get: () => native,
@@ -1239,7 +2724,7 @@ function apply(ctx) {
       return () => listeners.delete(listener);
     },
     set: (value) => {
-      localStorage.setItem("dsh.project-bookshelf.native", String(value));
+      if (!safeSet("dsh.project-bookshelf.native", String(value))) throw new Error("storage unavailable");
       native = value;
       for (const listener of [...listeners]) listener();
     }
@@ -1249,9 +2734,9 @@ function apply(ctx) {
     style.dataset.projectBookshelf = "";
     style.textContent = BOOKSHELF_STYLES;
     document.head.append(style);
-    const change = (e) => {
-      if (e.key === "dsh.project-bookshelf.native" || e.key === null) {
-        native = e.newValue === "true";
+    const change = (event) => {
+      if (event.key === "dsh.project-bookshelf.native" || event.key === null) {
+        native = event.newValue === "true";
         for (const listener of [...listeners]) listener();
       }
     };
@@ -1278,7 +2763,21 @@ function apply(ctx) {
     }
   };
   const workspaceSource = ctx.workspaces.list;
+  const managedCreates = /* @__PURE__ */ new Map();
+  const rememberManagedCreate = (path) => {
+    const key = normalizePath(path);
+    managedCreates.set(key, (managedCreates.get(key) ?? 0) + 1);
+  };
+  const consumeManagedCreate = (path) => {
+    const key = normalizePath(path);
+    const count = managedCreates.get(key);
+    if (!count) return false;
+    if (count <= 1) managedCreates.delete(key);
+    else managedCreates.set(key, count - 1);
+    return true;
+  };
   ctx.effect(() => watchNewProjects(workspaceSource, (row) => {
+    if (row.path && consumeManagedCreate(row.path)) return;
     pendingProjects = [...pendingProjects, row];
     notifySetup();
   }));
@@ -1287,7 +2786,13 @@ function apply(ctx) {
     projectMenuListeners.add(listener);
     return () => projectMenuListeners.delete(listener);
   } };
-  ctx.slots.inject("contextMenu.icon", () => ctx.slots.register({ name: "contextMenu.icon", key: "project-bookshelf.settings" }, import_dsh_client_ui_primitives3.IconListPenOutlineRegular));
+  for (const [key, Icon2] of [
+    ["project-bookshelf.settings", IconPen],
+    ["project-bookshelf.pin", IconPin],
+    ["project-bookshelf.unpin", IconPinOff]
+  ]) {
+    ctx.slots.inject("contextMenu.icon", () => ctx.slots.register({ name: "contextMenu.icon", key }, Icon2));
+  }
   registerProjectMenus(ctx, (request) => {
     for (const listener of [...projectMenuListeners]) listener(request);
   });
@@ -1297,16 +2802,25 @@ function apply(ctx) {
     workspaceSource,
     projectMenu,
     rename: async (id, name) => {
-      await ctx.workspaces.rename(id, name);
-      writeCover(localStorage, id, { ...readCover(localStorage, id), name });
-      window.dispatchEvent(new Event("dsh-project-bookshelf:cover"));
+      const clean = String(name ?? "").trim();
+      if (!clean) throw new Error("Project name cannot be empty");
+      await ctx.workspaces.rename(id, clean);
+      writeCover(window.localStorage, id, { ...readCover(window.localStorage, id), name: clean });
+      window.dispatchEvent(new Event(CHANGE_EVENT));
     },
-    pickFolder: () => {
-      const remote = remotePicker();
-      return remote ? pickProjectDirectory(globalThis.__DSH_DIRECTORY_PICKER__, remote) : { kind: "browse" };
-    },
+    pickFolder: () => chooseProjectDirectory({
+      desktop: globalThis.__DSH_DIRECTORY_PICKER__,
+      uiWorkspace: ctx.uiWorkspace
+    }),
     listDirectory: (path) => ctx.uiWorkspace.listDirectory(path),
-    create: (path) => ctx.workspaces.create({ path }),
+    create: async (path, { managed = false } = {}) => {
+      if (managed) rememberManagedCreate(path);
+      try {
+        return await ctx.workspaces.create({ path });
+      } finally {
+        if (managed) window.setTimeout(() => consumeManagedCreate(path), 1e4);
+      }
+    },
     subscribeLocale: (listener) => ctx.locale.subscribe(listener),
     language: () => ctx.locale.getLocale().active,
     open: (id) => ctx.uiWorkspace.openSession(id),
@@ -1314,12 +2828,26 @@ function apply(ctx) {
     restore: (id) => ctx.uiWorkspace.unarchiveSession(id),
     remove: (id) => ctx.workspaces.delete(id),
     save: async (id, value) => {
-      if (typeof ctx.workspaces.updateMetadata === "function") {
-        const { name, ...metadata } = value;
-        await ctx.workspaces.updateMetadata(id, { ...metadata, title: name });
-      } else if (value.name) await ctx.workspaces.rename(id, value.name);
-      writeCover(localStorage, id, value);
-      window.dispatchEvent(new Event("dsh-project-bookshelf:cover"));
+      const clean = typeof value.name === "string" ? value.name.trim() : "";
+      const row = workspaceSource.getSnapshot().items.find((item) => item.workspaceId === id);
+      if (clean && row && row.title !== clean) await ctx.workspaces.rename(id, clean);
+      writeCover(window.localStorage, id, {
+        name: clean,
+        color: value.color,
+        icon: value.icon,
+        category: value.category,
+        status: value.status,
+        notifications: value.notifications
+      });
+      window.dispatchEvent(new Event(CHANGE_EVENT));
+    },
+    searchSessions: async (query, signal) => {
+      try {
+        const result = await ctx.sessions.search(query, signal);
+        return result?.ok ? { items: result.value?.items ?? [], hasMore: Boolean(result.value?.hasMore), failed: false } : { items: [], hasMore: false, failed: true };
+      } catch {
+        return { items: [], hasMore: false, failed: true };
+      }
     }
   };
   ctx.slots.inject("sidebar.workspaces", () => {

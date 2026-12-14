@@ -1,320 +1,1055 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import {
-  IconArchiveCheckOutlineRegular, IconArchiveOutlineRegular,
-  IconChevronRightOutlineRegular, IconCloseOutlineRegular, IconFolderOpenRegular,
-  IconLayersOutlineRegular, IconListPenOutlineRegular, IconNewChatOutlineRegular,
-  IconSearchOutlineRegular, Modal,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import { ProjectCover, MiniCover, coverInk, folderTitle, coverColors, coverIcons } from './ProjectCover'
+import { ProjectCover, MiniCover, coverInk, coverColors, coverIcons, folderTitle } from './ProjectCover'
 import { ProjectAppearanceDialog } from './project-appearance'
 import { automaticProjectColor } from './project-identity'
-import { buildBooks, chapterList, matchBook, readCover, writeCover, bookActivity } from './library.mjs'
+import {
+  buildBooks, chapterList, matchBook, readCover, writeCover, bookActivity, readPrefs, writePrefs,
+  currentSessionId, searchableSessions, relativeTime, categoryList, coverText,
+} from './library.mjs'
+import { createCopy, conversationCount } from './locales'
+import { Modal } from './Modal'
+import {
+  IconSearch, IconPlus, IconFolderPlus, IconGallery, IconBooks, IconClose, IconChevron, IconPen,
+  IconNewChat, IconArchive, IconUnarchive, IconPin, IconPinOff, IconPanel, IconFolder, IconArrowLeft,
+} from './icons'
+import { registerProjectMenus, projectMenuTarget } from './project-menu.mjs'
+import { watchNewProjects, chooseProjectDirectory } from './project-flow.mjs'
 import css from './shelf.module.css'
-import {registerProjectMenus, projectMenuTarget} from './project-menu.mjs'
-import {watchNewProjects, pickProjectDirectory} from './project-flow.mjs'
+import overlay from './overlays.module.css'
 
 const same = value => value
-const zh = { shelf:'项目书架', native:'原版工作区', bookshelf:'书架模式', library:'全部项目', browse:'选择项目', search:'搜索项目、会话或分类', chapters:'会话', resume:'继续', edit:'编辑封面', new:'新会话', none:'这个项目还没有会话', empty:'添加文件夹，开始你的第一本书', add:'添加项目', addHint:'选择文件夹，设计封面', close:'关闭', status:'开发中', done:'已完成', unnamed:'未命名会话', blank:'新会话', ungrouped:'未分组', count:'个会话', unmatched:'没有匹配的项目或会话', more:'展开其余会话', less:'收起会话', activity:'待处理', running:'工作中', runningCount:n=>n+' 段对话工作中', waitingCount:n=>n+' 段待处理', unread:'有新进展', category:'全部分类', path:'项目文件夹路径', loading:'正在载入项目…', archived:'已归档', showArchived:'查看归档', hideArchived:'返回会话', restore:'恢复会话', menu:'会话操作', chooseFolder:'浏览文件夹', useFolder:'使用此文件夹', browseFolder:'选择项目文件夹', parent:'上一级', storage:'无法保存视图设置，请检查浏览器存储权限' }
-const en = { shelf:'Project Bookshelf', native:'Original workspace', bookshelf:'Bookshelf mode', library:'All projects', browse:'Choose a project', search:'Search projects, conversations or categories', chapters:'Conversations', resume:'Resume', edit:'Edit cover', new:'New session', none:'No conversations yet', empty:'Add a folder to start your first book', add:'Add project', addHint:'Choose a folder and design its cover', close:'Close', status:'In progress', done:'Completed', unnamed:'Untitled conversation', blank:'New session', ungrouped:'Ungrouped', count:'sessions', unmatched:'No matching projects or conversations', more:'Show remaining conversations', less:'Show fewer', activity:'Needs attention', running:'Working', runningCount:n=>n+' working', waitingCount:n=>n+' awaiting you', unread:'New activity', category:'All categories', path:'Project folder path', loading:'Loading projects…', archived:'Archived', showArchived:'View archives', hideArchived:'Back to conversations', restore:'Restore conversation', menu:'Conversation actions', chooseFolder:'Browse folders', useFolder:'Use this folder', browseFolder:'Choose project folder', parent:'Parent folder', storage:'Cannot save view preference. Check browser storage permissions.' }
+const CHAPTER_LIMIT = 8
+const CHANGE_EVENT = 'dsh-project-bookshelf:change'
+const errorMessage = error => error instanceof Error ? error.message : String(error)
+const normalizePath = value => String(value ?? '').replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase()
 
 function useCopy(actions) {
   const language = useSyncExternalStore(actions.subscribeLocale, actions.language)
-  return [language.toLowerCase().startsWith('zh') ? zh : en, language]
+  return useMemo(() => createCopy(language), [language])
 }
-function Activity({activity,copy,compact=false}) {
-  if(!activity.running && !activity.waiting)return null
-  const label=[activity.running && copy.runningCount(activity.running),activity.waiting && copy.waitingCount(activity.waiting)].filter(Boolean).join(' · ')
-  return <span className={css.activity} role="status" aria-label={label} title={label} data-project-activity="" data-running={activity.running} data-waiting={activity.waiting}>
-    {activity.running>0 && <span><span className={css.spinner} aria-hidden="true"/>{compact ? activity.running : copy.runningCount(activity.running)}</span>}
-    {activity.waiting>0 && <span><span className={css.waitingDot} aria-hidden="true"/>{compact ? activity.waiting : copy.waitingCount(activity.waiting)}</span>}
+
+function useNow() {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return now
+}
+
+function formatWhen(t, at, now) {
+  const bucket = relativeTime(at, now)
+  return t('time.' + bucket.unit, { n: bucket.n })
+}
+
+function fullDate(at, language) {
+  if (typeof at !== 'number' || !Number.isFinite(at)) return ''
+  try {
+    return new Date(at).toLocaleString(language.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+    })
+  } catch { return new Date(at).toLocaleString() }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar building blocks                                             */
+/* ------------------------------------------------------------------ */
+
+function Activity({ activity, copy, compact = false }) {
+  const { running, waiting } = activity
+  if (!running && !waiting) return null
+  const label = [
+    running ? copy.t('shelf.runningCount', { n: running }) : '',
+    waiting ? copy.t('shelf.waitingCount', { n: waiting }) : '',
+  ].filter(Boolean).join(' · ')
+  return <span className={css.activity} role="status" aria-label={label} title={label} data-project-activity="">
+    {running > 0 && <span className={css.activityItem} data-running="">
+      <span className={css.spinner} aria-hidden="true" />{compact ? running : copy.t('shelf.runningCount', { n: running })}
+    </span>}
+    {waiting > 0 && <span className={css.activityItem} data-waiting="">
+      <span className={css.waitingDot} aria-hidden="true" />{compact ? waiting : copy.t('shelf.waitingCount', { n: waiting })}
+    </span>}
   </span>
 }
-function NewChapter({book, actions, useWorkspaceAccess, copy}) {
-  const allowed = useWorkspaceAccess(book.id, 'session/create')
-  return allowed && <button type="button" title={copy.new} aria-label={copy.new} onClick={() => actions.start(book.id)}><IconNewChatOutlineRegular size={16}/></button>
+
+function CoverSignal({ activity, showUnread, copy }) {
+  if (activity.running > 0 || activity.waiting > 0) return <Activity activity={activity} copy={copy} compact />
+  if (showUnread && activity.unread > 0) {
+    return <span className={css.signalDot} role="status" aria-label={copy.t('shelf.unread')} title={copy.t('shelf.unread')} />
+  }
+  return null
 }
-function Chapter({session, archived, current, copy, actions, useContextMenu, renderFactorySlot}) {
-  const {getTriggerProps} = useContextMenu()
+
+function NewChapter({ book, actions, useWorkspaceAccess, copy }) {
+  const allowed = useWorkspaceAccess(book.id, 'session/create')
+  if (!allowed) return null
+  return <button type="button" className={css.tocTextButton} title={copy.t('shelf.newSession')}
+    onClick={() => actions.start(book.id)}>
+    <IconNewChat size={14} /><span>{copy.t('shelf.newSession')}</span>
+  </button>
+}
+
+function Chapter({ session, archived, current, pinned, status, copy, actions, useContextMenu, renderFactorySlot, language, now }) {
+  const { getTriggerProps } = useContextMenu()
   const [error, setError] = useState('')
-  const title = session.blank ? copy.blank : session.title || copy.unnamed
-  const target = session.blank ? undefined : {kind:'session',value:{sessionId:session.id,displayTitle:title}}
-  return <div className={css.chapter} data-current={current || undefined}>
-    <button type="button" className={css.chapterOpen} aria-current={current || undefined}
-      {...getTriggerProps(target)} title={title} onClick={() => { if(!archived) actions.open(session.id) }}>
-      <span>{title}</span><small className={css.chapterStatus}>{session.pending ? <><span className={css.waitingDot} aria-hidden="true"/>{copy.activity}</> : session.running ? <><span className={css.spinner} aria-hidden="true"/>{copy.running}</> : session.unread ? '●' : archived ? copy.archived : ''}</small>
+  const title = session.blank ? copy.t('shelf.blank') : (session.title?.trim() || copy.t('shelf.untitled'))
+  const target = session.blank ? undefined : { kind: 'session', value: { sessionId: session.id, displayTitle: title } }
+  const pending = !archived && Boolean(status?.pendingInteraction)
+  const running = !archived && !pending && Boolean(status?.running ?? session.running)
+  const unread = !archived && !pending && !running && Boolean(status?.completionUnread)
+  const when = formatWhen(copy.t, session.updatedAt, now)
+  const stamp = fullDate(session.updatedAt, language)
+  return <div className={css.chapter} data-current={current || undefined} data-archived={archived || undefined}>
+    <button type="button" className={css.chapterOpen} aria-current={current ? 'true' : undefined}
+      aria-disabled={archived || undefined} title={stamp ? title + ' · ' + stamp : title}
+      {...getTriggerProps(target)}
+      onClick={() => { if (!archived) actions.open(session.id) }}>
+      <span className={css.chapterTitle}>{title}</span>
+      <span className={css.chapterState}>
+        {pending && <span className={css.waitingDot} role="img" aria-label={copy.t('shelf.waiting')} title={copy.t('shelf.waiting')} />}
+        {running && <span className={css.spinner} role="img" aria-label={copy.t('shelf.running')} title={copy.t('shelf.running')} />}
+        {unread && <span className={css.unreadDot} role="img" aria-label={copy.t('shelf.unread')} title={copy.t('shelf.unread')} />}
+        {pinned && <span className={css.pinMark} title={copy.t('shelf.pinned')}><IconPin size={11} /></span>}
+        {session.updatedAt !== undefined && <time className={css.chapterTime} dateTime={new Date(session.updatedAt).toISOString()}>{when}</time>}
+      </span>
     </button>
-    <div className={css.chapterActions}>
-      {archived && <button type="button" title={copy.restore} aria-label={copy.restore} onClick={() => actions.restore(session.id).catch(e=>setError(e.message))}>↶</button>}
-      {target && renderFactorySlot('contextMenu.button',{target,label:copy.menu,className:css.menu})}
-    </div>
-    {error && <span role="alert" className={css.error}>{error}</span>}
+    <span className={css.chapterActions}>
+      {archived && <button type="button" className={css.rowIconButton} title={copy.t('shelf.restore')}
+        aria-label={copy.t('shelf.restore')} onClick={() => { actions.restore(session.id).catch(error => { setError(errorMessage(error)) }) }}>
+        <IconUnarchive size={14} />
+      </button>}
+      {target && renderFactorySlot('contextMenu.button', { target, label: copy.t('shelf.sessionMenu'), size: 'row' })}
+    </span>
+    {error && <span role="alert" className={css.rowError}>{error}</span>}
   </div>
 }
-function FolderBrowser({actions, copy, close, choose}) {
-  const [listing,setListing]=useState(null),[path,setPath]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false)
-  const generation=useRef(0),committing=useRef(false)
+
+function Highlight({ text, query }) {
+  const value = typeof text === 'string' ? text : ''
+  const needle = query.trim()
+  if (!needle) return value
+  const lower = value.toLocaleLowerCase()
+  const target = needle.toLocaleLowerCase()
+  if (!target || !lower.includes(target)) return value
+  const parts = []
+  let from = 0
+  while (from < value.length) {
+    const at = lower.indexOf(target, from)
+    if (at === -1) { parts.push(value.slice(from)); break }
+    if (at > from) parts.push(value.slice(from, at))
+    parts.push(<mark key={at} className={overlay.mark}>{value.slice(at, at + target.length)}</mark>)
+    from = at + target.length
+  }
+  return parts
+}
+
+function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, searchSessions }) {
+  const { t, language } = copy
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const [remote, setRemote] = useState({ query: '', status: 'idle', items: [], hasMore: false, failed: false })
+  const listRef = useRef(null)
+  const needle = query.trim().toLocaleLowerCase()
+  const all = useMemo(() => searchableSessions(books, archived), [books, archived])
+  const projectMatches = useMemo(() => needle ? books.filter(book => matchBook(book, query)).slice(0, 12) : [], [books, needle, query])
+  const localSessions = useMemo(() => needle
+    ? all.filter(row => (row.session.title?.trim() || '').toLocaleLowerCase().includes(needle)).slice(0, 12)
+    : [], [all, needle])
+  const recent = useMemo(() => needle ? [] : all.slice(0, 9), [all, needle])
+
+  useEffect(() => {
+    const q = query.trim()
+    if (!q || q.length < 2) {
+      setRemote({ query: q, status: 'idle', items: [], hasMore: false, failed: false })
+      return
+    }
+    const controller = new AbortController()
+    let alive = true
+    const timer = window.setTimeout(() => {
+      setRemote({ query: q, status: 'loading', items: [], hasMore: false, failed: false })
+      Promise.resolve(searchSessions(q, controller.signal)).then(result => {
+        if (!alive || controller.signal.aborted) return
+        setRemote({
+          query: q, status: 'ready',
+          items: Array.isArray(result?.items) ? result.items : [],
+          hasMore: Boolean(result?.hasMore),
+          failed: Boolean(result?.failed),
+        })
+      }).catch(() => {
+        if (alive && !controller.signal.aborted) setRemote({ query: q, status: 'error', items: [], hasMore: false, failed: true })
+      })
+    }, 300)
+    return () => { alive = false; window.clearTimeout(timer); controller.abort() }
+  }, [query, searchSessions])
+
+  const contentRows = useMemo(() => {
+    const q = query.trim()
+    if (!q || remote.query !== q || remote.items.length === 0) return []
+    const results = []
+    const seen = new Set(localSessions.map(row => row.session.id))
+    for (const item of remote.items) {
+      const id = item?.sessionId
+      if (typeof id !== 'string' || seen.has(id) || archived.has(id)) continue
+      const session = sessions.byId[id]
+      if (!session || session.blank || session.origin === 'subagent' || session.origin === 'side') continue
+      const book = books.find(row => row.memberIds.includes(id))
+      if (!book) continue
+      seen.add(id)
+      results.push({ session, book, snippet: typeof item.snippet === 'string' ? item.snippet : '' })
+      if (results.length >= 8) break
+    }
+    return results
+  }, [query, remote, localSessions, sessions, books, archived])
+
+  const sections = []
+  if (!needle) {
+    if (recent.length) sections.push({ id: 'recent', title: t('shelf.recent'), items: recent.map(row => ({ kind: 'session', row })) })
+  } else {
+    if (projectMatches.length) sections.push({ id: 'projects', title: t('shelf.searchProject'), items: projectMatches.map(book => ({ kind: 'book', book })) })
+    if (localSessions.length) sections.push({ id: 'sessions', title: t('shelf.searchSession'), items: localSessions.map(row => ({ kind: 'session', row })) })
+    const currentQuery = remote.query === query.trim()
+    const searching = currentQuery && remote.status === 'loading'
+    const failed = currentQuery && remote.failed
+    if (contentRows.length || searching || failed) sections.push({
+      id: 'content', title: t('shelf.searchContent'),
+      items: contentRows.map(row => ({ kind: 'content', row })),
+      searching,
+      failed,
+      hasMore: currentQuery && remote.status === 'ready' && remote.hasMore && contentRows.length > 0,
+    })
+  }
+  const flat = sections.flatMap(section => section.items)
+
+  useEffect(() => { setActive(0) }, [query])
+  useEffect(() => {
+    if (active >= flat.length) setActive(flat.length ? flat.length - 1 : 0)
+  }, [active, flat.length])
+  useEffect(() => {
+    listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [active, flat.length, query])
+
+  function activate(item) {
+    if (!item) return
+    if (item.kind === 'book') onOpenBook(item.book)
+    else onOpenSession(item.row.session, item.row.book)
+  }
+  function onInputKeyDown(event) {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      if (flat.length) setActive(index => (index + 1) % flat.length)
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      if (flat.length) setActive(index => (index - 1 + flat.length) % flat.length)
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      activate(flat[active])
+    }
+  }
+  function statusOf(session) {
+    const status = statuses.get(session.id)
+    if (status?.pendingInteraction) return <span className={css.waitingDot} title={t('shelf.waiting')} />
+    if (status?.running) return <span className={css.spinner} title={t('shelf.running')} />
+    return null
+  }
+  function sessionRow(item, index) {
+    const { session, book } = item.row
+    const title = session.title?.trim() || t('shelf.untitled')
+    return <button type="button" key={session.id} id={'bookshelf-search-option-' + index} role="option" className={overlay.paletteRow}
+      aria-selected={index === active} data-active={index === active || undefined}
+      onMouseMove={() => { if (active !== index) setActive(index) }} onClick={() => activate(item)}>
+      <span className={overlay.resultMini} style={coverInk(book.color)}><MiniCover icon={book.icon} /></span>
+      <span className={overlay.resultText}>
+        <span className={overlay.resultTitle}><Highlight text={title} query={query} /></span>
+        {item.kind === 'content' && <span className={overlay.resultSnippet}><Highlight text={item.row.snippet} query={query} /></span>}
+        <span className={overlay.resultMeta}>
+          {book.name} · {formatWhen(t, session.updatedAt, now)}
+        </span>
+      </span>
+      {statusOf(session)}
+    </button>
+  }
+
+  let runningIndex = 0
+  const rendered = sections.map(section => {
+    const start = runningIndex
+    runningIndex += section.items.length
+    return <div key={section.id} className={overlay.paletteSection}>
+      <div className={overlay.paletteSectionTitle}>{section.title}</div>
+      {section.items.map((item, offset) => {
+        const index = start + offset
+        if (item.kind === 'book') {
+          const book = item.book
+          return <button type="button" key={book.key} id={'bookshelf-search-option-' + index} role="option" className={overlay.paletteRow}
+            aria-selected={index === active} data-active={index === active || undefined}
+            onMouseMove={() => { if (active !== index) setActive(index) }} onClick={() => activate(item)}>
+            <span className={overlay.resultMini} style={coverInk(book.color)}><MiniCover icon={book.icon} /></span>
+            <span className={overlay.resultText}>
+              <span className={overlay.resultTitle}><Highlight text={book.name} query={query} /></span>
+              <span className={overlay.resultMeta}>
+                {[book.category, conversationCount(t, book.activeCount)].filter(Boolean).join(' · ')}
+              </span>
+            </span>
+          </button>
+        }
+        return sessionRow(item, index)
+      })}
+      {section.searching && <div className={overlay.paletteNote}>{t('shelf.searching')}</div>}
+      {section.failed && <div className={overlay.paletteNote}>{t('shelf.searchFailed')}</div>}
+      {section.hasMore && <div className={overlay.paletteNote}>{t('shelf.searchMore')}</div>}
+    </div>
+  })
+  const queryFailed = remote.failed && remote.query === query.trim()
+  const empty = needle !== '' && flat.length === 0 && remote.status !== 'loading' && !queryFailed
+  return <Modal title={t('shelf.search')} onClose={onClose} align="top" className={overlay.paletteDialog}>
+    <div className={overlay.paletteInputRow}>
+      <IconSearch size={16} />
+      <input className={overlay.paletteInput} data-modal-autofocus type="search" autoComplete="off" spellCheck={false}
+        role="combobox" aria-expanded="true" aria-controls="bookshelf-search-results" aria-autocomplete="list"
+        aria-activedescendant={flat.length ? 'bookshelf-search-option-' + active : undefined}
+        aria-label={t('shelf.search')} placeholder={t('shelf.searchHint')}
+        value={query} onChange={event => setQuery(event.target.value)} onKeyDown={onInputKeyDown} />
+      <button type="button" className={overlay.paletteClose} aria-label={t('shelf.close')} onClick={onClose}>
+        <IconClose size={15} />
+      </button>
+    </div>
+    <div className={overlay.paletteResults} id="bookshelf-search-results" role="listbox" aria-label={t('shelf.search')} ref={listRef}>
+      {rendered}
+      {empty && <p className={overlay.paletteEmpty}>{t('shelf.searchEmpty')}</p>}
+    </div>
+    <footer className={overlay.paletteFooter}>
+      <span className={overlay.paletteHint}>{t('shelf.searchKeys')}</span>
+      <button type="button" className={overlay.paletteGallery} onClick={onOpenGallery}>
+        <IconGallery size={14} /><span>{t('shelf.openGallery')}</span>
+      </button>
+    </footer>
+  </Modal>
+}
+
+function FolderBrowser({ actions, copy, close, choose }) {
+  const { t } = copy
+  const [listing, setListing] = useState(null)
+  const [path, setPath] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const generation = useRef(0)
+  const committing = useRef(false)
   async function browse(next) {
-    const request=++generation.current;setBusy(true);setError('')
-    try{const result=await actions.listDirectory(next);if(request===generation.current){setListing(result);setPath(result.path)}}
-    catch(e){if(request===generation.current)setError(e.message)}
-    finally{if(request===generation.current)setBusy(false)}
+    const request = ++generation.current
+    setBusy(true); setError('')
+    try {
+      const result = await actions.listDirectory(next)
+      if (request === generation.current) { setListing(result); setPath(result.path) }
+    } catch (reason) {
+      if (request === generation.current) setError(errorMessage(reason))
+    } finally {
+      if (request === generation.current) setBusy(false)
+    }
   }
-  useEffect(()=>{void browse();return()=>{generation.current++}},[])
-  async function submit(e) {
-    e.preventDefault();if(committing.current || !path.trim())return
-    committing.current=true;setBusy(true);setError('')
-    try{await choose(path.trim())}catch(e){setError(e.message)}finally{committing.current=false;setBusy(false)}
+  useEffect(() => { void browse(); return () => { generation.current++ } }, [])
+  async function submit(event) {
+    event.preventDefault()
+    if (committing.current || !path.trim()) return
+    committing.current = true
+    setBusy(true); setError('')
+    try {
+      await choose(path.trim())
+    } catch (reason) {
+      setError(errorMessage(reason))
+      setBusy(false)
+    } finally {
+      committing.current = false
+    }
   }
-  return <Modal open headless title={copy.browseFolder} onClose={()=>{if(!committing.current)close()}} className={css.pathDialog}>
-    <form className={css.pathForm} onSubmit={submit}>
-      <header><h2>{copy.browseFolder}</h2><button type="button" aria-label={copy.close} disabled={busy} onClick={close}><IconCloseOutlineRegular size={16}/></button></header>
-      <label>{copy.path}<input data-modal-autofocus value={path} required disabled={busy} onChange={e=>setPath(e.target.value)}/></label>
-      <div className={css.folderTools}><button type="button" disabled={busy} onClick={()=>void browse(path || undefined)}>{copy.chooseFolder}</button>{listing?.crumbs?.length>1 && <button type="button" disabled={busy} onClick={()=>void browse(listing.crumbs.at(-2).path)}>{copy.parent}</button>}</div>
-      <div className={css.folders} aria-busy={busy}>{listing?.entries?.filter(entry=>!entry.hidden).map(entry=><button type="button" disabled={busy} key={entry.path} onClick={()=>void browse(entry.path)}><IconFolderOpenRegular size={16}/>{entry.name}<span>›</span></button>)}</div>
-      {error && <p role="alert" className={css.error}>{error}</p>}
-      <footer><button type="button" disabled={busy} onClick={close}>{copy.close}</button><button type="submit" disabled={busy || !path.trim()}>{copy.useFolder}</button></footer>
+  const crumbs = Array.isArray(listing?.crumbs) ? listing.crumbs : []
+  const entries = (listing?.entries ?? []).filter(entry => !entry.hidden)
+  return <Modal title={t('shelf.browseFolder')} onClose={() => { if (!committing.current) close() }} className={overlay.folderDialog}>
+    <form className={overlay.folderForm} onSubmit={submit}>
+      <header className={overlay.dialogHeader}>
+        <h2>{t('shelf.browseFolder')}</h2>
+        <button type="button" className={overlay.closeButton} aria-label={t('shelf.close')} disabled={busy} onClick={close}>
+          <IconClose size={16} />
+        </button>
+      </header>
+      <div className={overlay.folderPath}>
+        <label className={overlay.fieldLabel} htmlFor="bookshelf-folder-path">{t('shelf.path')}</label>
+        <div className={overlay.pathRow}>
+          <button type="button" className={overlay.pathButton} title={t('shelf.parent')} aria-label={t('shelf.parent')}
+            disabled={busy || crumbs.length < 2} onClick={() => { void browse(crumbs[crumbs.length - 2]?.path) }}>
+            <IconArrowLeft size={15} />
+          </button>
+          <input id="bookshelf-folder-path" className={overlay.input} data-modal-autofocus value={path} required
+            disabled={busy} spellCheck={false} onChange={event => setPath(event.target.value)} />
+          <button type="button" className={overlay.outlineButton} disabled={busy} onClick={() => { void browse(path || undefined) }}>
+            {t('shelf.chooseFolder')}
+          </button>
+        </div>
+      </div>
+      {crumbs.length > 0 && <nav className={overlay.crumbs} aria-label={t('shelf.path')}>
+        {crumbs.map(crumb => <button type="button" key={crumb.path} className={overlay.crumb} disabled={busy}
+          title={crumb.path} onClick={() => { void browse(crumb.path) }}>{crumb.name || crumb.path}</button>)}
+      </nav>}
+      <div className={overlay.folderList} aria-busy={busy}>
+        {entries.map(entry => <button type="button" key={entry.path} className={overlay.folderRow} disabled={busy}
+          onClick={() => { void browse(entry.path) }}>
+          <IconFolder size={16} /><span>{entry.name}</span><IconChevron size={13} />
+        </button>)}
+        {!busy && listing && entries.length === 0 && <p className={overlay.folderEmpty}>{t('shelf.foldersEmpty')}</p>}
+      </div>
+      {error && <p role="alert" className={overlay.error}>{error}</p>}
+      <footer className={overlay.dialogFooter}>
+        <button type="button" className={overlay.outlineButton} disabled={busy} onClick={close}>{t('shelf.cancel')}</button>
+        <button type="submit" className={overlay.primaryButton} disabled={busy || !path.trim()}>{t('shelf.useFolder')}</button>
+      </footer>
     </form>
   </Modal>
 }
-function Shelf({wide, expandSidebar, useWorkspaces, useSessions, useSessionStatus, useWorkspaceAccess, useRemoteAccess, useSectionScroller, useContextMenu, renderFactorySlot, actions}) {
+
+function ProjectActionDialog({ request, actions, copy, onRemoved, close }) {
+  const deleting = request.action === 'delete'
+  const [name, setName] = useState(request.book.name)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const working = useRef(false)
+  const title = deleting ? copy.t('shelf.removeTitle') : copy.t('shelf.renameTitle')
+  async function submit(event) {
+    event.preventDefault()
+    if (working.current) return
+    working.current = true
+    setBusy(true); setError('')
+    try {
+      if (deleting) await onRemoved(request.book.id)
+      else await actions.rename(request.book.id, name.trim())
+      close()
+    } catch (reason) {
+      setError(errorMessage(reason))
+    } finally {
+      working.current = false
+      setBusy(false)
+    }
+  }
+  return <Modal title={title} onClose={() => { if (!working.current) close() }} className={overlay.smallDialog}>
+    <form className={overlay.smallForm} onSubmit={submit}>
+      <header className={overlay.dialogHeader}>
+        <h2>{title}</h2>
+        <button type="button" className={overlay.closeButton} aria-label={copy.t('shelf.close')} disabled={busy} onClick={close}>
+          <IconClose size={16} />
+        </button>
+      </header>
+      <div className={overlay.smallBody}>
+        {deleting
+          ? <>
+            <p className={overlay.confirmText}>{copy.t('shelf.removeConfirm', { name: request.book.name })}</p>
+            <p className={overlay.note}>{copy.t('shelf.removeNote')}</p>
+          </>
+          : <label className={overlay.field}>
+            <span className={overlay.fieldLabel}>{copy.t('shelf.renameLabel')}</span>
+            <input className={overlay.input} data-modal-autofocus value={name} disabled={busy} maxLength={120}
+              onChange={event => { setName(event.target.value); setError('') }} />
+          </label>}
+        {error && <p role="alert" className={overlay.error}>{error}</p>}
+      </div>
+      <footer className={overlay.dialogFooter}>
+        <button type="button" className={overlay.outlineButton} disabled={busy} onClick={close}>{copy.t('shelf.cancel')}</button>
+        <button type="submit" className={deleting ? overlay.dangerButton : overlay.primaryButton}
+          disabled={busy || (!deleting && !name.trim())}>
+          {deleting ? copy.t('shelf.confirmRemove') : copy.t('shelf.rename')}
+        </button>
+      </footer>
+    </form>
+  </Modal>
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar shelf                                                       */
+/* ------------------------------------------------------------------ */
+
+function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStatus, useWorkspaceAccess, useRemoteAccess, useSectionScroller, useContextMenu, renderFactorySlot, actions }) {
   const workspaces = useWorkspaces(same)
   const sessions = useSessions(same)
   const statuses = useSessionStatus(same)
-  const [copy, language] = useCopy(actions)
-  const {bindScrollerRef} = useSectionScroller()
+  const copy = useCopy(actions)
+  const { t, language } = copy
+  const { bindScrollerRef } = useSectionScroller()
+  const { getTriggerProps } = useContextMenu()
+  const now = useNow()
+  const rootRef = useRef(null)
   const [catalog, setCatalog] = useState(false)
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('')
-  const [selected, select] = useState('')
-  const [all, showAll] = useState(false)
-  const [archives, showArchives] = useState(false)
+  const [catalogQuery, setCatalogQuery] = useState('')
+  const [catalogCategory, setCatalogCategory] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [expandedKey, setExpandedKey] = useState(undefined)
+  const [archives, setArchives] = useState(false)
+  const [showAll, setShowAll] = useState(false)
   const [edit, setEdit] = useState(null)
-  const {getTriggerProps} = useContextMenu()
-  const [projectAction,setProjectAction] = useState(null)
-  useEffect(()=>actions.projectMenu.subscribe(request=>{setCatalog(false);if(request.action==='settings')setEdit(request.book);else setProjectAction(request)}),[])
+  const [projectAction, setProjectAction] = useState(null)
   const [picking, setPicking] = useState(false)
+  const [creating, setCreating] = useState(null)
+  const [prefs, setPrefs] = useState(() => readPrefs(window.localStorage))
   const [version, refresh] = useState(0)
   const [error, setError] = useState('')
   const adding = useRef(false)
-  const previousCurrent = useRef()
-  const current = Object.values(sessions.byId).find(s => s.retainedBy?.mainView)?.id
-  useEffect(()=>{
-    const update = e=>{if(!e.key || e.key.startsWith('dsh.project-bookshelf.v1.'))refresh(v=>v+1)}
-    window.addEventListener('storage',update)
-    window.addEventListener('dsh-project-bookshelf:cover',update)
-    return ()=>{window.removeEventListener('storage',update);window.removeEventListener('dsh-project-bookshelf:cover',update)}
-  },[])
-  const books = useMemo(()=>buildBooks(workspaces,sessions,id=>readCover(window.localStorage,id),copy.ungrouped).map(b=>({
-    ...b,color:coverColors.includes(b.color) ? b.color : automaticProjectColor(b.key),icon:coverIcons.includes(b.icon) ? b.icon : 'folder',
-  })),[workspaces,sessions,version,copy])
-  useEffect(()=>{
-    if(!current)return
-    const previous=previousCurrent.current
-    previousCurrent.current=current
-    if(previous===undefined && selected)return
-    const owner=books.find(b=>b.memberIds.includes(current))
-    if(owner){select(owner.key);showAll(false)}
-  },[current])
-  const book = books.find(b=>b.key===selected) || books.find(b=>b.memberIds.includes(current)) || books[0]
+  const togglePinRef = useRef(null)
+
+  useEffect(() => {
+    const reload = () => { refresh(value => value + 1); setPrefs(readPrefs(window.localStorage)) }
+    const onStorage = event => { if (!event.key || event.key.startsWith('dsh.project-bookshelf.')) reload() }
+    window.addEventListener('storage', onStorage)
+    window.addEventListener(CHANGE_EVENT, reload)
+    return () => { window.removeEventListener('storage', onStorage); window.removeEventListener(CHANGE_EVENT, reload) }
+  }, [])
+
+  const books = useMemo(() => buildBooks(workspaces, sessions, id => readCover(window.localStorage, id), t('shelf.ungrouped'), {
+    pinnedProjects: prefs.pinnedProjects,
+  }).map(book => ({
+    ...book,
+    color: coverColors.includes(book.color) ? book.color : automaticProjectColor(book.key),
+    icon: coverIcons.includes(book.icon) ? book.icon : 'folder',
+  })), [workspaces, sessions, version, t, prefs])
+
+  const archivedSet = useMemo(() => new Set(workspaces.archivedSessionIds ?? []), [workspaces.archivedSessionIds])
+  const pinnedSessionSet = useMemo(() => new Set(workspaces.pinnedSessionIds ?? []), [workspaces.pinnedSessionIds])
+  const current = useMemo(() => currentSessionId(sessions), [sessions])
+  const ownerKey = useMemo(() => current ? books.find(book => book.memberIds.includes(current))?.key : undefined, [current, books])
+  const categories = useMemo(() => categoryList(books), [books])
+  const expanded = expandedKey === undefined ? (ownerKey ?? books[0]?.key ?? null) : (expandedKey === '' ? null : expandedKey)
+  const expandedBook = expanded ? books.find(book => book.key === expanded) : undefined
+  const expandedRef = useRef(expanded)
+  expandedRef.current = expanded
+
+  useEffect(() => {
+    if (!ownerKey) return
+    // A book already opened from the shelf keeps its own view (for example the
+    // archived list) while its new blank conversation becomes current.
+    if (expandedRef.current === ownerKey) return
+    setExpandedKey(ownerKey)
+    setShowAll(false)
+    const book = books.find(item => item.key === ownerKey)
+    setArchives(Boolean(book && book.activeCount === 0 && book.archivedCount > 0))
+  }, [ownerKey])
+  useEffect(() => {
+    if (expandedKey && expandedKey !== '' && books.length > 0 && !books.some(book => book.key === expandedKey)) {
+      setExpandedKey(undefined); setArchives(false); setShowAll(false)
+    }
+  }, [books, expandedKey])
+  useEffect(() => {
+    // After the last archived conversation is restored, return to the
+    // conversation list instead of stranding the reader in an empty archive.
+    if (archives && expandedBook && expandedBook.archivedCount === 0) setArchives(false)
+  }, [archives, expandedBook])
+
+  useEffect(() => {
+    const onKeyDown = event => {
+      if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return
+      const target = event.target
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"], [role="combobox"]')) return
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return
+      event.preventDefault()
+      setSearchOpen(true)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  useEffect(() => actions.projectMenu.subscribe(request => {
+    setCatalog(false); setSearchOpen(false)
+    if (request.action === 'settings') setEdit(request.book)
+    else if (request.action === 'pin' || request.action === 'unpin') togglePinRef.current?.(request.book.id)
+    else setProjectAction(request)
+  }), [])
+
   const canCreate = useRemoteAccess('workspace/create')
   const canAdd = canCreate
-  const canRemove = useWorkspaceAccess(edit?.id || book?.id || '', 'workspace/delete')
-  async function adopt(path) {
-    const project=await actions.create(path)
-    select(project.workspaceId);setPicking(false);actions.start(project.workspaceId)
+  const canRemove = useWorkspaceAccess(edit?.id || '', 'workspace/delete')
+  const activityOf = book => bookActivity(book, statuses)
+  const totalActivity = bookActivity({ memberIds: books.flatMap(book => book.memberIds) }, statuses)
+
+  function reveal(book) {
+    if (!book) return
+    if (current && book.memberIds.includes(current)) return
+    const latest = book.chapters.filter(session => !session.blank)
+      .reduce((latest, session) => !latest || (session.updatedAt ?? 0) > (latest.updatedAt ?? 0) ? session : latest, undefined)
+    if (latest) actions.open(latest.id)
+    else if (book.id) actions.start(book.id)
+  }
+  function prefersArchive(book) {
+    return Boolean(book && book.activeCount === 0 && book.archivedCount > 0)
+  }
+  function expandBook(book) {
+    setExpandedKey(book.key)
+    setShowAll(false)
+    setArchives(prefersArchive(book))
+    reveal(book)
+  }
+  function choose(book) {
+    setCatalog(false); setCatalogQuery(''); setCatalogCategory('')
+    setSearchOpen(false)
+    expandBook(book)
+  }
+  function toggleBook(book) {
+    if (expanded === book.key) {
+      setExpandedKey(''); setArchives(false); setShowAll(false)
+      return
+    }
+    expandBook(book)
+  }
+  function closeCatalog() {
+    setCatalog(false); setCatalogQuery(''); setCatalogCategory('')
+  }
+  function openCatalog() {
+    setCatalogQuery(''); setCatalogCategory(''); setCatalog(true)
+  }
+  function openSearch() {
+    setSearchOpen(true)
+  }
+  function beginCreate(path) {
+    setPicking(false)
+    if (!path) return
+    setCatalog(false); setSearchOpen(false)
+    const target = normalizePath(path)
+    const existing = books.find(book => book.id && book.path && normalizePath(book.path) === target)
+    if (existing) {
+      setExpandedKey(existing.key); setShowAll(false); setArchives(prefersArchive(existing))
+      reveal(existing)
+      return
+    }
+    setCreating({ path, folder: folderTitle(path) || path })
   }
   async function beginAdd() {
-    if(adding.current)return
-    adding.current=true;setError('');setCatalog(false)
-    try{const picked=await actions.pickFolder();if(picked.kind==='browse')setPicking(true);else if(picked.path)await adopt(picked.path)}
-    catch(e){setError(e.message)}finally{adding.current=false}
+    if (adding.current) return
+    adding.current = true
+    setError(''); setCatalog(false); setSearchOpen(false)
+    try {
+      const picked = await actions.pickFolder()
+      if (picked.kind === 'browse') setPicking(true)
+      else if (picked.path) beginCreate(picked.path)
+    } catch (reason) {
+      setError(errorMessage(reason))
+    } finally {
+      adding.current = false
+    }
   }
-  const categories = [...new Set(books.map(b=>b.category).filter(Boolean))]
-  const needle = query.trim().toLocaleLowerCase()
-  const filtered = books.filter(b=>(!category || category===b.category) && (matchBook(b,query) || b.allSessions.some(s=>s.title?.toLocaleLowerCase().includes(needle))))
-  const openCatalog = ()=>{setQuery('');setCategory('');setCatalog(true)}
-  // Keep the right-side Conversation on the book the shelf highlights: reuse
-  // the same "resume" target (latest non-blank chapter), or open the project's
-  // blank. A book already holding the current session stays untouched.
-  function reveal(b) {
-    if(!b)return
-    if(current && b.memberIds.includes(current))return
-    const latest=b.chapters.filter(s=>!s.blank).reduce((latest,s)=>!latest || s.updatedAt>latest.updatedAt ? s : latest,undefined)
-    if(latest)actions.open(latest.id)
-    else if(b.id)actions.start(b.id)
+  function togglePin(id) {
+    if (!id) return
+    const pinned = prefs.pinnedProjects.includes(id)
+      ? prefs.pinnedProjects.filter(value => value !== id)
+      : [id, ...prefs.pinnedProjects]
+    const next = writePrefs(window.localStorage, { pinnedProjects: pinned })
+    setPrefs(next)
+    window.dispatchEvent(new Event(CHANGE_EVENT))
   }
-  const choose = b=>{select(b.key);showAll(false);showArchives(false);setCatalog(false);setQuery('');reveal(b)}
-  const bookSessions = book ? chapterList(book.memberIds,sessions.byId,new Set(workspaces.archivedSessionIds),{archives,current,pinned:workspaces.pinnedSessionIds}) : []
-  const first = book?.chapters.filter(s=>!s.blank).reduce((latest,s)=>!latest || s.updatedAt>latest.updatedAt ? s : latest,undefined)
-  const activityOf = b=>bookActivity(b,statuses)
-  const totalActivity = bookActivity({memberIds:books.flatMap(b=>b.memberIds)},statuses)
-  const adjacent = books.filter(b=>b.key!==book?.key).slice(0,2)
-  const visible = (all ? bookSessions : bookSessions.slice(0,12)).map(s=>({...s,pending:statuses.get(s.id)?.pendingInteraction,running:statuses.get(s.id)?.running,unread:statuses.get(s.id)?.completionUnread}))
-  function cover(b) {
-    return <ProjectCover {...b} imprint={b.category || (b.id ? (b.status==='completed' ? copy.done : copy.status) : '')} caption={b.chapters.filter(s=>!s.blank).length+' '+copy.count} signal={activityOf(b).running || activityOf(b).waiting ? <Activity activity={activityOf(b)} copy={copy}/> : b.notifications==='all' && b.chapters.some(s=>statuses.get(s.id)?.completionUnread) ? copy.unread : undefined}/>
-  }
+  togglePinRef.current = togglePin
+
   async function save(value) {
-    await actions.save(edit.id,value)
-    select(edit.id);refresh(v=>v+1);reveal(edit)
+    const id = edit.id
+    await actions.save(id, value)
+    setExpandedKey(id)
+    if (edit) reveal(edit)
   }
-  async function remove(id) {
+  async function removeProject(id) {
     await actions.remove(id)
-    select('');showArchives(false);refresh(v=>v+1)
+    setExpandedKey(undefined)
+    setArchives(false); setShowAll(false)
+    if (prefs.pinnedProjects.includes(id)) {
+      const next = writePrefs(window.localStorage, { pinnedProjects: prefs.pinnedProjects.filter(value => value !== id) })
+      setPrefs(next)
+      window.dispatchEvent(new Event(CHANGE_EVENT))
+    }
+    refresh(value => value + 1)
   }
-  return <>
-    <section ref={wide ? bindScrollerRef : undefined} className={css.shelf} data-bookshelf="" data-wide={wide}>
-      {wide ? <>
-        <header className={css.toolbar}><strong>{copy.shelf}<Activity activity={totalActivity} copy={copy} compact/></strong>
-          <button type="button" aria-label={copy.search} title={copy.search} onClick={openCatalog}><IconSearchOutlineRegular size={16}/></button>
-          {canAdd && <button type="button" aria-label={copy.add} title={copy.add} onClick={beginAdd}><IconFolderOpenRegular size={16}/></button>}
-        </header>
-        {book ? <>
-          <div className={css.volume} style={coverInk(book.color)}>
-            <div className={css.jacket}>
-              <button type="button" className={css.coverButton} {...getTriggerProps(projectMenuTarget(book))} title={copy.browse} aria-label={copy.browse} onClick={openCatalog}>{cover(book)}</button>
-              {first && <button type="button" className={css.resume} onClick={()=>actions.open(first.id)}><span>{copy.resume}</span><strong>{first.title || copy.unnamed}</strong><IconChevronRightOutlineRegular size={14}/></button>}
-            </div>
+  function toNative() {
+    try { actions.mode.set(true) } catch { setError(t('shelf.storageError')) }
+  }
+
+  function cover(book) {
+    const activity = activityOf(book)
+    const showUnread = book.notifications === 'all'
+    const preview = coverText(t, {
+      category: book.category, status: book.status, hasProject: Boolean(book.id),
+      activeCount: book.activeCount, archivedCount: book.archivedCount,
+    })
+    return <ProjectCover name={book.name} folder={book.folder} color={book.color} icon={book.icon}
+      imprint={preview.imprint} caption={preview.caption}
+      signal={<CoverSignal activity={activity} showUnread={showUnread} copy={copy} />} />
+  }
+
+  function renderBook(book) {
+    const open = expanded === book.key
+    const isOwner = Boolean(current && book.memberIds.includes(current))
+    const activity = activityOf(book)
+    const showUnread = book.notifications === 'all'
+    const meta = [
+      book.category,
+      t(book.activeCount === 1 ? 'shelf.countCompactOne' : 'shelf.countCompact', { n: book.activeCount }),
+      book.archivedCount > 0 ? t('shelf.archivedCompact', { n: book.archivedCount }) : '',
+    ].filter(Boolean).join(' · ')
+    const archivedChapters = open ? chapterList(book.memberIds, sessions.byId, archivedSet, {
+      archives: true, current, pinned: workspaces.pinnedSessionIds ?? [],
+    }) : []
+    const allChapters = archives ? archivedChapters : (book.chapters ?? [])
+    const visible = allChapters.slice(0, showAll ? allChapters.length : CHAPTER_LIMIT)
+    return <section key={book.key} className={css.bookSection} style={coverInk(book.color)}
+      data-book={book.key} data-expanded={open || undefined} data-current={isOwner || undefined}>
+      <div className={css.bookRow}>
+        <button type="button" className={css.bookToggle} aria-expanded={open}
+          title={book.path ? `${book.name} — ${book.path}` : book.name}
+          {...getTriggerProps(projectMenuTarget(book))} onClick={() => { toggleBook(book) }}>
+          <span className={css.miniSlot}><MiniCover icon={book.icon} /></span>
+          <span className={css.bookText}>
+            <span className={css.bookLine}>
+              <strong className={css.bookName}>{book.name}</strong>
+              {book.lastActiveAt > 0 && <time className={css.bookTime}
+                dateTime={new Date(book.lastActiveAt).toISOString()}>{formatWhen(t, book.lastActiveAt, now)}</time>}
+            </span>
+            <small className={css.bookMeta}>{meta}</small>
+          </span>
+          {book.pinned && <span className={css.pinMark} title={t('shelf.pinned')}><IconPin size={12} /></span>}
+          <Activity activity={activity} copy={copy} compact />
+          {showUnread && activity.unread > 0 && activity.running === 0 && activity.waiting === 0
+            && <span className={css.unreadDot} title={t('shelf.unread')} role="img" aria-label={t('shelf.unread')} />}
+          <span className={css.chevron} data-open={open || undefined} aria-hidden="true"><IconChevron size={14} /></span>
+        </button>
+        {book.id && <span className={css.bookMenu}>
+          {renderFactorySlot('contextMenu.button', { target: projectMenuTarget(book), label: t('shelf.menu'), size: 'row' })}
+        </span>}
+      </div>
+      {open && <div className={css.bookBody}>
+        <div className={css.tocHead}>
+          <span className={css.tocTitle}>{archives ? t('shelf.archived') : t('shelf.chapters')}</span>
+          <div className={css.tocActions}>
+            {book.id && !archives && <NewChapter book={book} actions={actions} useWorkspaceAccess={useWorkspaceAccess} copy={copy} />}
+            {book.id && <button type="button" className={css.tocIconButton} title={t('shelf.projectSettings')}
+              aria-label={t('shelf.projectSettings')} onClick={() => { setEdit(book) }}>
+              <IconPen size={15} />
+            </button>}
           </div>
-          <div className={css.switcher}>
-            <button type="button" className={css.libraryButton} onClick={openCatalog}><IconLayersOutlineRegular size={15}/>{copy.library}<small>{books.filter(b=>b.id).length}</small><IconChevronRightOutlineRegular size={12}/></button>
-            <>
-              <button type="button" className={css.archiveToggle} data-active={archives || undefined} aria-pressed={archives}
-                title={archives ? copy.hideArchived : copy.showArchived} aria-label={archives ? copy.hideArchived : copy.showArchived}
-                onClick={()=>{showArchives(!archives);showAll(false)}}>
-                {archives ? <IconArchiveCheckOutlineRegular size={16}/> : <IconArchiveOutlineRegular size={16}/>}
-              </button>
-              {book.id && <button type="button" title={copy.edit} aria-label={copy.edit} onClick={()=>setEdit(book)}><IconListPenOutlineRegular size={16}/></button>}
-            </>
-          </div>
-          {adjacent.length>0 && <div className={css.adjacent}>{adjacent.map(b=><button type="button" key={b.key} {...getTriggerProps(projectMenuTarget(b))} onClick={()=>choose(b)} style={coverInk(b.color)} title={b.name}><span className={css.miniBook}><MiniCover icon={b.icon}/></span><span className={css.quickTitle}>{b.name}</span><Activity activity={activityOf(b)} copy={copy} compact/></button>)}</div>}
-          <div className={css.chapterHead}><span>{archives ? copy.archived : copy.chapters}</span>{book.id && !archives && <NewChapter book={book} actions={actions} useWorkspaceAccess={useWorkspaceAccess} copy={copy}/>}</div>
-          <div className={css.chapters}>{visible.map(s=><Chapter key={s.id} session={s} archived={archives} current={s.id===current} {...{copy,actions,useContextMenu,renderFactorySlot}}/>)}</div>
-          {!bookSessions.length && <p className={css.message}>{archives ? copy.archived+' · 0' : copy.none}</p>}
-          {bookSessions.length>12 && <button type="button" className={css.more} onClick={()=>showAll(!all)}>{all ? copy.less : copy.more+' '+(bookSessions.length-12)}</button>}
-        </> : <p className={css.message}>{workspaces.phase==='pending' ? copy.loading : copy.empty}</p>}
-        <button type="button" className={css.switchView} onClick={()=>{try{actions.mode.set(true)}catch{setError(copy.storage)}}}>{copy.native}<IconChevronRightOutlineRegular size={12}/></button>
-        {error && <p role="alert" className={css.error}>{error}</p>}
-      </> : <button type="button" className={css.rail} aria-label={copy.shelf} title={copy.shelf} onClick={()=>{expandSidebar();openCatalog()}}><IconLayersOutlineRegular size={18}/></button>}
+        </div>
+        <div className={css.chapters}>
+          {visible.map(session => <Chapter key={session.id} session={session} archived={archives}
+            current={session.id === current} pinned={pinnedSessionSet.has(session.id)}
+            status={statuses.get(session.id)} copy={copy} actions={actions} useContextMenu={useContextMenu}
+            renderFactorySlot={renderFactorySlot} language={language} now={now} />)}
+        </div>
+        {allChapters.length === 0 && <p className={css.message}>{archives ? t('shelf.noArchived') : t('shelf.noChapters')}</p>}
+        {(book.archivedCount > 0 || archives || allChapters.length > CHAPTER_LIMIT)
+          && <div className={css.bookFoot}>
+            {(book.archivedCount > 0 || archives) && <button type="button" className={css.footButton}
+              aria-pressed={archives} onClick={() => { setArchives(!archives); setShowAll(false) }}>
+              {archives ? <IconUnarchive size={13} /> : <IconArchive size={13} />}
+              <span>{archives ? t('shelf.unarchiveView') : t('shelf.archivedCount', { n: book.archivedCount })}</span>
+            </button>}
+            {allChapters.length > CHAPTER_LIMIT && <button type="button" className={css.footButton}
+              onClick={() => { setShowAll(!showAll) }}>
+              <span>{showAll ? t('shelf.less') : t('shelf.more', { n: allChapters.length - CHAPTER_LIMIT })}</span>
+            </button>}
+          </div>}
+      </div>}
     </section>
-    {catalog && <Modal open headless title={copy.library} onClose={()=>{setCatalog(false);setQuery('')}} className={css.catalog}>
-      <div className={css.catalogInner} data-bookshelf-catalog="">
-        <header><h2>{copy.library}<small>{books.filter(b=>b.id).length}</small></h2><button type="button" aria-label={copy.close} onClick={()=>{setCatalog(false);setQuery('')}}><IconCloseOutlineRegular size={18}/></button></header>
-        <div className={css.filters}><input data-modal-autofocus type="search" aria-label={copy.search} placeholder={copy.search} value={query} onChange={e=>setQuery(e.target.value)}
-          onKeyDown={e=>{if(e.key==='Enter' && !e.nativeEvent.isComposing && filtered[0])choose(filtered[0])}}/>
-          {categories.length>0 && <select aria-label={copy.category} value={category} onChange={e=>setCategory(e.target.value)}><option value="">{copy.category}</option>{categories.map(c=><option key={c}>{c}</option>)}</select>}
+  }
+
+  const rail = <section ref={rootRef} className={css.shelf} data-bookshelf="" data-wide="false">
+    <button type="button" className={css.railButton} title={t('shelf.rail')} aria-label={t('shelf.rail')}
+      onClick={() => { expandSidebar() }}><IconBooks size={18} /></button>
+    <button type="button" className={css.railButton} title={t('shelf.search')} aria-label={t('shelf.search')}
+      aria-keyshortcuts="/"
+      onClick={() => { expandSidebar(); openSearch() }}><IconSearch size={18} /></button>
+    {canAdd && <button type="button" className={css.railButton} title={t('shelf.add')} aria-label={t('shelf.add')}
+      onClick={() => { expandSidebar(); void beginAdd() }}><IconFolderPlus size={18} /></button>}
+  </section>
+
+  const catalogBooks = books.filter(book => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery))
+  const catalogFiltered = catalogQuery.trim() !== '' || catalogCategory !== ''
+
+  return <>
+    {!wide ? rail : <section ref={rootRef} className={css.shelf} data-bookshelf="" data-wide="true">
+      <header className={css.header}>
+        <span className={css.heading}>
+          <span className={css.headingLabel}>{t('shelf.title')}</span>
+          <Activity activity={totalActivity} copy={copy} compact />
+        </span>
+        <div className={css.headerActions}>
+          <button type="button" className={css.iconButton} title={t('shelf.gallery')} aria-label={t('shelf.gallery')}
+            onClick={openCatalog}><IconGallery size={16} /></button>
+          <button type="button" className={css.iconButton} title={t('shelf.search') + ' (/)'} aria-label={t('shelf.search')}
+            aria-keyshortcuts="/" onClick={openSearch}><IconSearch size={16} /></button>
+          {canAdd && <button type="button" className={css.iconButton} title={t('shelf.add')} aria-label={t('shelf.add')}
+            onClick={beginAdd}><IconFolderPlus size={16} /></button>}
+          <button type="button" className={css.iconButton} title={t('shelf.original')} aria-label={t('shelf.original')}
+            onClick={toNative}><IconPanel size={16} /></button>
         </div>
-        <div className={css.catalogScroll}><div className={css.grid}>{filtered.map(b=><button type="button" key={b.key} className={css.coverButton} {...getTriggerProps(projectMenuTarget(b))} aria-pressed={b.key===book?.key} onClick={()=>choose(b)} aria-label={b.name}>{cover(b)}</button>)}
-          {canAdd && <button type="button" className={css.addBook} aria-label={copy.add} onClick={beginAdd}><span className={css.addBookMark} aria-hidden="true">+</span><strong>{copy.add}</strong><span className={css.addBookHint}>{copy.addHint}</span></button>}
+      </header>
+      <div ref={bindScrollerRef} className={css.scroll}>
+        {books.length === 0
+          ? <div className={css.empty}>
+            {workspaces.phase === 'pending'
+              ? <p className={css.message}>{t('shelf.loading')}</p>
+              : <>
+                <p className={css.message}>{t('shelf.empty')}</p>
+                {canAdd && <button type="button" className={css.emptyAction} onClick={beginAdd}>
+                  <IconPlus size={14} />{t('shelf.emptyAdd')}
+                </button>}
+              </>}
+          </div>
+          : books.map(renderBook)}
+        {error && <p role="alert" className={css.error}>{error}</p>}
+      </div>
+    </section>}
+
+    {searchOpen && <SearchPalette books={books} sessions={sessions} archived={archivedSet} statuses={statuses}
+      copy={copy} now={now} searchSessions={actions.searchSessions}
+      onClose={() => setSearchOpen(false)}
+      onOpenBook={book => { choose(book) }}
+      onOpenSession={(session, book) => {
+        actions.open(session.id)
+        setExpandedKey(book.key)
+        setSearchOpen(false)
+      }}
+      onOpenGallery={() => { setSearchOpen(false); openCatalog() }} />}
+
+    {catalog && <Modal title={t('shelf.gallery')} onClose={closeCatalog} className={overlay.catalogDialog}>
+      <header className={overlay.dialogHeader}>
+        <h2>{t('shelf.gallery')}<small>{books.filter(book => book.id).length}</small></h2>
+        <button type="button" className={overlay.closeButton} aria-label={t('shelf.close')} onClick={closeCatalog}>
+          <IconClose size={18} />
+        </button>
+      </header>
+      <div className={overlay.catalogTools}>
+        <div className={overlay.searchBox}>
+          <IconSearch size={15} />
+          <input data-modal-autofocus type="search" aria-label={t('shelf.search')} placeholder={t('shelf.gallerySearch')}
+            value={catalogQuery} onChange={event => setCatalogQuery(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === 'Enter' && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0])
+            }} />
+          {catalogQuery !== '' && <button type="button" className={overlay.clearSearch} aria-label={t('shelf.clearSearch')}
+            title={t('shelf.clearSearch')} onClick={() => setCatalogQuery('')}><IconClose size={13} /></button>}
         </div>
-        {!filtered.length && <p className={css.message}>{copy.unmatched}</p>}</div>
+        {categories.length > 0 && <div className={overlay.chipRow} role="group" aria-label={t('shelf.filterCategory')}>
+          <button type="button" className={overlay.chip} aria-pressed={catalogCategory === ''}
+            onClick={() => setCatalogCategory('')}>{t('shelf.categoryAll')}</button>
+          {categories.map(category => <button type="button" key={category} className={overlay.chip}
+            aria-pressed={catalogCategory === category} onClick={() => setCatalogCategory(category)}>{category}</button>)}
+        </div>}
+      </div>
+      <div className={overlay.catalogScroll}>
+        <div className={overlay.coverGrid}>
+          {catalogBooks.map(book => <button type="button" key={book.key} className={overlay.coverItem}
+            data-current={book.key === ownerKey || undefined} aria-current={book.key === ownerKey ? 'true' : undefined}
+            {...getTriggerProps(projectMenuTarget(book))} aria-label={book.name} onClick={() => choose(book)}>
+            {cover(book)}
+          </button>)}
+          {canAdd && !catalogFiltered && <button type="button" className={overlay.addBook} aria-label={t('shelf.add')} onClick={beginAdd}>
+            <span className={overlay.addBookMark} aria-hidden="true"><IconPlus size={26} /></span>
+            <strong>{t('shelf.add')}</strong>
+            <span className={overlay.addBookHint}>{t('shelf.addHint')}</span>
+          </button>}
+        </div>
+        {catalogBooks.length === 0 && (catalogFiltered
+          ? <div className={overlay.catalogEmpty}>
+            <p className={overlay.empty}>{t('shelf.galleryEmpty')}</p>
+            <button type="button" className={overlay.clearFilters}
+              onClick={() => { setCatalogQuery(''); setCatalogCategory('') }}>{t('shelf.clearFilters')}</button>
+          </div>
+          : !canAdd ? <p className={overlay.empty}>{t('shelf.galleryEmpty')}</p> : null)}
       </div>
     </Modal>}
-    {projectAction && <ProjectActionDialog key={projectAction.book.id+projectAction.action} request={projectAction} actions={actions} language={language} close={()=>setProjectAction(null)}/> }
-    {picking && <FolderBrowser actions={actions} copy={copy} close={()=>setPicking(false)} choose={adopt}/> }
-    {edit && <ProjectAppearanceDialog open mode={edit.id ? 'edit':'create'} language={language} path={edit.path} defaultName={edit.folder || folderTitle(edit.path)} initialValue={edit} categories={categories} onClose={()=>setEdit(null)} onSubmit={save}
-      onRemove={edit.id && canRemove ? ()=>remove(edit.id) : undefined}/>}
+
+    {projectAction && <ProjectActionDialog key={projectAction.book.id + projectAction.action} request={projectAction}
+      actions={actions} copy={copy} onRemoved={removeProject} close={() => setProjectAction(null)} />}
+    {picking && <FolderBrowser actions={actions} copy={copy} close={() => setPicking(false)} choose={path => { beginCreate(path) }} />}
+    {creating && <ProjectAppearanceDialog key={creating.path} open mode="create" language={language}
+      path={creating.path} defaultName={creating.folder} categories={categories} activeCount={0} archivedCount={0}
+      initialValue={{ name: creating.folder, color: automaticProjectColor(creating.path), icon: 'folder', category: '', notifications: 'all', status: 'developing' }}
+      onClose={() => setCreating(null)}
+      onSubmit={async value => {
+        const project = await actions.create(creating.path, { managed: true })
+        await actions.save(project.workspaceId, value)
+        setCreating(null)
+        setExpandedKey(project.workspaceId)
+        actions.start(project.workspaceId)
+      }} />}
+    {edit && <ProjectAppearanceDialog open mode="edit" language={language} path={edit.path}
+      defaultName={edit.folder || folderTitle(edit.path)} initialValue={edit} categories={categories}
+      activeCount={edit.activeCount} archivedCount={edit.archivedCount}
+      onClose={() => setEdit(null)} onSubmit={save}
+      onRemove={edit.id && canRemove ? () => removeProject(edit.id) : undefined} />}
   </>
 }
-function ProjectActionDialog({request,actions,language,close}) {
-  const zh=language.toLowerCase().startsWith('zh'),deleting=request.action==='delete'
-  const [name,setName]=useState(request.book.name),[busy,setBusy]=useState(false),[error,setError]=useState('')
-  const working=useRef(false)
-  const title=deleting ? (zh ? '删除工作区' : 'Remove workspace') : (zh ? '重命名' : 'Rename')
-  async function submit(e) {
-    e.preventDefault();if(working.current)return;working.current=true;setBusy(true);setError('')
-    try{if(deleting)await actions.remove(request.book.id);else await actions.rename(request.book.id,name.trim());close()}
-    catch(e){setError(e.message)}finally{working.current=false;setBusy(false)}
-  }
-  return <Modal open headless title={title} onClose={()=>{if(!working.current)close()}} className={css.pathDialog}>
-    <form className={css.pathForm} onSubmit={submit}>
-      <header><h2>{title}</h2></header>
-      {deleting ? <p>{zh ? '从工作区移除“'+request.book.name+'”？项目文件和历史会话会保留。' : 'Remove “'+request.book.name+'” from the workspace? Project files and conversation history are kept.'}</p> : <label>{zh ? '项目名称' : 'Project name'}<input data-modal-autofocus value={name} disabled={busy} onChange={e=>setName(e.target.value)}/></label>}
-      {error && <p role="alert" className={css.error}>{error}</p>}
-      <footer><button type="button" disabled={busy} onClick={close}>{zh ? '取消' : 'Cancel'}</button><button type="submit" disabled={busy} data-danger={deleting || undefined}>{deleting ? (zh ? '确认移除' : 'Confirm removal') : (zh ? '保存' : 'Save')}</button></footer>
-    </form>
-  </Modal>
-}
-function NewProjectSetup({actions}) {
-  const queue = useSyncExternalStore(actions.setup.subscribe,actions.setup.getSnapshot)
-  const [copy,language] = useCopy(actions)
+
+/* ------------------------------------------------------------------ */
+/* Overlay flows                                                       */
+/* ------------------------------------------------------------------ */
+
+function NewProjectSetup({ actions }) {
+  const queue = useSyncExternalStore(actions.setup.subscribe, actions.setup.getSnapshot)
+  const copy = useCopy(actions)
   const project = queue[0]
-  if(!project)return null
-  const saved = readCover(localStorage,project.workspaceId)
-  const initial = {name:project.title || '',color:automaticProjectColor(project.workspaceId),icon:'folder',category:'',notifications:'all',status:'developing',...saved}
-  const categories = actions.workspaceSource.getSnapshot().items.map(row=>readCover(localStorage,row.workspaceId).category || row.category).filter(Boolean)
-  return <ProjectAppearanceDialog key={project.workspaceId} open mode="create" language={language} path={project.path} defaultName={folderTitle(project.path)} initialValue={initial} categories={categories} onClose={()=>actions.setup.dismiss(project.workspaceId)} onSubmit={value=>actions.save(project.workspaceId,value)}/>
+  if (!project) return null
+  const saved = readCover(window.localStorage, project.workspaceId)
+  const folder = folderTitle(project.path) || project.title || ''
+  const initial = {
+    name: project.title || folder,
+    color: saved.color && coverColors.includes(saved.color) ? saved.color : automaticProjectColor(project.workspaceId),
+    icon: saved.icon && coverIcons.includes(saved.icon) ? saved.icon : 'folder',
+    category: typeof saved.category === 'string' ? saved.category : '',
+    notifications: saved.notifications === 'all' ? 'all' : 'none',
+    status: saved.status === 'completed' ? 'completed' : 'developing',
+  }
+  const categories = actions.workspaceSource.getSnapshot().items
+    .map(row => readCover(window.localStorage, row.workspaceId).category)
+    .filter(category => typeof category === 'string' && category.trim())
+  return <ProjectAppearanceDialog key={project.workspaceId} open mode="create" setup language={copy.language}
+    path={project.path} defaultName={folder} initialValue={initial} categories={categories} activeCount={0} archivedCount={0}
+    onClose={() => actions.setup.dismiss(project.workspaceId)}
+    onSubmit={value => actions.save(project.workspaceId, value)} />
 }
-function ModeButton({children,wide,actions}) {
-  const native = useSyncExternalStore(actions.mode.subscribe,actions.mode.get)
-  const [copy] = useCopy(actions)
-  return <>{children}{native && <button type="button" className={css.returnButton} title={copy.bookshelf} aria-label={copy.bookshelf} onClick={()=>actions.mode.set(false)}><IconLayersOutlineRegular size={16}/>{wide && <span>{copy.bookshelf}</span>}</button>}</>
+
+function ModeButton({ children, wide, actions }) {
+  const native = useSyncExternalStore(actions.mode.subscribe, actions.mode.get)
+  const copy = useCopy(actions)
+  return <>{children}{native && <button type="button" className={css.modeButton} title={copy.t('shelf.mode')}
+    aria-label={copy.t('shelf.mode')} onClick={() => { try { actions.mode.set(false) } catch {} }}>
+    <IconBooks size={16} />{wide && <span>{copy.t('shelf.mode')}</span>}
+  </button>}</>
 }
+
+/* ------------------------------------------------------------------ */
+/* Client plugin entry                                                 */
+/* ------------------------------------------------------------------ */
+
 // The native picker namespace lives in another plugin; keep it out of the mount gate.
-export const inject = ['slots','uiWorkspace','workspaces','uiSession','remoteAccess','locale','contextMenus','remote']
+export const inject = ['slots', 'uiWorkspace', 'workspaces', 'sessions', 'locale', 'contextMenus', 'remoteAccess']
+
+const safeGet = key => { try { return window.localStorage.getItem(key) } catch { return null } }
+const safeSet = (key, value) => {
+  try { window.localStorage.setItem(key, value); return true } catch { return false }
+}
+
 export function apply(ctx) {
-  const remotePicker = () => { try { return ctx.remote && ctx.remote.directoryPicker } catch { return undefined } }
   // Mount markers: a missing shelf can be told apart from a stale bundle by reading these.
-  try { localStorage.setItem('dsh.project-bookshelf.mount', String(Date.now())) } catch {}
-  let native = localStorage.getItem('dsh.project-bookshelf.native')==='true'
-  const listeners=new Set()
+  safeSet('dsh.project-bookshelf.mount', String(Date.now()))
+  let native = safeGet('dsh.project-bookshelf.native') === 'true'
+  const listeners = new Set()
   const mode = {
-    get:()=>native,
-    subscribe:listener=>{listeners.add(listener);return()=>listeners.delete(listener)},
-    set:value=>{
-      localStorage.setItem('dsh.project-bookshelf.native',String(value))
-      native=value;for(const listener of [...listeners])listener()
+    get: () => native,
+    subscribe: listener => { listeners.add(listener); return () => listeners.delete(listener) },
+    set: value => {
+      if (!safeSet('dsh.project-bookshelf.native', String(value))) throw new Error('storage unavailable')
+      native = value
+      for (const listener of [...listeners]) listener()
     },
   }
-  ctx.effect(()=>{
-    const style=document.createElement('style');style.dataset.projectBookshelf='';style.textContent=BOOKSHELF_STYLES;document.head.append(style)
-    const change=e=>{if(e.key==='dsh.project-bookshelf.native' || e.key===null){native=e.newValue==='true';for(const listener of [...listeners])listener()}}
-    window.addEventListener('storage',change)
-    return()=>{style.remove();window.removeEventListener('storage',change)}
+  ctx.effect(() => {
+    const style = document.createElement('style')
+    style.dataset.projectBookshelf = ''
+    style.textContent = BOOKSHELF_STYLES
+    document.head.append(style)
+    const change = event => {
+      if (event.key === 'dsh.project-bookshelf.native' || event.key === null) {
+        native = event.newValue === 'true'
+        for (const listener of [...listeners]) listener()
+      }
+    }
+    window.addEventListener('storage', change)
+    return () => { style.remove(); window.removeEventListener('storage', change) }
   })
   let pendingProjects = []
   const setupListeners = new Set()
-  const notifySetup = ()=>{for(const listener of setupListeners)listener()}
+  const notifySetup = () => { for (const listener of setupListeners) listener() }
   const setup = {
-    getSnapshot:()=>pendingProjects,
-    subscribe:listener=>{setupListeners.add(listener);return()=>setupListeners.delete(listener)},
-    dismiss:id=>{pendingProjects=pendingProjects.filter(row=>row.workspaceId!==id);notifySetup()},
+    getSnapshot: () => pendingProjects,
+    subscribe: listener => { setupListeners.add(listener); return () => setupListeners.delete(listener) },
+    dismiss: id => { pendingProjects = pendingProjects.filter(row => row.workspaceId !== id); notifySetup() },
   }
   const workspaceSource = ctx.workspaces.list
-  ctx.effect(()=>watchNewProjects(workspaceSource,row=>{
-    pendingProjects=[...pendingProjects,row];notifySetup()
+  // A project created from the shelf's own bindery dialog is already set up on
+  // submit; suppress the "new workspace" setup queue for that single creation.
+  const managedCreates = new Map()
+  const rememberManagedCreate = path => {
+    const key = normalizePath(path)
+    managedCreates.set(key, (managedCreates.get(key) ?? 0) + 1)
+  }
+  const consumeManagedCreate = path => {
+    const key = normalizePath(path)
+    const count = managedCreates.get(key)
+    if (!count) return false
+    if (count <= 1) managedCreates.delete(key)
+    else managedCreates.set(key, count - 1)
+    return true
+  }
+  ctx.effect(() => watchNewProjects(workspaceSource, row => {
+    if (row.path && consumeManagedCreate(row.path)) return
+    pendingProjects = [...pendingProjects, row]
+    notifySetup()
   }))
-  const projectMenuListeners=new Set()
-  const projectMenu={subscribe:listener=>{projectMenuListeners.add(listener);return()=>projectMenuListeners.delete(listener)}}
-  ctx.slots.inject('contextMenu.icon',()=>ctx.slots.register({name:'contextMenu.icon',key:'project-bookshelf.settings'},IconListPenOutlineRegular))
-  registerProjectMenus(ctx,request=>{for(const listener of [...projectMenuListeners])listener(request)})
+  const projectMenuListeners = new Set()
+  const projectMenu = { subscribe: listener => { projectMenuListeners.add(listener); return () => projectMenuListeners.delete(listener) } }
+  for (const [key, Icon] of [
+    ['project-bookshelf.settings', IconPen], ['project-bookshelf.pin', IconPin], ['project-bookshelf.unpin', IconPinOff],
+  ]) {
+    ctx.slots.inject('contextMenu.icon', () => ctx.slots.register({ name: 'contextMenu.icon', key }, Icon))
+  }
+  registerProjectMenus(ctx, request => { for (const listener of [...projectMenuListeners]) listener(request) })
   const actions = {
-    mode,setup,workspaceSource,projectMenu,
-    rename:async(id,name)=>{await ctx.workspaces.rename(id,name);writeCover(localStorage,id,{...readCover(localStorage,id),name});window.dispatchEvent(new Event('dsh-project-bookshelf:cover'))},
-    pickFolder:()=>{const remote=remotePicker();return remote?pickProjectDirectory(globalThis.__DSH_DIRECTORY_PICKER__,remote):{kind:'browse'}},
-    listDirectory:path=>ctx.uiWorkspace.listDirectory(path),create:path=>ctx.workspaces.create({path}),
-    subscribeLocale:listener=>ctx.locale.subscribe(listener),language:()=>ctx.locale.getLocale().active,
-    open:id=>ctx.uiWorkspace.openSession(id),start:id=>ctx.uiWorkspace.startSession(id),restore:id=>ctx.uiWorkspace.unarchiveSession(id),
-    remove:id=>ctx.workspaces.delete(id),
-    save:async(id,value)=>{
-      if(typeof ctx.workspaces.updateMetadata==='function'){
-        const {name,...metadata}=value
-        await ctx.workspaces.updateMetadata(id,{...metadata,title:name})
+    mode, setup, workspaceSource, projectMenu,
+    rename: async (id, name) => {
+      const clean = String(name ?? '').trim()
+      if (!clean) throw new Error('Project name cannot be empty')
+      await ctx.workspaces.rename(id, clean)
+      writeCover(window.localStorage, id, { ...readCover(window.localStorage, id), name: clean })
+      window.dispatchEvent(new Event(CHANGE_EVENT))
+    },
+    pickFolder: () => chooseProjectDirectory({
+      desktop: globalThis.__DSH_DIRECTORY_PICKER__,
+      uiWorkspace: ctx.uiWorkspace,
+    }),
+    listDirectory: path => ctx.uiWorkspace.listDirectory(path),
+    create: async (path, { managed = false } = {}) => {
+      if (managed) rememberManagedCreate(path)
+      try {
+        return await ctx.workspaces.create({ path })
+      } finally {
+        if (managed) window.setTimeout(() => consumeManagedCreate(path), 10_000)
       }
-      else if(value.name)await ctx.workspaces.rename(id,value.name)
-      writeCover(localStorage,id,value)
-      window.dispatchEvent(new Event('dsh-project-bookshelf:cover'))
+    },
+    subscribeLocale: listener => ctx.locale.subscribe(listener),
+    language: () => ctx.locale.getLocale().active,
+    open: id => ctx.uiWorkspace.openSession(id),
+    start: id => ctx.uiWorkspace.startSession(id),
+    restore: id => ctx.uiWorkspace.unarchiveSession(id),
+    remove: id => ctx.workspaces.delete(id),
+    save: async (id, value) => {
+      const clean = typeof value.name === 'string' ? value.name.trim() : ''
+      const row = workspaceSource.getSnapshot().items.find(item => item.workspaceId === id)
+      if (clean && row && row.title !== clean) await ctx.workspaces.rename(id, clean)
+      writeCover(window.localStorage, id, {
+        name: clean, color: value.color, icon: value.icon, category: value.category,
+        status: value.status, notifications: value.notifications,
+      })
+      window.dispatchEvent(new Event(CHANGE_EVENT))
+    },
+    searchSessions: async (query, signal) => {
+      try {
+        const result = await ctx.sessions.search(query, signal)
+        return result?.ok
+          ? { items: result.value?.items ?? [], hasMore: Boolean(result.value?.hasMore), failed: false }
+          : { items: [], hasMore: false, failed: true }
+      } catch {
+        return { items: [], hasMore: false, failed: true }
+      }
     },
   }
-  ctx.slots.inject('sidebar.workspaces',()=>{
+  ctx.slots.inject('sidebar.workspaces', () => {
     let release
-    const sync=()=>{
-      if(native){release?.();release=undefined}
-      else if(!release)release=ctx.slots.register({name:'sidebar.workspaces',priority:-100,inject:()=>({actions})},Shelf)
-      try{localStorage.setItem('dsh.project-bookshelf.state',native?'native':'shelf')}catch{}
+    const sync = () => {
+      if (native) { release?.(); release = undefined }
+      else if (!release) release = ctx.slots.register({ name: 'sidebar.workspaces', priority: -100, inject: () => ({ actions }) }, Shelf)
+      try { localStorage.setItem('dsh.project-bookshelf.state', native ? 'native' : 'shelf') } catch {}
     }
-    sync();const unsubscribe=mode.subscribe(sync)
-    return()=>{unsubscribe();release?.()}
+    sync()
+    const unsubscribe = mode.subscribe(sync)
+    return () => { unsubscribe(); release?.() }
   })
-  ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'project-bookshelf.new-project',inject:()=>({actions})},NewProjectSetup))
-  ctx.slots.inject('sidebar.session.action',()=>ctx.slots.register({name:'sidebar.session.action',id:'project-bookshelf.mode',order:120,inject:()=>({actions})},ModeButton))
+  ctx.slots.inject('shell.overlay', () => ctx.slots.register({ name: 'shell.overlay', id: 'project-bookshelf.new-project', inject: () => ({ actions }) }, NewProjectSetup))
+  ctx.slots.inject('sidebar.session.action', () => ctx.slots.register({ name: 'sidebar.session.action', id: 'project-bookshelf.mode', order: 120, inject: () => ({ actions }) }, ModeButton))
 }
