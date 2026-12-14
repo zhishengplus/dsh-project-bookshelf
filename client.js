@@ -2261,9 +2261,12 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   function reveal(book) {
     if (!book) return;
     if (current && book.memberIds.includes(current)) return;
+    if (book.id) {
+      actions.start(book.id);
+      return;
+    }
     const latest = book.chapters.filter((session) => !session.blank).reduce((latest2, session) => !latest2 || (session.updatedAt ?? 0) > (latest2.updatedAt ?? 0) ? session : latest2, void 0);
     if (latest) actions.open(latest.id);
-    else if (book.id) actions.start(book.id);
   }
   function prefersArchive(book) {
     return Boolean(book && book.activeCount === 0 && book.archivedCount > 0);
@@ -2740,7 +2743,9 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
                 value: catalogQuery,
                 onChange: (event) => setCatalogQuery(event.target.value),
                 onKeyDown: (event) => {
-                  if (event.key === "Enter" && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0]);
+                  if (event.key !== "Enter" || event.nativeEvent.isComposing || !catalogBooks[0]) return;
+                  event.preventDefault();
+                  choose(catalogBooks[0]);
                 }
               }
             ),

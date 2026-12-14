@@ -618,10 +618,15 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   function reveal(book) {
     if (!book) return
     if (current && book.memberIds.includes(current)) return
+    // Like Codex: entering another project lands on its blank conversation.
+    // Older chapters stay one click away in the open table of contents.
+    if (book.id) {
+      actions.start(book.id)
+      return
+    }
     const latest = book.chapters.filter(session => !session.blank)
       .reduce((latest, session) => !latest || (session.updatedAt ?? 0) > (latest.updatedAt ?? 0) ? session : latest, undefined)
     if (latest) actions.open(latest.id)
-    else if (book.id) actions.start(book.id)
   }
   function prefersArchive(book) {
     return Boolean(book && book.activeCount === 0 && book.archivedCount > 0)
@@ -907,7 +912,10 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
             <input data-modal-autofocus type="search" aria-label={t('shelf.search')} placeholder={t('shelf.gallerySearch')}
               value={catalogQuery} onChange={event => setCatalogQuery(event.target.value)}
               onKeyDown={event => {
-                if (event.key === 'Enter' && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0])
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing || !catalogBooks[0]) return
+                // Stop the default Enter activation after the dialog returns focus to the cover-wall button.
+                event.preventDefault()
+                choose(catalogBooks[0])
               }} />
             {catalogQuery !== '' && <button type="button" className={overlay.clearSearch} aria-label={t('shelf.clearSearch')}
               title={t('shelf.clearSearch')} onClick={() => setCatalogQuery('')}><IconClose size={13} /></button>}
