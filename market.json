@@ -36,8 +36,8 @@
         "en": "Project Bookshelf"
       },
       "description": {
-        "zh": "把整个工作区变成书架，自动接入已有项目和会话。点书封换项目，按章节继续对话，一键切回原版工作区。",
-        "en": "Replace the workspace with a bookshelf for existing projects and conversations. Switch back to the original workspace at any time."
+        "zh": "把整个工作区变成书架，自动接入已有项目和会话。支持隐藏项目、排序与搜索；切换项目默认开新对话，旧会话按章节随时点回，一键切回原版工作区。",
+        "en": "Replace the workspace with a bookshelf for existing projects and conversations. Hide projects, sort and search, start a new conversation when switching projects while older chapters stay one click away, and switch back to the original workspace at any time."
       },
       "icon": "icon.svg",
       "author": "zhishengplus",
@@ -53,6 +53,18 @@
         ]
       },
       "versions": [
+        {
+          "version": "2.2.0",
+          "publishTimestamp": 1797268688,
+          "engines": {
+            "dsh": "^0.3.0-rc.2"
+          },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zhishengplus/dsh-project-bookshelf",
+            "commit": "0b7a48821d09a7926c4f87c7572b3189a7c7660e"
+          }
+        },
         {
           "version": "1.1.5",
           "publishTimestamp": 1794767704,
