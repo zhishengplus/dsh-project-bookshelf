@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-bookshelf",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "author": "zhishengplus",
   "description": "项目书架 · 把工作区装帧成书，把会话收进章节。DeepSeek Harness 社区插件。",
   "type": "module",

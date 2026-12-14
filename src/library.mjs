@@ -17,20 +17,21 @@ export function writeCover(storage, id, value) {
 export function readPrefs(storage) {
   try {
     const value = JSON.parse(storage.getItem(PREFS_KEY))
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return { pinnedProjects: [] }
-    const pinned = Array.isArray(value.pinnedProjects)
-      ? [...new Set(value.pinnedProjects.filter(id => typeof id === 'string' && id))]
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return { pinnedProjects: [], hiddenProjects: [] }
+    const ids = list => Array.isArray(list)
+      ? [...new Set(list.filter(id => typeof id === 'string' && id))]
       : []
-    return { pinnedProjects: pinned }
-  } catch { return { pinnedProjects: [] } }
+    return { pinnedProjects: ids(value.pinnedProjects), hiddenProjects: ids(value.hiddenProjects) }
+  } catch { return { pinnedProjects: [], hiddenProjects: [] } }
 }
 
 export function writePrefs(storage, value) {
-  const pinned = Array.isArray(value?.pinnedProjects)
-    ? [...new Set(value.pinnedProjects.filter(id => typeof id === 'string' && id))]
+  const ids = list => Array.isArray(list)
+    ? [...new Set(list.filter(id => typeof id === 'string' && id))]
     : []
-  try { storage.setItem(PREFS_KEY, JSON.stringify({ pinnedProjects: pinned })) } catch {}
-  return { pinnedProjects: pinned }
+  const next = { pinnedProjects: ids(value?.pinnedProjects), hiddenProjects: ids(value?.hiddenProjects) }
+  try { storage.setItem(PREFS_KEY, JSON.stringify(next)) } catch {}
+  return next
 }
 
 /**
@@ -71,6 +72,7 @@ export function buildBooks(workspaces, sessions, saved, ungroupedName, options =
   const archived = new Set(workspaces.archivedSessionIds ?? [])
   const pinnedSessions = workspaces.pinnedSessionIds ?? []
   const pinnedProjects = new Set(options.pinnedProjects ?? [])
+  const hiddenProjects = new Set(options.hiddenProjects ?? [])
   const current = options.current ?? currentSessionId(sessions)
   const grouped = new Set((workspaces.items ?? []).flatMap(row => row.sessionIds ?? []))
   const loose = (sessions.ids ?? []).filter(id => {
@@ -117,6 +119,7 @@ export function buildBooks(workspaces, sessions, saved, ungroupedName, options =
       // Older builds offered three levels; only "show the dot" and "hide it" differed in effect.
       notifications: value.notifications === 'all' ? 'all' : 'none',
       pinned: row.workspaceId !== undefined && pinnedProjects.has(row.workspaceId),
+      hidden: row.workspaceId !== undefined && hiddenProjects.has(row.workspaceId),
       memberIds,
       activeCount,
       archivedCount,

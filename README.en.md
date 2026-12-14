@@ -6,13 +6,19 @@
 
 **Bind your workspaces into books; file every conversation as a chapter.**
 
-[中文](README.md) · Version **2.1.1** (DSH ≥ 0.3.0-rc.2) · [MIT](LICENSE)
+[中文](README.md) · Version **2.2.0** (DSH ≥ 0.3.0-rc.2) · [MIT](LICENSE)
 
 </div>
 
 ![Project Bookshelf: a persistent project index in the sidebar with the current book open as a table of contents](docs/media/shelf.png)
 
 Project Bookshelf replaces DSH's left workspace list with a compact shelf: every project is a book with a spine and a cover motif, and every conversation is a chapter inside it. It adopts your existing projects and conversations on install and never moves or recreates your data.
+
+## 2.2 Hide projects
+
+- **Tuck away projects when the shelf grows.** The project menu (each row's “…” or a cover's “…” menu) gains Hide project / Unhide project. Hidden projects leave the shelf, search and cover wall by default; their folder, conversations and cover settings stay untouched.
+- **Bring them back anytime.** The bottom of the shelf shows “{n} hidden”; open it to see and unhide projects, and an all-hidden shelf tells you where to restore them.
+- **Still browse them on the cover wall.** The cover wall toolbar has a “{n} hidden” toggle that includes hidden projects for the moment (marked “Hidden”), alongside the existing default / recently active / name sorting.
 
 ## What 2.1 streamlines
 
@@ -51,6 +57,7 @@ The 1.x idea — recognise projects by their covers and resume by chapter — st
 | Pencil in the card | Open project settings |
 | “Archived N” / “Show N more” | View archived conversations or expand more chapters |
 | “…” at the end of a row, or right-click | Pin/unpin, rename, project settings, show in folder, archive all conversations, remove project |
+| Hide project / Unhide project in the project menu | Fold away or restore a project; the “{n} hidden” control at the bottom of the shelf reveals hidden projects |
 | Hover “…” on a conversation, or right-click | DSH native conversation menu |
 
 The header holds a search field and three buttons: cover wall, add project, switch to original workspace. The chosen view is remembered; in the original view the “Bookshelf mode” button beside New conversation brings the shelf back.
@@ -62,6 +69,7 @@ The header holds a search field and three buttons: cover wall, add project, swit
 ![Searching projects, conversations and message content in the palette](docs/media/palette.png)
 
 - Cover wall: filter by category or search names, categories and folders; sort by default order, recent activity or name; Enter opens the first match; each cover has a visible “…” project menu (right-click works too); arrow keys, Home and End move between covers; the “Add project” card binds a new book.
+- The cover wall's “{n} hidden” toolbar toggle includes hidden projects (marked “Hidden”) without changing their state.
 - Search panel: matches project names, folders, categories, quick actions, conversation titles and message snippets returned by the host. Snippets are highlighted and labelled with their project and time. An empty query shows the six most recent conversations and quick actions; matched quick actions can be chosen with ↑/↓ and Enter.
 - `/` works while focus is in the shelf or on a blank page; it never steals keys from inputs, terminals or editors.
 
@@ -73,7 +81,7 @@ In the bindery, arrow keys switch the cloth colour and motif and the selected na
 
 - **Project name** is stored in the DSH workspace title (written with `ctx.workspaces.rename`).
 - **Cover cloth, motif, category, status and unread preference** live in browser local storage under the 1.x keys `dsh.project-bookshelf.v1.<workspaceId>`, so covers from 1.x carry over.
-- **Pinned projects** are stored in `dsh.project-bookshelf.prefs.v2`.
+- **Pinned projects and hidden projects** are stored in `dsh.project-bookshelf.prefs.v2` (`pinnedProjects`, `hiddenProjects`).
 - **Archived conversations** and pinned conversations remain owned by DSH; the plugin reads and restores archived rows without storing archive state.
 - Removing a project only calls the DSH workspace delete endpoint: the folder and conversation history are kept.
 - 2.0 drops the runtime dependency on the host UI primitives package (it ships its own icons, dialog layer and CSS) and depends only on the host-provided React and React DOM. It requires DSH **0.3.0-rc.2** or a 0.3-series release; upgrade DSH before installing 2.0 over an older 1.x install.
@@ -97,7 +105,7 @@ npm run build   # emits client.js from src/ with esbuild
 ```
 
 - Unit tests cover shelf projection, activity and relative-time buckets, archive filtering, pinned ordering, cover-wall sorting, current-conversation ownership (including side/subagent ancestry), project-menu permissions and targets, and directory-picker fallback.
-- 19 end-to-end scenarios passed in an isolated Windows DSH **0.3.0-rc.2** Web host with Edge (Playwright core): shelf rendering and pin ordering, the empty palette's recent conversations and quick actions, opening the cover wall from a quick action, switching projects landing on a blank new conversation while older chapters stay selectable, starting a conversation in one click from a hovered row, folding, `/` search, title search, message-content search, cover-wall menu/sort/arrow keys, cover-wall filtering and Enter, project menu pin/rename/settings/removal confirmation, changing cloth colour with arrow keys in the bindery, a single-cancel removal confirmation inside settings, session menu rename, automatic archive view for an archive-only book returning to conversations after the last restore, creating a project and saving its cover, removal keeping folders and session logs, and original/bookshelf view round-trip. Zero plugin errors on the runtime console.
+- 19 end-to-end scenarios passed in an isolated Windows DSH **0.3.0-rc.2** Web host with Edge (Playwright core): shelf rendering and pin ordering, the empty palette's recent conversations and quick actions, opening the cover wall from a quick action, switching projects landing on a blank new conversation while older chapters stay selectable, starting a conversation in one click from a hovered row, folding, `/` search, title search, message-content search, cover-wall menu/sort/arrow keys, cover-wall filtering and Enter, project menu pin/hide/unhide/rename/settings/removal confirmation, changing cloth colour with arrow keys in the bindery, a single-cancel removal confirmation inside settings, session menu rename, automatic archive view for an archive-only book returning to conversations after the last restore, creating a project and saving its cover, removal keeping folders and session logs, and original/bookshelf view round-trip. Zero plugin errors on the runtime console.
 - The folder browser was also verified end-to-end against a host whose directory picker resolves to the browse capability.
 - Screenshots use fictional projects and an isolated test library. macOS and Linux were not verified on hardware. Live status (working/needs you) is read from DSH's status table and covered by tests with fixed status data.
 

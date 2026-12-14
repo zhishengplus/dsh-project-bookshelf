@@ -133,6 +133,14 @@ export const IconPanel = (props: IconProps) => (
     <path d="M9.5 4.5v15" />
   </Icon>
 )
+/** Hidden project */
+export const IconEyeOff = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 4l16 16" />
+    <path d="M10.5 6.2A9.6 9.6 0 0 1 12 6c5 0 8.6 4 9.5 6-.4.8-1.1 1.8-2 2.7M6.2 7.2C4.6 8.3 3.4 9.9 2.5 12c1 2 4.5 6 9.5 6 1.3 0 2.5-.3 3.6-.7" />
+    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+  </Icon>
+)
 /** Check */
 export const IconCheck = (props: IconProps) => (
   <Icon {...props}><path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>

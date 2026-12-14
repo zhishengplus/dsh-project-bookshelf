@@ -11,7 +11,7 @@ import { Modal } from './Modal'
 import {
   IconSearch, IconPlus, IconFolderPlus, IconGallery, IconBooks, IconClose, IconChevron, IconPen,
   IconNewChat, IconArchive, IconUnarchive, IconPin, IconPinOff, IconPanel, IconFolder, IconArrowLeft,
-  IconChevronDown,
+  IconChevronDown, IconEyeOff,
 } from './icons'
 import { registerProjectMenus, projectMenuTarget } from './project-menu.mjs'
 import { watchNewProjects, chooseProjectDirectory } from './project-flow.mjs'
@@ -521,10 +521,12 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogCategory, setCatalogCategory] = useState('')
   const [catalogSort, setCatalogSort] = useState('default')
+  const [catalogHidden, setCatalogHidden] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [expandedKey, setExpandedKey] = useState(undefined)
   const [archives, setArchives] = useState(false)
   const [showAll, setShowAll] = useState(false)
+  const [showHidden, setShowHidden] = useState(false)
   const [edit, setEdit] = useState(null)
   const [projectAction, setProjectAction] = useState(null)
   const [picking, setPicking] = useState(false)
@@ -534,6 +536,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   const [error, setError] = useState('')
   const adding = useRef(false)
   const togglePinRef = useRef(null)
+  const toggleHiddenRef = useRef(null)
 
   useEffect(() => {
     const reload = () => { refresh(value => value + 1); setPrefs(readPrefs(window.localStorage)) }
@@ -545,11 +548,14 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
 
   const books = useMemo(() => buildBooks(workspaces, sessions, id => readCover(window.localStorage, id), t('shelf.ungrouped'), {
     pinnedProjects: prefs.pinnedProjects,
+    hiddenProjects: prefs.hiddenProjects,
   }).map(book => ({
     ...book,
     color: coverColors.includes(book.color) ? book.color : automaticProjectColor(book.key),
     icon: coverIcons.includes(book.icon) ? book.icon : 'folder',
   })), [workspaces, sessions, version, t, prefs])
+  const visibleBooks = useMemo(() => books.filter(book => !book.hidden), [books])
+  const hiddenBooks = useMemo(() => books.filter(book => book.hidden), [books])
 
   const archivedSet = useMemo(() => new Set(workspaces.archivedSessionIds ?? []), [workspaces.archivedSessionIds])
   const pinnedSessionSet = useMemo(() => new Set(workspaces.pinnedSessionIds ?? []), [workspaces.pinnedSessionIds])
@@ -606,6 +612,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     setCatalog(false); setSearchOpen(false)
     if (request.action === 'settings') setEdit(request.book)
     else if (request.action === 'pin' || request.action === 'unpin') togglePinRef.current?.(request.book.id)
+    else if (request.action === 'hide' || request.action === 'unhide') toggleHiddenRef.current?.(request.book.id, request.action === 'hide')
     else setProjectAction(request)
   }), [])
 
@@ -650,10 +657,10 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     expandBook(book)
   }
   function closeCatalog() {
-    setCatalog(false); setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default')
+    setCatalog(false); setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default'); setCatalogHidden(false)
   }
   function openCatalog() {
-    setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default'); setCatalog(true)
+    setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default'); setCatalogHidden(false); setCatalog(true)
   }
   function openSearch() {
     setSearchOpen(true)
@@ -665,6 +672,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     const target = normalizePath(path)
     const existing = books.find(book => book.id && book.path && normalizePath(book.path) === target)
     if (existing) {
+      if (existing.hidden) setHidden(existing.id, false)
       setExpandedKey(existing.key); setShowAll(false); setArchives(prefersArchive(existing))
       reveal(existing)
       return
@@ -690,11 +698,22 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     const pinned = prefs.pinnedProjects.includes(id)
       ? prefs.pinnedProjects.filter(value => value !== id)
       : [id, ...prefs.pinnedProjects]
-    const next = writePrefs(window.localStorage, { pinnedProjects: pinned })
+    const next = writePrefs(window.localStorage, { ...prefs, pinnedProjects: pinned })
     setPrefs(next)
     window.dispatchEvent(new Event(CHANGE_EVENT))
   }
   togglePinRef.current = togglePin
+  function setHidden(id, hidden) {
+    if (!id) return
+    const current = readPrefs(window.localStorage).hiddenProjects
+    const hiddenProjects = hidden
+      ? [...new Set([...current, id])]
+      : current.filter(value => value !== id)
+    const next = writePrefs(window.localStorage, { ...readPrefs(window.localStorage), hiddenProjects })
+    setPrefs(next)
+    window.dispatchEvent(new Event(CHANGE_EVENT))
+  }
+  toggleHiddenRef.current = setHidden
 
   async function save(value) {
     const id = edit.id
@@ -706,8 +725,12 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     await actions.remove(id)
     setExpandedKey(undefined)
     setArchives(false); setShowAll(false)
-    if (prefs.pinnedProjects.includes(id)) {
-      const next = writePrefs(window.localStorage, { pinnedProjects: prefs.pinnedProjects.filter(value => value !== id) })
+    if (prefs.pinnedProjects.includes(id) || prefs.hiddenProjects.includes(id)) {
+      const next = writePrefs(window.localStorage, {
+        ...prefs,
+        pinnedProjects: prefs.pinnedProjects.filter(value => value !== id),
+        hiddenProjects: prefs.hiddenProjects.filter(value => value !== id),
+      })
       setPrefs(next)
       window.dispatchEvent(new Event(CHANGE_EVENT))
     }
@@ -745,7 +768,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     const allChapters = archives ? archivedChapters : (book.chapters ?? [])
     const visible = allChapters.slice(0, showAll ? allChapters.length : CHAPTER_LIMIT)
     return <section key={book.key} className={css.bookSection} style={coverInk(book.color)}
-      data-book={book.key} data-expanded={open || undefined} data-current={isOwner || undefined}>
+      data-book={book.key} data-expanded={open || undefined} data-current={isOwner || undefined} data-hidden={book.hidden || undefined}>
       <div className={css.bookRow} data-quick={book.id ? 'true' : undefined}>
         <button type="button" className={css.bookToggle} aria-expanded={open}
           title={book.path ? `${book.name} — ${book.path}` : book.name}
@@ -818,10 +841,11 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
       onClick={() => { expandSidebar(); void beginAdd() }}><IconFolderPlus size={18} /></button>}
   </section>
 
-  const catalogBooks = sortBooks(books.filter(book => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery)), catalogSort)
+  const catalogSource = catalogHidden ? books : visibleBooks
+  const catalogBooks = sortBooks(catalogSource.filter(book => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery)), catalogSort)
   const catalogFiltered = catalogQuery.trim() !== '' || catalogCategory !== ''
   const categoryCounts = new Map()
-  for (const book of books) if (book.category) categoryCounts.set(book.category, (categoryCounts.get(book.category) ?? 0) + 1)
+  for (const book of catalogSource) if (book.category) categoryCounts.set(book.category, (categoryCounts.get(book.category) ?? 0) + 1)
   const hasActivity = totalActivity.running > 0 || totalActivity.waiting > 0
   function onCatalogGridKeyDown(event) {
     const target = event.target instanceof HTMLElement ? event.target.closest('[data-cover-focus]') : null
@@ -877,12 +901,25 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
                 </button>}
               </>}
           </div>
-          : books.map(renderBook)}
+          : <>
+            {visibleBooks.length === 0
+              ? <p className={css.message}>{t('shelf.allHidden')}</p>
+              : visibleBooks.map(renderBook)}
+            {hiddenBooks.length > 0 && <div className={css.hiddenGroup}>
+              <button type="button" className={css.hiddenToggle} aria-expanded={showHidden}
+                title={t('shelf.hiddenHint')} onClick={() => setShowHidden(value => !value)}>
+                <IconEyeOff size={14} />
+                <span className={css.hiddenToggleLabel}>{showHidden ? t('shelf.hideHidden') : t('shelf.hiddenCount', { n: hiddenBooks.length })}</span>
+                <span className={css.hiddenChevron} data-open={showHidden || undefined} aria-hidden="true"><IconChevron size={13} /></span>
+              </button>
+              {showHidden && <div className={css.hiddenList}>{hiddenBooks.map(renderBook)}</div>}
+            </div>}
+          </>}
         {error && <p role="alert" className={css.error}>{error}</p>}
       </div>
     </section>}
 
-    {searchOpen && <SearchPalette books={books} sessions={sessions} archived={archivedSet} statuses={statuses}
+    {searchOpen && <SearchPalette books={visibleBooks} sessions={sessions} archived={archivedSet} statuses={statuses}
       copy={copy} now={now} searchSessions={actions.searchSessions}
       onClose={() => setSearchOpen(false)}
       onOpenBook={book => { choose(book) }}
@@ -900,7 +937,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
 
     {catalog && <Modal title={t('shelf.gallery')} onClose={closeCatalog} className={overlay.catalogDialog}>
       <header className={overlay.dialogHeader}>
-        <h2>{t('shelf.gallery')}<small>{catalogFiltered ? `${catalogBooks.length} / ${books.length}` : books.length}</small></h2>
+        <h2>{t('shelf.gallery')}<small>{catalogFiltered ? `${catalogBooks.length} / ${catalogSource.length}` : catalogSource.length}</small></h2>
         <button type="button" className={overlay.closeButton} aria-label={t('shelf.close')} onClick={closeCatalog}>
           <IconClose size={18} />
         </button>
@@ -929,11 +966,15 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
             </select>
             <IconChevronDown size={13} className={overlay.sortChevron} />
           </span>
+          {hiddenBooks.length > 0 && <button type="button" className={overlay.hiddenChip} aria-pressed={catalogHidden}
+            title={t('shelf.hiddenHint')} onClick={() => setCatalogHidden(value => !value)}>
+            <IconEyeOff size={14} /><span>{t('shelf.hiddenCount', { n: hiddenBooks.length })}</span>
+          </button>}
         </div>
         {categories.length > 0 && <div className={overlay.chipRow} role="group" aria-label={t('shelf.filterCategory')}>
           <button type="button" className={overlay.chip} aria-label={t('shelf.categoryAll')} aria-pressed={catalogCategory === ''}
             onClick={() => setCatalogCategory('')}>{t('shelf.categoryAll')}
-            <span className={overlay.chipCount} aria-hidden="true">{books.length}</span></button>
+            <span className={overlay.chipCount} aria-hidden="true">{catalogSource.length}</span></button>
           {categories.map(category => <button type="button" key={category} className={overlay.chip}
             aria-label={category} aria-pressed={catalogCategory === category} onClick={() => setCatalogCategory(category)}>{category}
             <span className={overlay.chipCount} aria-hidden="true">{categoryCounts.get(category) ?? 0}</span></button>)}
@@ -942,13 +983,14 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
       <div className={overlay.catalogScroll}>
         <div className={overlay.coverGrid} onKeyDown={onCatalogGridKeyDown}>
           {catalogBooks.map(book => <div key={book.key} className={overlay.coverItem}
-            data-cover-key={book.key} data-current={book.key === ownerKey || undefined}>
+            data-cover-key={book.key} data-current={book.key === ownerKey || undefined} data-hidden={book.hidden || undefined}>
             <button type="button" className={overlay.coverOpen} data-cover-focus="" aria-label={book.name}
               aria-current={book.key === ownerKey ? 'true' : undefined}
               {...getTriggerProps(projectMenuTarget(book))} onClick={() => choose(book)}>
               {cover(book)}
             </button>
             <span className={overlay.coverBadges} style={coverInk(book.color)}>
+              {book.hidden && <span className={overlay.coverHiddenTag}>{t('shelf.hidden')}</span>}
               {book.pinned && <span className={overlay.coverPin} title={t('shelf.pinned')} aria-hidden="true"><IconPin size={12} /></span>}
               {book.id && <span className={overlay.coverMenu}>
                 {renderFactorySlot('contextMenu.button', { target: projectMenuTarget(book), label: t('shelf.menu'), size: 'row' })}
@@ -967,6 +1009,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
             <button type="button" className={overlay.clearFilters}
               onClick={() => { setCatalogQuery(''); setCatalogCategory('') }}>{t('shelf.clearFilters')}</button>
           </div>
+          : books.length > 0 ? <p className={overlay.empty}>{t('shelf.allHidden')}</p>
           : !canAdd ? <p className={overlay.empty}>{t('shelf.galleryEmpty')}</p> : null)}
       </div>
     </Modal>}

@@ -25,6 +25,12 @@ export function registerProjectMenus(ctx, request) {
         id: 'settings', label: zh ? '项目设置' : 'Project settings', icon: { key: 'project-bookshelf.settings' },
         run: () => request({ action: 'settings', book }),
       })
+      entries.push({
+        id: book.hidden ? 'unhide' : 'hide',
+        label: book.hidden ? (zh ? '取消隐藏' : 'Unhide project') : (zh ? '隐藏项目' : 'Hide project'),
+        icon: { key: 'project-bookshelf.hide' },
+        run: () => request({ action: book.hidden ? 'unhide' : 'hide', book }),
+      })
       // Keep the host's folder-manager availability, permissions and third-party actions.
       const target = { kind: 'workspace', value: { workspaceId: book.id, path: book.path, displayTitle: book.name } }
       const native = ctx.contextMenus.resolve(target)

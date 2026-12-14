@@ -19,12 +19,14 @@ test('damaged settings fall back and editing one cover preserves the others', ()
 test('view preferences survive damage and deduplicate pinned projects', () => {
   const data = new Map()
   const storage = { setItem: (k, v) => data.set(k, v), getItem: k => data.get(k) ?? null }
-  assert.deepEqual(readPrefs(storage), { pinnedProjects: [] })
+  assert.deepEqual(readPrefs(storage), { pinnedProjects: [], hiddenProjects: [] })
   storage.setItem(PREFS_KEY, '{')
-  assert.deepEqual(readPrefs(storage), { pinnedProjects: [] })
-  assert.deepEqual(writePrefs(storage, { pinnedProjects: ['a', '', 'a', 3, 'b'] }), { pinnedProjects: ['a', 'b'] })
-  assert.deepEqual(readPrefs(storage), { pinnedProjects: ['a', 'b'] })
-  assert.deepEqual(writePrefs(storage, null), { pinnedProjects: [] })
+  assert.deepEqual(readPrefs(storage), { pinnedProjects: [], hiddenProjects: [] })
+  assert.deepEqual(writePrefs(storage, { pinnedProjects: ['a', '', 'a', 3, 'b'], hiddenProjects: ['b', 'b', '', 3, 'c'] }), { pinnedProjects: ['a', 'b'], hiddenProjects: ['b', 'c'] })
+  assert.deepEqual(readPrefs(storage), { pinnedProjects: ['a', 'b'], hiddenProjects: ['b', 'c'] })
+  assert.deepEqual(writePrefs(storage, null), { pinnedProjects: [], hiddenProjects: [] })
+  storage.setItem(PREFS_KEY, JSON.stringify({ pinnedProjects: ['legacy'] }))
+  assert.deepEqual(readPrefs(storage), { pinnedProjects: ['legacy'], hiddenProjects: [] })
 })
 
 test('recent chapters exclude missing, archived, blank, side and nested sessions', () => {
@@ -95,6 +97,10 @@ test('pinned books lead in host order and the active blank conversation stays av
   const books = buildBooks(snapshot, { ids: [], byId: {} }, () => ({}), 'Ungrouped', { pinnedProjects: ['two'] })
   assert.deepEqual(books.map(book => book.key), ['two', 'one'])
   assert.equal(books[0].pinned, true)
+  assert.equal(books[0].hidden, false)
+  const hidden = buildBooks(snapshot, { ids: [], byId: {} }, () => ({}), 'Ungrouped', { hiddenProjects: ['one'] })
+  assert.equal(hidden.find(book => book.key === 'one').hidden, true)
+  assert.equal(hidden.find(book => book.key === 'two').hidden, false)
 })
 
 test('the current conversation resolves side and subagent rows to their ancestor', () => {
