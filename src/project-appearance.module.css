@@ -91,7 +91,7 @@
   font-weight: 500;
 }
 .field > legend { margin-bottom: 6px; padding: 0; }
-.legendValue { color: var(--dsw-alias-label-tertiary); font-weight: 400; }
+.legendValue { margin-inline-start: 2px; color: var(--dsw-alias-label-tertiary); font-weight: 400; }
 .input {
   box-sizing: border-box;
   width: 100%;
@@ -124,13 +124,13 @@
   cursor: pointer;
 }
 
-.swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 5px 3px; }
 .swatch {
   position: relative;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 50%;

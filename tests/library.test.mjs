@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   readCover, writeCover, chapterList, matchBook, buildBooks, bookActivity, readPrefs, writePrefs,
   currentSessionId, categoryList, searchableSessions, relativeTime, PREFS_KEY, coverText,
+  sortBooks,
 } from '../src/library.mjs'
 
 test('damaged settings fall back and editing one cover preserves the others', () => {
@@ -177,4 +178,18 @@ test('relative time buckets align across minutes, hours, days, months and years'
   assert.deepEqual(relativeTime(now - 61 * DAY, now), { unit: 'months', n: 2 })
   assert.deepEqual(relativeTime(now - 400 * DAY, now), { unit: 'years', n: 1 })
   assert.deepEqual(relativeTime(undefined, now), { unit: 'now', n: 0 })
+})
+
+test('the cover wall can sort by activity or name while keeping pinned books on top', () => {
+  const books = [
+    { key: 'a', name: 'Bravo', lastActiveAt: 10, pinned: true },
+    { key: 'b', name: 'Alpha', lastActiveAt: 30, pinned: false },
+    { key: 'c', name: 'Charlie', lastActiveAt: 20, pinned: false },
+    { key: 'd', name: 'Delta', lastActiveAt: 40, pinned: true },
+  ]
+  assert.deepEqual(sortBooks(books, 'default'), books)
+  assert.deepEqual(sortBooks(books, 'recent').map(book => book.key), ['d', 'a', 'b', 'c'])
+  assert.deepEqual(sortBooks(books, 'name').map(book => book.key), ['a', 'd', 'b', 'c'])
+  assert.deepEqual(sortBooks(books, 'unexpected').map(book => book.key), ['a', 'b', 'c', 'd'])
+  assert.deepEqual(books.map(book => book.key), ['a', 'b', 'c', 'd'])
 })

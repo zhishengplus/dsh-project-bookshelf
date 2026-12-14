@@ -1,5 +1,6 @@
 /** Controlled project naming, bookbinding appearance, category, status and badge form. */
 import { useId, useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import { Modal } from './Modal'
 import { createCopy } from './locales'
 import { IconCheck, IconClose, IconTrash } from './icons'
@@ -30,19 +31,42 @@ export interface ProjectAppearanceProps {
   disabled?: boolean
   categories?: readonly string[] | undefined
   language?: string | undefined
+  /** Select the default project name on first focus so typing replaces it. */
+  autoSelectName?: boolean | undefined
 }
 
 /** The controlled fields of the bookbinding dialog. */
 export function ProjectAppearance({
-  value, defaultName, onChange, disabled = false, categories = [], language = 'zh-CN',
+  value, defaultName, onChange, disabled = false, categories = [], language = 'zh-CN', autoSelectName = false,
 }: ProjectAppearanceProps) {
   const { t } = createCopy(language)
   const nameId = useId()
   const categoryId = useId()
   const categoryListId = useId()
+  const nameSelected = useRef(false)
   const suggestions = [...new Set(categories.map(category => category.trim()).filter(Boolean))]
   const update = <K extends keyof ProjectAppearanceValue>(key: K, next: ProjectAppearanceValue[K]): void => {
     onChange({ ...value, [key]: next })
+  }
+  const stepChoice = (event: KeyboardEvent<HTMLDivElement>, items: readonly string[], current: string,
+    key: 'color' | 'icon', apply: (next: string) => void): void => {
+    const moves: Record<string, number> = {
+      ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1,
+    }
+    let next: string | undefined
+    if (event.key === 'Home') next = items[0]
+    else if (event.key === 'End') next = items.at(-1)
+    else {
+      const delta = moves[event.key]
+      if (delta === undefined) return
+      const index = Math.max(0, items.indexOf(current))
+      next = items[(index + delta + items.length) % items.length]
+    }
+    if (next === undefined) return
+    event.preventDefault()
+    apply(next)
+    const selector = key === 'color' ? `[data-color="${next}"]` : `[data-icon="${next}"]`
+    event.currentTarget.querySelector<HTMLButtonElement>(selector)?.focus()
   }
   const showUnread = value.notifications === 'all'
   const folder = defaultName || folderTitle('')
@@ -52,6 +76,12 @@ export function ProjectAppearance({
       <div className={css.nameRow}>
         <input id={nameId} className={css.input} value={value.name} disabled={disabled} maxLength={120}
           placeholder={defaultName || t('project.name.placeholder')} data-modal-autofocus
+          onFocus={event => {
+            if (autoSelectName && !nameSelected.current) {
+              nameSelected.current = true
+              event.currentTarget.select()
+            }
+          }}
           onChange={event => { update('name', event.target.value) }} />
         {folder && value.name.trim() !== '' && value.name.trim() !== folder && <button type="button"
           className={css.textButton} disabled={disabled} onClick={() => { update('name', folder) }}>{t('project.name.reset')}</button>}
@@ -60,7 +90,8 @@ export function ProjectAppearance({
 
     <fieldset className={css.field} disabled={disabled}>
       <legend className={css.label}>{t('project.color.label')}<span className={css.legendValue}>{t(`project.color.${value.color}`)}</span></legend>
-      <div className={css.swatches}>
+      <div className={css.swatches}
+        onKeyDown={event => stepChoice(event, coverColors, value.color, 'color', next => { update('color', next as ProjectColor) })}>
         {coverColors.map(color => <button key={color} type="button" className={css.swatch} data-color={color}
           style={coverInk(color)} title={t(`project.color.${color}`)} aria-label={t(`project.color.${color}`)}
           aria-pressed={value.color === color} disabled={disabled} onClick={() => { update('color', color) }}>
@@ -71,9 +102,11 @@ export function ProjectAppearance({
     </fieldset>
 
     <fieldset className={css.field} disabled={disabled}>
-      <legend className={css.label}>{t('project.icon.label')}</legend>
-      <div className={css.icons} style={coverInk(value.color)}>
+      <legend className={css.label}>{t('project.icon.label')}<span className={css.legendValue}>{t(`project.icon.${value.icon}`)}</span></legend>
+      <div className={css.icons} style={coverInk(value.color)}
+        onKeyDown={event => stepChoice(event, coverIcons, value.icon, 'icon', next => { update('icon', next as ProjectIcon) })}>
         {coverIcons.map(icon => <button key={icon} type="button" className={css.iconOption}
+          data-icon={icon}
           title={t(`project.icon.${icon}`)} aria-label={t(`project.icon.${icon}`)} aria-pressed={value.icon === icon}
           disabled={disabled} onClick={() => { update('icon', icon) }}>
           <span className={css.sample}><MiniCover icon={icon} /></span>
@@ -214,7 +247,8 @@ function ProjectAppearanceDialogContent({
           </div>}
         </aside>
         <section className={css.editor}>
-          <ProjectAppearance value={value} defaultName={folder} onChange={change} disabled={pending} language={language} categories={categories} />
+          <ProjectAppearance value={value} defaultName={folder} onChange={change} disabled={pending} language={language}
+            categories={categories} autoSelectName={mode === 'create'} />
           {error !== null && <div className={css.error} role="alert">{error}</div>}
         </section>
       </div>

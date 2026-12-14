@@ -27,30 +27,63 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 36px;
-  padding-inline: 8px 2px;
-  margin-bottom: 2px;
-  color: var(--dsw-alias-label-tertiary);
+  padding: 4px 2px 6px 8px;
 }
-.heading {
+.searchTrigger {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  overflow: hidden;
+  gap: 7px;
+  height: 32px;
+  padding: 0 6px 0 9px;
+  border-radius: var(--dsw-radius-md);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-secondary);
+  text-align: start;
+  transition: background-color 140ms var(--ds-ease-in-out, ease), box-shadow 140ms var(--ds-ease-in-out, ease);
 }
-.headingLabel {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--dsw-alias-label-tertiary);
-  white-space: nowrap;
+.searchTrigger:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l4);
+  color: var(--dsw-alias-label-primary);
+}
+.searchTriggerText {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
 }
-.heading .activity { color: var(--dsw-alias-label-secondary); }
-.heading .activityItem[data-waiting] { color: var(--dsw-alias-state-warn-primary); }
+.searchTrigger:hover .searchTriggerText { color: var(--dsw-alias-label-secondary); }
+.kbd {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 10%, transparent);
+  color: var(--dsw-alias-label-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+}
 .headerActions { flex: none; display: flex; align-items: center; gap: 2px; }
+.statusStrip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 5px;
+  color: var(--dsw-alias-label-secondary);
+}
+.statusStrip .activity { gap: 8px; }
+.statusStrip .activityItem[data-waiting] { color: var(--dsw-alias-state-warn-primary); }
 .iconButton {
   width: 28px;
   height: 28px;
@@ -146,7 +179,10 @@
   align-items: center;
   min-width: 0;
   border-radius: var(--dsw-radius-md);
+  transition: background-color 120ms var(--ds-ease-in-out, ease);
 }
+.bookRow:hover,
+.bookRow:focus-within { background: var(--dsw-alias-interactive-bg-hover); }
 .bookSection[data-current] .bookRow::before {
   content: '';
   position: absolute;
@@ -169,11 +205,10 @@
   border-radius: var(--dsw-radius-md);
   text-align: start;
 }
-.bookToggle:hover { background: var(--dsw-alias-interactive-bg-hover); }
-.bookSection[data-expanded] .bookToggle { background: var(--dsw-alias-interactive-bg-hover); }
+.bookSection[data-expanded] .bookRow { background: var(--dsw-alias-interactive-bg-hover); }
 .miniSlot { flex: none; width: 24px; height: 32px; display: block; }
 .bookText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.bookLine { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.bookLine { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .bookName {
   flex: 1;
   min-width: 0;
@@ -186,14 +221,36 @@
 }
 .bookTime {
   flex: none;
-  margin-inline-end: 1px;
-  font-size: 12px;
-  line-height: 19px;
+  font-size: 11px;
+  line-height: 16px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--dsw-alias-label-tertiary);
+  transition: opacity 120ms var(--ds-ease-in-out, ease);
 }
+.bookQuick {
+  position: absolute;
+  inset-inline-end: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--dsw-radius-xs);
+  color: var(--dsw-alias-label-secondary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--ds-ease-in-out, ease);
+}
+.bookRow[data-quick]:hover .bookQuick,
+.bookRow[data-quick]:focus-within .bookQuick { opacity: 1; pointer-events: auto; }
+.bookRow[data-quick]:hover .bookTime,
+.bookRow[data-quick]:focus-within .bookTime { opacity: 0; }
+.bookQuick:hover { color: var(--dsw-alias-label-primary); }
 .bookMeta {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -204,14 +261,15 @@
   color: var(--dsw-alias-label-secondary);
 }
 .bookRow .activity { color: var(--dsw-alias-label-secondary); }
+.bookRow .activityItem[data-running] { color: var(--dsw-alias-state-business-primary); }
 .bookRow .activityItem[data-waiting] { color: var(--dsw-alias-state-warn-primary); }
 .pinMark {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 20px;
+  width: 14px;
+  height: 16px;
   color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));
 }
 .chevron {
@@ -223,17 +281,19 @@
   height: 20px;
   color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));
   transition: transform 150ms var(--ds-ease-in-out, ease);
+  pointer-events: none;
 }
 .chevron[data-open] { transform: rotate(90deg); }
 .bookMenu {
   flex: none;
   display: inline-flex;
   align-items: center;
-  margin-inline-start: -6px;
-  margin-inline-end: 1px;
+  margin-inline-start: -2px;
+  margin-inline-end: 0;
   opacity: .62;
 }
-.bookToggle:hover + .bookMenu,
+.bookRow:hover .bookMenu,
+.bookRow:focus-within .bookMenu,
 .bookSection[data-expanded] .bookMenu,
 .bookMenu:focus-within { opacity: 1; }
 
@@ -244,6 +304,12 @@
   border: 0.5px solid var(--dsw-alias-border-l1);
   border-radius: var(--dsw-radius-md);
   background: color-mix(in srgb, var(--cloth) 7%, var(--dsw-alias-bg-layer-1));
+  transform-origin: top;
+  animation: bookshelfOpen 160ms var(--ds-ease-in-out, ease);
+}
+@keyframes bookshelfOpen {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
 }
 .tocHead {
   display: flex;
@@ -292,6 +358,7 @@
   align-items: center;
   min-width: 0;
   border-radius: var(--dsw-radius-sm);
+  transition: background-color 120ms var(--ds-ease-in-out, ease);
 }
 .chapter:hover,
 .chapter:focus-within,
@@ -335,6 +402,8 @@
   gap: 5px;
   color: var(--dsw-alias-label-tertiary);
 }
+.chapterState .spinner { color: var(--dsw-alias-state-business-primary); }
+.chapter .waitingDot { background: var(--dsw-alias-state-warn-primary); }
 .chapterTime {
   font-size: 12px;
   line-height: 16px;
@@ -454,10 +523,19 @@
 .modeButton:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: 1px; }
 
 @media (hover: none) {
+  .bookRow[data-quick] .bookTime { display: none; }
+  .bookQuick {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    margin-inline-start: 2px;
+  }
   .bookMenu { opacity: 1; }
   .chapterActions { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
-  .chevron { transition: none; }
+  .chevron, .bookRow, .bookTime, .bookQuick, .searchTrigger, .chapter { transition: none; }
+  .bookBody { animation: none; }
 }

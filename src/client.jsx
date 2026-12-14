@@ -4,13 +4,14 @@ import { ProjectAppearanceDialog } from './project-appearance'
 import { automaticProjectColor } from './project-identity'
 import {
   buildBooks, chapterList, matchBook, readCover, writeCover, bookActivity, readPrefs, writePrefs,
-  currentSessionId, searchableSessions, relativeTime, categoryList, coverText,
+  currentSessionId, searchableSessions, relativeTime, categoryList, coverText, sortBooks,
 } from './library.mjs'
 import { createCopy, conversationCount } from './locales'
 import { Modal } from './Modal'
 import {
   IconSearch, IconPlus, IconFolderPlus, IconGallery, IconBooks, IconClose, IconChevron, IconPen,
   IconNewChat, IconArchive, IconUnarchive, IconPin, IconPinOff, IconPanel, IconFolder, IconArrowLeft,
+  IconChevronDown,
 } from './icons'
 import { registerProjectMenus, projectMenuTarget } from './project-menu.mjs'
 import { watchNewProjects, chooseProjectDirectory } from './project-flow.mjs'
@@ -99,7 +100,7 @@ function Chapter({ session, archived, current, pinned, status, copy, actions, us
   const unread = !archived && !pending && !running && Boolean(status?.completionUnread)
   const when = formatWhen(copy.t, session.updatedAt, now)
   const stamp = fullDate(session.updatedAt, language)
-  return <div className={css.chapter} data-current={current || undefined} data-archived={archived || undefined}>
+  return <div className={css.chapter} data-current={current || undefined} data-chapter-current={current || undefined} data-archived={archived || undefined}>
     <button type="button" className={css.chapterOpen} aria-current={current ? 'true' : undefined}
       aria-disabled={archived || undefined} title={stamp ? title + ' · ' + stamp : title}
       {...getTriggerProps(target)}
@@ -143,7 +144,7 @@ function Highlight({ text, query }) {
   return parts
 }
 
-function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, searchSessions }) {
+function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, onAddProject, onOpenNative, canAdd, searchSessions }) {
   const { t, language } = copy
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -155,7 +156,26 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   const localSessions = useMemo(() => needle
     ? all.filter(row => (row.session.title?.trim() || '').toLocaleLowerCase().includes(needle)).slice(0, 12)
     : [], [all, needle])
-  const recent = useMemo(() => needle ? [] : all.slice(0, 9), [all, needle])
+  const recent = useMemo(() => needle ? [] : all.slice(0, 6), [all, needle])
+  const commands = useMemo(() => {
+    const list = []
+    if (canAdd) list.push({
+      id: 'add-project', label: t('shelf.add'), hint: t('shelf.addHint'),
+      keywords: 'add project folder new 添加 新建 项目 文件夹', Icon: IconFolderPlus, run: onAddProject,
+    })
+    list.push({
+      id: 'open-gallery', label: t('shelf.gallery'), hint: t('shelf.galleryHint'),
+      keywords: 'gallery cover wall 封面墙 浏览 封面', Icon: IconGallery, run: onOpenGallery,
+    })
+    list.push({
+      id: 'native-workspace', label: t('shelf.original'), hint: t('shelf.nativeHint'),
+      keywords: 'native original workspace 原版 工作区 切换', Icon: IconPanel, run: onOpenNative,
+    })
+    return list
+  }, [t, canAdd, onAddProject, onOpenGallery, onOpenNative])
+  const commandMatches = useMemo(() => needle
+    ? commands.filter(command => (command.label + ' ' + command.keywords).toLocaleLowerCase().includes(needle))
+    : commands, [commands, needle])
 
   useEffect(() => {
     const q = query.trim()
@@ -178,7 +198,7 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
       }).catch(() => {
         if (alive && !controller.signal.aborted) setRemote({ query: q, status: 'error', items: [], hasMore: false, failed: true })
       })
-    }, 300)
+    }, 200)
     return () => { alive = false; window.clearTimeout(timer); controller.abort() }
   }, [query, searchSessions])
 
@@ -204,9 +224,17 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   const sections = []
   if (!needle) {
     if (recent.length) sections.push({ id: 'recent', title: t('shelf.recent'), items: recent.map(row => ({ kind: 'session', row })) })
+    if (commandMatches.length) sections.push({
+      id: 'commands', title: t('shelf.commands'),
+      items: commandMatches.map(command => ({ kind: 'command', command })),
+    })
   } else {
     if (projectMatches.length) sections.push({ id: 'projects', title: t('shelf.searchProject'), items: projectMatches.map(book => ({ kind: 'book', book })) })
     if (localSessions.length) sections.push({ id: 'sessions', title: t('shelf.searchSession'), items: localSessions.map(row => ({ kind: 'session', row })) })
+    if (commandMatches.length) sections.push({
+      id: 'commands', title: t('shelf.commands'),
+      items: commandMatches.map(command => ({ kind: 'command', command })),
+    })
     const currentQuery = remote.query === query.trim()
     const searching = currentQuery && remote.status === 'loading'
     const failed = currentQuery && remote.failed
@@ -231,6 +259,7 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   function activate(item) {
     if (!item) return
     if (item.kind === 'book') onOpenBook(item.book)
+    else if (item.kind === 'command') item.command.run()
     else onOpenSession(item.row.session, item.row.book)
   }
   function onInputKeyDown(event) {
@@ -289,6 +318,19 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
               <span className={overlay.resultMeta}>
                 {[book.category, conversationCount(t, book.activeCount)].filter(Boolean).join(' · ')}
               </span>
+            </span>
+          </button>
+        }
+        if (item.kind === 'command') {
+          const command = item.command
+          const Icon = command.Icon
+          return <button type="button" key={command.id} id={'bookshelf-search-option-' + index} role="option" className={overlay.paletteRow}
+            aria-selected={index === active} data-active={index === active || undefined}
+            onMouseMove={() => { if (active !== index) setActive(index) }} onClick={() => activate(item)}>
+            <span className={overlay.commandIcon}><Icon size={15} /></span>
+            <span className={overlay.resultText}>
+              <span className={overlay.resultTitle}>{command.label}</span>
+              <span className={overlay.resultMeta}>{command.hint}</span>
             </span>
           </button>
         }
@@ -445,6 +487,7 @@ function ProjectActionDialog({ request, actions, copy, onRemoved, close }) {
           : <label className={overlay.field}>
             <span className={overlay.fieldLabel}>{copy.t('shelf.renameLabel')}</span>
             <input className={overlay.input} data-modal-autofocus value={name} disabled={busy} maxLength={120}
+              onFocus={event => { event.currentTarget.select() }}
               onChange={event => { setName(event.target.value); setError('') }} />
           </label>}
         {error && <p role="alert" className={overlay.error}>{error}</p>}
@@ -477,6 +520,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   const [catalog, setCatalog] = useState(false)
   const [catalogQuery, setCatalogQuery] = useState('')
   const [catalogCategory, setCatalogCategory] = useState('')
+  const [catalogSort, setCatalogSort] = useState('default')
   const [searchOpen, setSearchOpen] = useState(false)
   const [expandedKey, setExpandedKey] = useState(undefined)
   const [archives, setArchives] = useState(false)
@@ -537,6 +581,13 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     // conversation list instead of stranding the reader in an empty archive.
     if (archives && expandedBook && expandedBook.archivedCount === 0) setArchives(false)
   }, [archives, expandedBook])
+  useEffect(() => {
+    if (!expanded) return
+    // Bring the active chapter into view when a book opens or the conversation changes.
+    const row = [...(rootRef.current?.querySelectorAll('[data-chapter-current]') ?? [])]
+      .find(node => node.closest('[data-book]')?.getAttribute('data-book') === expanded)
+    row?.scrollIntoView({ block: 'nearest' })
+  }, [expanded, current, archives])
 
   useEffect(() => {
     const onKeyDown = event => {
@@ -594,10 +645,10 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     expandBook(book)
   }
   function closeCatalog() {
-    setCatalog(false); setCatalogQuery(''); setCatalogCategory('')
+    setCatalog(false); setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default')
   }
   function openCatalog() {
-    setCatalogQuery(''); setCatalogCategory(''); setCatalog(true)
+    setCatalogQuery(''); setCatalogCategory(''); setCatalogSort('default'); setCatalog(true)
   }
   function openSearch() {
     setSearchOpen(true)
@@ -690,7 +741,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     const visible = allChapters.slice(0, showAll ? allChapters.length : CHAPTER_LIMIT)
     return <section key={book.key} className={css.bookSection} style={coverInk(book.color)}
       data-book={book.key} data-expanded={open || undefined} data-current={isOwner || undefined}>
-      <div className={css.bookRow}>
+      <div className={css.bookRow} data-quick={book.id ? 'true' : undefined}>
         <button type="button" className={css.bookToggle} aria-expanded={open}
           title={book.path ? `${book.name} — ${book.path}` : book.name}
           {...getTriggerProps(projectMenuTarget(book))} onClick={() => { toggleBook(book) }}>
@@ -698,20 +749,25 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
           <span className={css.bookText}>
             <span className={css.bookLine}>
               <strong className={css.bookName}>{book.name}</strong>
-              {book.lastActiveAt > 0 && <time className={css.bookTime}
-                dateTime={new Date(book.lastActiveAt).toISOString()}>{formatWhen(t, book.lastActiveAt, now)}</time>}
+              {book.pinned && <span className={css.pinMark} title={t('shelf.pinned')} role="img" aria-label={t('shelf.pinned')}><IconPin size={11} /></span>}
             </span>
             <small className={css.bookMeta}>{meta}</small>
           </span>
-          {book.pinned && <span className={css.pinMark} title={t('shelf.pinned')}><IconPin size={12} /></span>}
           <Activity activity={activity} copy={copy} compact />
           {showUnread && activity.unread > 0 && activity.running === 0 && activity.waiting === 0
             && <span className={css.unreadDot} title={t('shelf.unread')} role="img" aria-label={t('shelf.unread')} />}
-          <span className={css.chevron} data-open={open || undefined} aria-hidden="true"><IconChevron size={14} /></span>
+          {book.lastActiveAt > 0 && <time className={css.bookTime}
+            dateTime={new Date(book.lastActiveAt).toISOString()}>{formatWhen(t, book.lastActiveAt, now)}</time>}
         </button>
+        {book.id && <button type="button" className={css.bookQuick} title={t('shelf.newSessionIn', { name: book.name })}
+          aria-label={t('shelf.newSessionIn', { name: book.name })}
+          onClick={() => { void Promise.resolve(actions.start(book.id)).catch(reason => { setError(errorMessage(reason)) }) }}>
+          <IconNewChat size={14} />
+        </button>}
         {book.id && <span className={css.bookMenu}>
           {renderFactorySlot('contextMenu.button', { target: projectMenuTarget(book), label: t('shelf.menu'), size: 'row' })}
         </span>}
+        <span className={css.chevron} data-open={open || undefined} aria-hidden="true"><IconChevron size={14} /></span>
       </div>
       {open && <div className={css.bookBody}>
         <div className={css.tocHead}>
@@ -757,27 +813,53 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
       onClick={() => { expandSidebar(); void beginAdd() }}><IconFolderPlus size={18} /></button>}
   </section>
 
-  const catalogBooks = books.filter(book => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery))
+  const catalogBooks = sortBooks(books.filter(book => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery)), catalogSort)
   const catalogFiltered = catalogQuery.trim() !== '' || catalogCategory !== ''
+  const categoryCounts = new Map()
+  for (const book of books) if (book.category) categoryCounts.set(book.category, (categoryCounts.get(book.category) ?? 0) + 1)
+  const hasActivity = totalActivity.running > 0 || totalActivity.waiting > 0
+  function onCatalogGridKeyDown(event) {
+    const target = event.target instanceof HTMLElement ? event.target.closest('[data-cover-focus]') : null
+    if (!target) return
+    const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']
+    if (!keys.includes(event.key)) return
+    const grid = event.currentTarget
+    const items = [...grid.querySelectorAll('[data-cover-focus]')]
+    const index = items.indexOf(target)
+    if (index < 0) return
+    let next = index
+    if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = items.length - 1
+    else {
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1
+      if (event.key === 'ArrowLeft' && index % columns === 0) return
+      if (event.key === 'ArrowRight' && (index % columns === columns - 1 || index === items.length - 1)) return
+      next = index + (event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowDown' ? columns : -columns)
+      if (next < 0 || next >= items.length) return
+    }
+    event.preventDefault()
+    items[next]?.focus()
+  }
 
   return <>
     {!wide ? rail : <section ref={rootRef} className={css.shelf} data-bookshelf="" data-wide="true">
       <header className={css.header}>
-        <span className={css.heading}>
-          <span className={css.headingLabel}>{t('shelf.title')}</span>
-          <Activity activity={totalActivity} copy={copy} compact />
-        </span>
+        <button type="button" className={css.searchTrigger} title={t('shelf.search') + ' (/)'} aria-label={t('shelf.search')}
+          aria-keyshortcuts="/" onClick={openSearch}>
+          <IconSearch size={15} />
+          <span className={css.searchTriggerText}>{t('shelf.searchField')}</span>
+          <kbd className={css.kbd} aria-hidden="true">/</kbd>
+        </button>
         <div className={css.headerActions}>
           <button type="button" className={css.iconButton} title={t('shelf.gallery')} aria-label={t('shelf.gallery')}
             onClick={openCatalog}><IconGallery size={16} /></button>
-          <button type="button" className={css.iconButton} title={t('shelf.search') + ' (/)'} aria-label={t('shelf.search')}
-            aria-keyshortcuts="/" onClick={openSearch}><IconSearch size={16} /></button>
           {canAdd && <button type="button" className={css.iconButton} title={t('shelf.add')} aria-label={t('shelf.add')}
             onClick={beginAdd}><IconFolderPlus size={16} /></button>}
           <button type="button" className={css.iconButton} title={t('shelf.original')} aria-label={t('shelf.original')}
             onClick={toNative}><IconPanel size={16} /></button>
         </div>
       </header>
+      {hasActivity && <div className={css.statusStrip}><Activity activity={totalActivity} copy={copy} /></div>}
       <div ref={bindScrollerRef} className={css.scroll}>
         {books.length === 0
           ? <div className={css.empty}>
@@ -802,43 +884,70 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
       onOpenSession={(session, book) => {
         actions.open(session.id)
         setExpandedKey(book.key)
+        setShowAll(false)
+        setArchives(prefersArchive(book))
         setSearchOpen(false)
       }}
-      onOpenGallery={() => { setSearchOpen(false); openCatalog() }} />}
+      onOpenGallery={() => { setSearchOpen(false); openCatalog() }}
+      onAddProject={() => { setSearchOpen(false); void beginAdd() }}
+      onOpenNative={() => { setSearchOpen(false); toNative() }}
+      canAdd={canAdd} />}
 
     {catalog && <Modal title={t('shelf.gallery')} onClose={closeCatalog} className={overlay.catalogDialog}>
       <header className={overlay.dialogHeader}>
-        <h2>{t('shelf.gallery')}<small>{books.filter(book => book.id).length}</small></h2>
+        <h2>{t('shelf.gallery')}<small>{catalogFiltered ? `${catalogBooks.length} / ${books.length}` : books.length}</small></h2>
         <button type="button" className={overlay.closeButton} aria-label={t('shelf.close')} onClick={closeCatalog}>
           <IconClose size={18} />
         </button>
       </header>
       <div className={overlay.catalogTools}>
-        <div className={overlay.searchBox}>
-          <IconSearch size={15} />
-          <input data-modal-autofocus type="search" aria-label={t('shelf.search')} placeholder={t('shelf.gallerySearch')}
-            value={catalogQuery} onChange={event => setCatalogQuery(event.target.value)}
-            onKeyDown={event => {
-              if (event.key === 'Enter' && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0])
-            }} />
-          {catalogQuery !== '' && <button type="button" className={overlay.clearSearch} aria-label={t('shelf.clearSearch')}
-            title={t('shelf.clearSearch')} onClick={() => setCatalogQuery('')}><IconClose size={13} /></button>}
+        <div className={overlay.catalogToolRow}>
+          <div className={overlay.searchBox}>
+            <IconSearch size={15} />
+            <input data-modal-autofocus type="search" aria-label={t('shelf.search')} placeholder={t('shelf.gallerySearch')}
+              value={catalogQuery} onChange={event => setCatalogQuery(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0])
+              }} />
+            {catalogQuery !== '' && <button type="button" className={overlay.clearSearch} aria-label={t('shelf.clearSearch')}
+              title={t('shelf.clearSearch')} onClick={() => setCatalogQuery('')}><IconClose size={13} /></button>}
+          </div>
+          <span className={overlay.sortWrap}>
+            <select className={overlay.sortSelect} aria-label={t('shelf.sortLabel')} value={catalogSort}
+              onChange={event => setCatalogSort(event.target.value)}>
+              <option value="default">{t('shelf.sortDefault')}</option>
+              <option value="recent">{t('shelf.sortRecent')}</option>
+              <option value="name">{t('shelf.sortName')}</option>
+            </select>
+            <IconChevronDown size={13} className={overlay.sortChevron} />
+          </span>
         </div>
         {categories.length > 0 && <div className={overlay.chipRow} role="group" aria-label={t('shelf.filterCategory')}>
-          <button type="button" className={overlay.chip} aria-pressed={catalogCategory === ''}
-            onClick={() => setCatalogCategory('')}>{t('shelf.categoryAll')}</button>
+          <button type="button" className={overlay.chip} aria-label={t('shelf.categoryAll')} aria-pressed={catalogCategory === ''}
+            onClick={() => setCatalogCategory('')}>{t('shelf.categoryAll')}
+            <span className={overlay.chipCount} aria-hidden="true">{books.length}</span></button>
           {categories.map(category => <button type="button" key={category} className={overlay.chip}
-            aria-pressed={catalogCategory === category} onClick={() => setCatalogCategory(category)}>{category}</button>)}
+            aria-label={category} aria-pressed={catalogCategory === category} onClick={() => setCatalogCategory(category)}>{category}
+            <span className={overlay.chipCount} aria-hidden="true">{categoryCounts.get(category) ?? 0}</span></button>)}
         </div>}
       </div>
       <div className={overlay.catalogScroll}>
-        <div className={overlay.coverGrid}>
-          {catalogBooks.map(book => <button type="button" key={book.key} className={overlay.coverItem}
-            data-current={book.key === ownerKey || undefined} aria-current={book.key === ownerKey ? 'true' : undefined}
-            {...getTriggerProps(projectMenuTarget(book))} aria-label={book.name} onClick={() => choose(book)}>
-            {cover(book)}
-          </button>)}
-          {canAdd && !catalogFiltered && <button type="button" className={overlay.addBook} aria-label={t('shelf.add')} onClick={beginAdd}>
+        <div className={overlay.coverGrid} onKeyDown={onCatalogGridKeyDown}>
+          {catalogBooks.map(book => <div key={book.key} className={overlay.coverItem}
+            data-cover-key={book.key} data-current={book.key === ownerKey || undefined}>
+            <button type="button" className={overlay.coverOpen} data-cover-focus="" aria-label={book.name}
+              aria-current={book.key === ownerKey ? 'true' : undefined}
+              {...getTriggerProps(projectMenuTarget(book))} onClick={() => choose(book)}>
+              {cover(book)}
+            </button>
+            <span className={overlay.coverBadges} style={coverInk(book.color)}>
+              {book.pinned && <span className={overlay.coverPin} title={t('shelf.pinned')} aria-hidden="true"><IconPin size={12} /></span>}
+              {book.id && <span className={overlay.coverMenu}>
+                {renderFactorySlot('contextMenu.button', { target: projectMenuTarget(book), label: t('shelf.menu'), size: 'row' })}
+              </span>}
+            </span>
+          </div>)}
+          {canAdd && !catalogFiltered && <button type="button" className={overlay.addBook} data-cover-focus="" aria-label={t('shelf.add')} onClick={beginAdd}>
             <span className={overlay.addBookMark} aria-hidden="true"><IconPlus size={26} /></span>
             <strong>{t('shelf.add')}</strong>
             <span className={overlay.addBookHint}>{t('shelf.addHint')}</span>

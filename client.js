@@ -4,7 +4,7 @@ window.__ModuleLoader__.load({
   meta() { return {} },
   factory(require) {
     const module = { exports: {} };
-    const BOOKSHELF_STYLES = "/* src/ProjectCover.module.css */\n.ProjectCover_cover {\n  display: block;\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  width: 100%;\n  box-sizing: border-box;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 4%, transparent) 0 1px,\n      transparent 1px 3px),\n    repeating-linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 3%, transparent) 0 1px,\n      transparent 1px 3px);\n  text-align: start;\n  border-radius: 3px 10px 10px 3px;\n  container-type: inline-size;\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--print) 9%, transparent);\n}\n.ProjectCover_spine {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 9px;\n  z-index: 2;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 55%, var(--cloth)),\n      var(--cloth) 42%,\n      color-mix(in srgb, var(--print) 30%, var(--cloth)) 84%,\n      var(--cloth));\n  border-right: 1px solid color-mix(in srgb, var(--print) 24%, var(--cloth));\n}\n.ProjectCover_spine::before,\n.ProjectCover_spine::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  right: 0;\n  height: 2px;\n  background: color-mix(in srgb, var(--print) 34%, var(--cloth));\n  opacity: .55;\n}\n.ProjectCover_spine::before {\n  top: 15%;\n}\n.ProjectCover_spine::after {\n  bottom: 15%;\n}\n.ProjectCover_paper {\n  display: block;\n  height: 3px;\n  margin-left: 3px;\n  border-top: 1px solid color-mix(in srgb, var(--print) 32%, var(--cloth));\n  background: color-mix(in srgb, var(--cloth) 72%, var(--print));\n}\n.ProjectCover_face {\n  position: relative;\n  min-height: 148px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  box-sizing: border-box;\n  padding: 13px 30% 12px 20px;\n}\n.ProjectCover_title {\n  max-width: 100%;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow-wrap: anywhere;\n  margin: auto 0 2px;\n  padding-top: 10px;\n  font-family:\n    \"Iowan Old Style\",\n    \"Palatino Linotype\",\n    \"Songti SC\",\n    STSong,\n    SimSun,\n    Georgia,\n    serif;\n  font-size: 25px;\n  font-weight: 500;\n  line-height: 1.12;\n  letter-spacing: -.015em;\n  text-wrap: balance;\n}\n.ProjectCover_imprint,\n.ProjectCover_caption,\n.ProjectCover_alias {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 11px;\n  line-height: 16px;\n}\n.ProjectCover_imprint {\n  padding-bottom: 3px;\n  border-bottom: 1px solid color-mix(in srgb, var(--print) 42%, transparent);\n  letter-spacing: .02em;\n}\n.ProjectCover_alias {\n  margin: 1px 0 2px;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 17px;\n  opacity: .86;\n}\n.ProjectCover_caption {\n  font-variant-numeric: tabular-nums;\n  opacity: .85;\n}\n.ProjectCover_print {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  isolation: isolate;\n  color: var(--print);\n}\n.ProjectCover_cover > .ProjectCover_print {\n  left: auto;\n  width: 32%;\n}\n.ProjectCover_print::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--print);\n  opacity: .12;\n  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%);\n}\n.ProjectCover_print::after {\n  content: \"\";\n  position: absolute;\n  inset: auto 8% 8% 17%;\n  height: 3%;\n  border-block: 1px solid currentColor;\n  opacity: .4;\n}\n.ProjectCover_plate,\n.ProjectCover_offset {\n  position: absolute;\n  display: grid;\n  place-items: center;\n  inset: 13% 2% 14% 0;\n  transform: rotate(-9deg);\n}\n.ProjectCover_offset {\n  transform: translate(4%, 5%) rotate(-9deg);\n  opacity: .18;\n}\n.ProjectCover_print svg {\n  width: 100%;\n  height: 100%;\n}\n.ProjectCover_mini {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  overflow: hidden;\n  border-radius: 2px 5px 5px 2px;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow:\n    inset 0 0 0 1px color-mix(in srgb, var(--print) 12%, transparent),\n    inset 0 -2px 0 color-mix(in srgb, var(--cloth) 62%, var(--print)),\n    0 1px 2px #0003;\n}\n.ProjectCover_mini::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 2px 0;\n  width: 16%;\n  z-index: 1;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 46%, var(--cloth)),\n      var(--cloth) 55%,\n      color-mix(in srgb, var(--print) 26%, var(--cloth)));\n}\n.ProjectCover_mini > .ProjectCover_print {\n  inset: 6% 8% 10% 24%;\n}\n.ProjectCover_signal {\n  position: absolute;\n  top: 5px;\n  inset-inline-end: 5px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--print);\n  color: var(--cloth);\n  font-size: 10px;\n  line-height: 15px;\n  font-variant-numeric: tabular-nums;\n}\n@container (max-width: 215px) {\n  .ProjectCover_face {\n    min-height: 138px;\n    padding-inline-start: 16px;\n    padding-right: 29%;\n  }\n  .ProjectCover_title {\n    font-size: 21px;\n  }\n}\n\n/* src/modal.module.css */\n.modal_root {\n  pointer-events: auto;\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: max(24px, var(--dsh-frame-overlay-top, 24px)) 24px;\n}\n.modal_root[data-align=top] {\n  align-items: flex-start;\n  padding-top: max(12vh, 64px);\n}\n.modal_mask {\n  position: absolute;\n  inset: var(--dsh-frame-chrome-top, 0px) 0 0;\n  background: var(--dsw-alias-bg-mask-1);\n  backdrop-filter: var(--dsw-mask-blur);\n  animation: modal_bookshelfFade var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n}\n.modal_dialog {\n  box-sizing: border-box;\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  max-height: 100%;\n  width: min(420px, 100%);\n  overflow: hidden;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 30px #0004);\n  animation: modal_bookshelfDialog var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n  outline: none;\n}\n.modal_dialog:focus-visible {\n  outline: none;\n}\n@keyframes modal_bookshelfFade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@keyframes modal_bookshelfDialog {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(.985);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .modal_mask,\n  .modal_dialog {\n    animation: none;\n  }\n}\n\n/* src/project-appearance.module.css */\n.project_appearance_dialog {\n  width: min(880px, 100%);\n}\n.project_appearance_dialogForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.project_appearance_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 18px 22px 12px;\n}\n.project_appearance_dialogHeader h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n}\n.project_appearance_closeButton {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.project_appearance_workbench {\n  display: grid;\n  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);\n  min-height: 0;\n  overflow: auto;\n  border-block: 1px solid var(--dsw-alias-border-l2);\n}\n.project_appearance_preview {\n  box-sizing: border-box;\n  min-width: 0;\n  padding: 20px 18px;\n  border-inline-end: 1px solid var(--dsw-alias-border-l2);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_previewEyebrow {\n  display: block;\n  margin-bottom: 14px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_proof {\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 4px 0 -1px color-mix(in srgb, var(--print) 36%, var(--cloth)), 0 12px 22px -14px #0009;\n}\n.project_appearance_directory {\n  display: grid;\n  gap: 3px;\n  margin-top: 20px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_folderName {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 500;\n  user-select: text;\n}\n.project_appearance_folderPath {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n  user-select: text;\n}\n.project_appearance_editor {\n  min-width: 0;\n  padding: 18px 22px;\n}\n.project_appearance_form {\n  display: grid;\n  gap: 14px;\n}\n.project_appearance_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  margin: 0;\n  border: 0;\n}\n.project_appearance_label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n}\n.project_appearance_field > legend {\n  margin-bottom: 6px;\n  padding: 0;\n}\n.project_appearance_legendValue {\n  color: var(--dsw-alias-label-tertiary);\n  font-weight: 400;\n}\n.project_appearance_input {\n  box-sizing: border-box;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  outline: none;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n}\n.project_appearance_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.project_appearance_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n  cursor: default;\n}\n.project_appearance_nameRow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.project_appearance_nameRow .project_appearance_input {\n  flex: 1;\n  min-width: 0;\n}\n.project_appearance_textButton {\n  flex: none;\n  height: 28px;\n  padding: 0 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-xs);\n  background: transparent;\n  color: var(--dsw-alias-link, var(--dsw-alias-state-business-primary));\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_swatches {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n.project_appearance_swatch {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--print);\n  cursor: pointer;\n}\n.project_appearance_swatchPaint {\n  position: absolute;\n  inset: 4px;\n  border-radius: 50%;\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow: inset 0 0 0 1px #0001;\n}\n.project_appearance_swatch svg {\n  position: relative;\n}\n.project_appearance_swatch[aria-pressed=true] {\n  border-color: var(--dsw-alias-label-primary);\n}\n.project_appearance_icons {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  gap: 5px;\n}\n.project_appearance_iconOption {\n  min-width: 0;\n  display: grid;\n  grid-template-rows: 30px auto;\n  justify-items: center;\n  align-items: center;\n  gap: 2px;\n  padding: 4px 2px 3px;\n  border: 1px solid transparent;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 16px;\n  cursor: pointer;\n}\n.project_appearance_iconOption > span:last-child {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.project_appearance_iconOption[aria-pressed=true] {\n  border-color: var(--dsw-alias-state-business-primary);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_sample {\n  width: 24px;\n  height: 30px;\n}\n.project_appearance_categoryChips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.project_appearance_categoryChip {\n  height: 24px;\n  padding: 0 9px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 22px;\n  cursor: pointer;\n}\n.project_appearance_categoryChip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_compactRow {\n  display: grid;\n  grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr);\n  gap: 16px;\n  align-items: start;\n}\n.project_appearance_segmented {\n  display: flex;\n  gap: 2px;\n  padding: 2px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_segment {\n  flex: 1;\n  min-width: 0;\n  height: 26px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: calc(var(--dsw-radius-sm) - 2px);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_segment[aria-pressed=true] {\n  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchRow {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  min-height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n.project_appearance_switchText {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchTrack {\n  position: relative;\n  flex: none;\n  margin-inline-start: auto;\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n  background: var(--dsw-alias-border-l2);\n  transition: background-color var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchThumb {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-switch-thumb, #fff);\n  box-shadow: 0 1px 2px #0003;\n  transition: transform var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchTrack {\n  background: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchThumb {\n  transform: translateX(14px);\n}\n.project_appearance_error {\n  margin-top: 12px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 12px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n.project_appearance_dialogFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.project_appearance_removeButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  margin-inline-end: auto;\n  padding: 0 10px;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_outlineButton,\n.project_appearance_primaryButton,\n.project_appearance_removeConfirmButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.project_appearance_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.project_appearance_removeConfirmButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.project_appearance_removeConfirm {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 12px 22px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent);\n}\n.project_appearance_removeConfirm p {\n  margin: 0;\n  margin-inline-end: auto;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_removeActions {\n  display: flex;\n  flex: none;\n  gap: 8px;\n}\n.project_appearance_form button:disabled,\n.project_appearance_closeButton:disabled,\n.project_appearance_switchRow:disabled,\n.project_appearance_textButton:disabled {\n  cursor: default;\n  opacity: .5;\n}\n.project_appearance_form button:focus-visible,\n.project_appearance_closeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.project_appearance_input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .project_appearance_closeButton:hover,\n  .project_appearance_textButton:hover,\n  .project_appearance_iconOption:hover,\n  .project_appearance_segment:hover:not([aria-pressed=true]),\n  .project_appearance_categoryChip:hover {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_iconOption[aria-pressed=true]:hover {\n    background: transparent;\n  }\n  .project_appearance_outlineButton:hover:not(:disabled) {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_primaryButton:hover:not(:disabled) {\n    background: var(--dsw-alias-button-primary-hover);\n  }\n  .project_appearance_removeButton:hover:not(:disabled) {\n    background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n  }\n  .project_appearance_removeConfirmButton:hover:not(:disabled) {\n    filter: brightness(1.08);\n  }\n}\n@media (max-width: 680px) {\n  .project_appearance_workbench {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_preview {\n    display: grid;\n    grid-template-columns: minmax(140px, 1.4fr) minmax(0, 1fr);\n    align-items: center;\n    gap: 6px 14px;\n    padding: 12px 17px;\n    border-inline-end: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l2);\n  }\n  .project_appearance_previewEyebrow {\n    grid-column: 2;\n    align-self: end;\n    margin: 0;\n  }\n  .project_appearance_proof {\n    grid-column: 1;\n    grid-row: 1 / 3;\n  }\n  .project_appearance_directory {\n    grid-column: 2;\n    align-self: start;\n    margin: 0;\n    max-height: 74px;\n    overflow: auto;\n  }\n  .project_appearance_editor {\n    padding: 14px 17px;\n  }\n  .project_appearance_dialogHeader,\n  .project_appearance_dialogFooter {\n    padding: 10px 16px;\n  }\n  .project_appearance_removeConfirm {\n    flex-wrap: wrap;\n    padding: 10px 16px;\n  }\n}\n@media (max-width: 560px) {\n  .project_appearance_icons {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n  .project_appearance_compactRow {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_editor {\n    padding-inline: 12px;\n  }\n  .project_appearance_preview {\n    grid-template-columns: minmax(130px, 1.5fr) minmax(0, 1fr);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .project_appearance_switchTrack,\n  .project_appearance_switchThumb {\n    transition: none;\n  }\n}\n\n/* src/shelf.module.css */\n.shelf_shelf {\n  box-sizing: border-box;\n  min-width: 0;\n  flex: none;\n  max-height: 100cqh;\n  display: flex;\n  flex-direction: column;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_shelf button {\n  font: inherit;\n  color: inherit;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n}\n.shelf_shelf button:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.shelf_header {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  height: 36px;\n  padding-inline: 8px 2px;\n  margin-bottom: 2px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_heading {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n}\n.shelf_headingLabel {\n  font-size: 13px;\n  line-height: 20px;\n  color: var(--dsw-alias-label-tertiary);\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n.shelf_heading .shelf_activity {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_heading .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_headerActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_iconButton {\n  width: 28px;\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_iconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  padding: 0 8px 14px;\n}\n@container scroll-state(scrollable: bottom) {\n  .shelf_scroll {\n    overflow-y: hidden;\n  }\n}\n.shelf_shelf[data-wide=false] {\n  align-items: center;\n  gap: 4px;\n  padding: 2px 0;\n}\n.shelf_shelf[data-wide=false] .shelf_railButton {\n  width: 36px;\n  height: 36px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_shelf[data-wide=false] .shelf_railButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_activity {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  line-height: 16px;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.shelf_activityItem {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.shelf_spinner {\n  display: inline-block;\n  flex: none;\n  width: 10px;\n  height: 10px;\n  box-sizing: border-box;\n  border: 1.5px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: shelf_bookshelfSpin .85s linear infinite;\n}\n.shelf_waitingDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.shelf_unreadDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_signalDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n@keyframes shelf_bookshelfSpin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shelf_bookSection {\n  position: relative;\n  min-width: 0;\n}\n.shelf_bookSection + .shelf_bookSection {\n  margin-top: 2px;\n}\n.shelf_bookRow {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-md);\n}\n.shelf_bookSection[data-current] .shelf_bookRow::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 11px;\n  bottom: 11px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n  z-index: 1;\n}\n.shelf_bookToggle {\n  flex: 1;\n  min-width: 0;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 6px 4px 6px 6px;\n  border-radius: var(--dsw-radius-md);\n  text-align: start;\n}\n.shelf_bookToggle:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_bookSection[data-expanded] .shelf_bookToggle {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_miniSlot {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.shelf_bookText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.shelf_bookLine {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.shelf_bookName {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13.5px;\n  line-height: 19px;\n  font-weight: 500;\n}\n.shelf_bookTime {\n  flex: none;\n  margin-inline-end: 1px;\n  font-size: 12px;\n  line-height: 19px;\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_bookMeta {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 16px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activity {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_pinMark {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 20px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n}\n.shelf_chevron {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 20px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n  transition: transform 150ms var(--ds-ease-in-out, ease);\n}\n.shelf_chevron[data-open] {\n  transform: rotate(90deg);\n}\n.shelf_bookMenu {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  margin-inline-start: -6px;\n  margin-inline-end: 1px;\n  opacity: .62;\n}\n.shelf_bookToggle:hover + .shelf_bookMenu,\n.shelf_bookSection[data-expanded] .shelf_bookMenu,\n.shelf_bookMenu:focus-within {\n  opacity: 1;\n}\n.shelf_bookBody {\n  margin: 4px 0 8px;\n  padding: 8px 4px 6px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: var(--dsw-radius-md);\n  background: color-mix(in srgb, var(--cloth) 7%, var(--dsw-alias-bg-layer-1));\n}\n.shelf_tocHead {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 0 4px 4px 8px;\n}\n.shelf_tocTitle {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocActions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_tocTextButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 7px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocTextButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_tocIconButton {\n  width: 26px;\n  height: 26px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocIconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_chapters {\n  display: grid;\n  gap: 1px;\n}\n.shelf_chapter {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-sm);\n}\n.shelf_chapter:hover,\n.shelf_chapter:focus-within,\n.shelf_chapter[data-current] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_chapterOpen {\n  flex: 1;\n  min-width: 0;\n  min-height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 2px 6px 9px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_chapterTitle {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_chapter[data-current] .shelf_chapterTitle {\n  font-weight: 500;\n}\n.shelf_chapter[data-current]::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 7px;\n  bottom: 7px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_chapter[data-archived] .shelf_chapterTitle {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterState {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_chapterTime {\n  font-size: 12px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  margin-inline-end: 1px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 2px;\n  min-width: 18px;\n  padding-inline-end: 2px;\n  opacity: .55;\n}\n.shelf_chapter:hover .shelf_chapterActions,\n.shelf_chapter:focus-within .shelf_chapterActions {\n  opacity: 1;\n}\n.shelf_rowIconButton {\n  width: 24px;\n  height: 24px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_rowIconButton:hover {\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_rowError {\n  position: absolute;\n  inset-inline-start: 8px;\n  bottom: 1px;\n  z-index: 1;\n  max-width: calc(100% - 16px);\n  padding: 0 4px;\n  border-radius: var(--dsw-radius-xs);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n  line-height: 12px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_bookFoot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 4px 4px 0;\n}\n.shelf_footButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_footButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_footButton[aria-pressed=true] {\n  color: var(--dsw-alias-label-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n}\n.shelf_message {\n  margin: 0;\n  padding: 4px 9px 6px;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_empty {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 18px 8px;\n}\n.shelf_emptyAction {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 30px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.shelf_emptyAction:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_error {\n  margin: 8px 6px 0;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.shelf_modeButton {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 32px;\n  padding: 5px 8px;\n  border: 0;\n  border-radius: var(--dsw-radius-md);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 17px;\n  cursor: pointer;\n}\n.shelf_modeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_modeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: none) {\n  .shelf_bookMenu {\n    opacity: 1;\n  }\n  .shelf_chapterActions {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .shelf_spinner {\n    animation: none;\n  }\n  .shelf_chevron {\n    transition: none;\n  }\n}\n\n/* src/overlays.module.css */\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button {\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:focus-visible,\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:disabled {\n  cursor: default;\n  opacity: .45;\n}\n.overlays_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 18px 22px 12px;\n}\n.overlays_dialogHeader h2 {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_dialogHeader h2 small {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_closeButton {\n  flex: none;\n  width: 30px;\n  height: 30px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_closeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogDialog {\n  width: min(860px, 100%);\n  max-height: min(820px, 100%);\n}\n.overlays_catalogTools {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 0 22px 14px;\n}\n.overlays_searchBox {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox:focus-within {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_searchBox input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n}\n.overlays_searchBox input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox input::-webkit-search-cancel-button,\n.overlays_searchBox input::-webkit-search-decoration,\n.overlays_paletteInput::-webkit-search-cancel-button,\n.overlays_paletteInput::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.overlays_clearSearch {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.overlays_clearSearch:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_chipRow {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.overlays_chip {\n  height: 26px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 24px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_chip:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_chip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogScroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 6px 22px 24px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  scrollbar-width: thin;\n}\n.overlays_coverGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));\n  gap: 18px 16px;\n  align-items: start;\n  padding-top: 16px;\n}\n.overlays_coverItem {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 6px 14px -10px #0008, 0 2px 3px #0003;\n  text-align: start;\n  transition: transform 140ms var(--ds-ease-in-out, ease), box-shadow 140ms var(--ds-ease-in-out, ease);\n}\n.overlays_coverItem:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 12px 22px -12px #0009, 0 3px 5px #0003;\n}\n.overlays_coverItem[data-current] {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 3px;\n}\n.overlays_addBook {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  min-height: 149px;\n  padding: 14px 12px;\n  border: 1px dashed var(--dsw-alias-border-l3);\n  border-radius: 3px 10px 10px 3px;\n  color: var(--dsw-alias-label-secondary);\n  text-align: center;\n  cursor: pointer;\n}\n.overlays_addBook:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_addBookMark {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 12%, transparent);\n  margin-bottom: 2px;\n}\n.overlays_addBook strong {\n  font-size: 13px;\n  font-weight: 500;\n}\n.overlays_addBookHint {\n  font-size: 12px;\n  line-height: 1.5;\n  opacity: .8;\n}\n.overlays_empty {\n  margin: 0;\n  padding: 28px 10px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_catalogEmpty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  padding: 34px 10px;\n}\n.overlays_catalogEmpty .overlays_empty {\n  padding: 0;\n}\n.overlays_clearFilters {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 12px;\n  border: 0.5px solid var(--dsw-alias-border-l3);\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  cursor: pointer;\n}\n.overlays_clearFilters:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteDialog {\n  width: min(640px, 100%);\n  max-height: min(640px, 100%);\n}\n.overlays_paletteInputRow {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 14px 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteInput {\n  flex: 1;\n  min-width: 0;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 15px;\n  line-height: 22px;\n}\n.overlays_paletteInput::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteClose {\n  flex: none;\n  width: 28px;\n  height: 28px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_paletteClose:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteResults {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 8px;\n  scrollbar-width: thin;\n}\n.overlays_paletteSection + .overlays_paletteSection {\n  margin-top: 6px;\n}\n.overlays_paletteSectionTitle {\n  padding: 8px 10px 4px;\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteRow {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 7px 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  cursor: pointer;\n}\n.overlays_paletteRow[data-active] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_resultMini {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.overlays_resultText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.overlays_resultTitle {\n  font-size: 13px;\n  line-height: 19px;\n  color: var(--dsw-alias-label-primary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultMeta {\n  font-size: 12px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-tertiary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultSnippet {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_paletteNote {\n  padding: 6px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteEmpty {\n  margin: 0;\n  padding: 28px 12px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 14px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n.overlays_paletteHint {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteGallery {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  padding: 0 8px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  color: var(--dsw-alias-label-secondary);\n  white-space: nowrap;\n}\n.overlays_paletteGallery:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_mark {\n  padding: 0 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent);\n  color: inherit;\n}\n.overlays_folderDialog {\n  width: min(620px, 100%);\n  max-height: min(720px, 100%);\n}\n.overlays_folderForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_folderPath {\n  display: grid;\n  gap: 6px;\n  padding: 0 22px 12px;\n}\n.overlays_fieldLabel {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathRow {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.overlays_pathButton {\n  flex: none;\n  width: 32px;\n  height: 32px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_input {\n  box-sizing: border-box;\n  flex: 1;\n  min-width: 0;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  outline: none;\n}\n.overlays_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n}\n.overlays_crumbs {\n  flex: none;\n  display: flex;\n  flex-wrap: nowrap;\n  gap: 2px;\n  overflow-x: auto;\n  padding: 0 22px 10px;\n  scrollbar-width: thin;\n}\n.overlays_crumb {\n  flex: none;\n  max-width: 180px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-xs);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_crumb:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_folderList {\n  flex: 1;\n  min-height: 90px;\n  max-height: 40vh;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 4px 12px;\n  border-block: 1px solid var(--dsw-alias-border-l1);\n  scrollbar-width: thin;\n}\n.overlays_folderRow {\n  width: 100%;\n  height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  cursor: pointer;\n}\n.overlays_folderRow:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_folderRow span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_folderRow svg:last-child {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_folderRow svg:first-child {\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_folderEmpty {\n  margin: 0;\n  padding: 22px 10px;\n  text-align: center;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_error {\n  margin: 0 22px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_smallDialog {\n  width: min(420px, 100%);\n}\n.overlays_smallForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_smallBody {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0 22px;\n}\n.overlays_confirmText {\n  margin: 0;\n  font-size: 14px;\n  line-height: 22px;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_note {\n  margin: 0;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n.overlays_dialogFooter {\n  flex: none;\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.overlays_outlineButton,\n.overlays_primaryButton,\n.overlays_dangerButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font-size: 13px;\n  line-height: 20px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.overlays_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.overlays_dangerButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.overlays_dangerButton:hover:not(:disabled) {\n  filter: brightness(1.08);\n}\n.overlays_outlineButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_primaryButton:hover:not(:disabled) {\n  background: var(--dsw-alias-button-primary-hover);\n}\n@media (max-width: 560px) {\n  .overlays_dialogHeader {\n    padding: 14px 16px 10px;\n  }\n  .overlays_catalogTools {\n    padding: 0 16px 12px;\n  }\n  .overlays_catalogScroll {\n    padding: 4px 16px 18px;\n  }\n  .overlays_coverGrid {\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    gap: 14px 12px;\n  }\n  .overlays_folderPath {\n    padding: 0 16px 10px;\n  }\n  .overlays_crumbs {\n    padding: 0 16px 8px;\n  }\n  .overlays_error {\n    margin: 0 16px 8px;\n  }\n  .overlays_dialogFooter {\n    padding: 12px 16px;\n  }\n  .overlays_smallBody {\n    padding: 0 16px;\n  }\n  .overlays_paletteHint {\n    display: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .overlays_coverItem {\n    transition: none;\n  }\n}\n";
+    const BOOKSHELF_STYLES = "/* src/ProjectCover.module.css */\n.ProjectCover_cover {\n  display: block;\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  width: 100%;\n  box-sizing: border-box;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 4%, transparent) 0 1px,\n      transparent 1px 3px),\n    repeating-linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 3%, transparent) 0 1px,\n      transparent 1px 3px);\n  text-align: start;\n  border-radius: 3px 10px 10px 3px;\n  container-type: inline-size;\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--print) 9%, transparent);\n}\n.ProjectCover_spine {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 9px;\n  z-index: 2;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 55%, var(--cloth)),\n      var(--cloth) 42%,\n      color-mix(in srgb, var(--print) 30%, var(--cloth)) 84%,\n      var(--cloth));\n  border-right: 1px solid color-mix(in srgb, var(--print) 24%, var(--cloth));\n}\n.ProjectCover_spine::before,\n.ProjectCover_spine::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  right: 0;\n  height: 2px;\n  background: color-mix(in srgb, var(--print) 34%, var(--cloth));\n  opacity: .55;\n}\n.ProjectCover_spine::before {\n  top: 15%;\n}\n.ProjectCover_spine::after {\n  bottom: 15%;\n}\n.ProjectCover_paper {\n  display: block;\n  height: 3px;\n  margin-left: 3px;\n  border-top: 1px solid color-mix(in srgb, var(--print) 32%, var(--cloth));\n  background: color-mix(in srgb, var(--cloth) 72%, var(--print));\n}\n.ProjectCover_face {\n  position: relative;\n  min-height: 148px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  box-sizing: border-box;\n  padding: 13px 30% 12px 20px;\n}\n.ProjectCover_title {\n  max-width: 100%;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow-wrap: anywhere;\n  margin: auto 0 2px;\n  padding-top: 10px;\n  font-family:\n    \"Iowan Old Style\",\n    \"Palatino Linotype\",\n    \"Songti SC\",\n    STSong,\n    SimSun,\n    Georgia,\n    serif;\n  font-size: 25px;\n  font-weight: 500;\n  line-height: 1.12;\n  letter-spacing: -.015em;\n  text-wrap: balance;\n}\n.ProjectCover_imprint,\n.ProjectCover_caption,\n.ProjectCover_alias {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-family: inherit;\n  font-size: 11px;\n  line-height: 16px;\n}\n.ProjectCover_imprint {\n  padding-bottom: 3px;\n  border-bottom: 1px solid color-mix(in srgb, var(--print) 42%, transparent);\n  letter-spacing: .02em;\n}\n.ProjectCover_alias {\n  margin: 1px 0 2px;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 17px;\n  opacity: .86;\n}\n.ProjectCover_caption {\n  font-variant-numeric: tabular-nums;\n  opacity: .85;\n}\n.ProjectCover_print {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  isolation: isolate;\n  color: var(--print);\n}\n.ProjectCover_cover > .ProjectCover_print {\n  left: auto;\n  width: 32%;\n}\n.ProjectCover_print::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: var(--print);\n  opacity: .12;\n  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%);\n}\n.ProjectCover_print::after {\n  content: \"\";\n  position: absolute;\n  inset: auto 8% 8% 17%;\n  height: 3%;\n  border-block: 1px solid currentColor;\n  opacity: .4;\n}\n.ProjectCover_plate,\n.ProjectCover_offset {\n  position: absolute;\n  display: grid;\n  place-items: center;\n  inset: 13% 2% 14% 0;\n  transform: rotate(-9deg);\n}\n.ProjectCover_offset {\n  transform: translate(4%, 5%) rotate(-9deg);\n  opacity: .18;\n}\n.ProjectCover_print svg {\n  width: 100%;\n  height: 100%;\n}\n.ProjectCover_mini {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  overflow: hidden;\n  border-radius: 2px 5px 5px 2px;\n  color: var(--print);\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow:\n    inset 0 0 0 1px color-mix(in srgb, var(--print) 12%, transparent),\n    inset 0 -2px 0 color-mix(in srgb, var(--cloth) 62%, var(--print)),\n    0 1px 2px #0003;\n}\n.ProjectCover_mini::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 2px 0;\n  width: 16%;\n  z-index: 1;\n  background:\n    linear-gradient(\n      90deg,\n      color-mix(in srgb, var(--print) 46%, var(--cloth)),\n      var(--cloth) 55%,\n      color-mix(in srgb, var(--print) 26%, var(--cloth)));\n}\n.ProjectCover_mini > .ProjectCover_print {\n  inset: 6% 8% 10% 24%;\n}\n.ProjectCover_signal {\n  position: absolute;\n  top: 5px;\n  inset-inline-end: 5px;\n  z-index: 3;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--print);\n  color: var(--cloth);\n  font-size: 10px;\n  line-height: 15px;\n  font-variant-numeric: tabular-nums;\n}\n@container (max-width: 215px) {\n  .ProjectCover_face {\n    min-height: 138px;\n    padding-inline-start: 16px;\n    padding-right: 29%;\n  }\n  .ProjectCover_title {\n    font-size: 21px;\n  }\n}\n\n/* src/modal.module.css */\n.modal_root {\n  pointer-events: auto;\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: max(24px, var(--dsh-frame-overlay-top, 24px)) 24px;\n}\n.modal_root[data-align=top] {\n  align-items: flex-start;\n  padding-top: max(12vh, 64px);\n}\n.modal_mask {\n  position: absolute;\n  inset: var(--dsh-frame-chrome-top, 0px) 0 0;\n  background: var(--dsw-alias-bg-mask-1);\n  backdrop-filter: var(--dsw-mask-blur);\n  animation: modal_bookshelfFade var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n}\n.modal_dialog {\n  box-sizing: border-box;\n  position: relative;\n  z-index: 1;\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n  max-height: 100%;\n  width: min(420px, 100%);\n  overflow: hidden;\n  border: 0;\n  border-radius: var(--dsw-radius-lg, 16px);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: var(--dsw-elevation-prominent, 0 8px 30px #0004);\n  animation: modal_bookshelfDialog var(--ds-transition-duration, .2s) var(--ds-ease-in-out, ease);\n  outline: none;\n}\n.modal_dialog:focus-visible {\n  outline: none;\n}\n@keyframes modal_bookshelfFade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@keyframes modal_bookshelfDialog {\n  from {\n    opacity: 0;\n    transform: translateY(4px) scale(.985);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .modal_mask,\n  .modal_dialog {\n    animation: none;\n  }\n}\n\n/* src/project-appearance.module.css */\n.project_appearance_dialog {\n  width: min(880px, 100%);\n}\n.project_appearance_dialogForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.project_appearance_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 18px 22px 12px;\n}\n.project_appearance_dialogHeader h2 {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n}\n.project_appearance_closeButton {\n  flex: none;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.project_appearance_workbench {\n  display: grid;\n  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);\n  min-height: 0;\n  overflow: auto;\n  border-block: 1px solid var(--dsw-alias-border-l2);\n}\n.project_appearance_preview {\n  box-sizing: border-box;\n  min-width: 0;\n  padding: 20px 18px;\n  border-inline-end: 1px solid var(--dsw-alias-border-l2);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_previewEyebrow {\n  display: block;\n  margin-bottom: 14px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_proof {\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 4px 0 -1px color-mix(in srgb, var(--print) 36%, var(--cloth)), 0 12px 22px -14px #0009;\n}\n.project_appearance_directory {\n  display: grid;\n  gap: 3px;\n  margin-top: 20px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.project_appearance_folderName {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 500;\n  user-select: text;\n}\n.project_appearance_folderPath {\n  display: block;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n  user-select: text;\n}\n.project_appearance_editor {\n  min-width: 0;\n  padding: 18px 22px;\n}\n.project_appearance_form {\n  display: grid;\n  gap: 14px;\n}\n.project_appearance_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  margin: 0;\n  border: 0;\n}\n.project_appearance_label {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n}\n.project_appearance_field > legend {\n  margin-bottom: 6px;\n  padding: 0;\n}\n.project_appearance_legendValue {\n  margin-inline-start: 2px;\n  color: var(--dsw-alias-label-tertiary);\n  font-weight: 400;\n}\n.project_appearance_input {\n  box-sizing: border-box;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  outline: none;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n}\n.project_appearance_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.project_appearance_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n  cursor: default;\n}\n.project_appearance_nameRow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.project_appearance_nameRow .project_appearance_input {\n  flex: 1;\n  min-width: 0;\n}\n.project_appearance_textButton {\n  flex: none;\n  height: 28px;\n  padding: 0 6px;\n  border: 0;\n  border-radius: var(--dsw-radius-xs);\n  background: transparent;\n  color: var(--dsw-alias-link, var(--dsw-alias-state-business-primary));\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_swatches {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px 3px;\n}\n.project_appearance_swatch {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 1px solid transparent;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--print);\n  cursor: pointer;\n}\n.project_appearance_swatchPaint {\n  position: absolute;\n  inset: 4px;\n  border-radius: 50%;\n  background-color: var(--cloth);\n  background-image:\n    repeating-linear-gradient(\n      0deg,\n      color-mix(in srgb, var(--print) 5%, transparent) 0 1px,\n      transparent 1px 2px);\n  box-shadow: inset 0 0 0 1px #0001;\n}\n.project_appearance_swatch svg {\n  position: relative;\n}\n.project_appearance_swatch[aria-pressed=true] {\n  border-color: var(--dsw-alias-label-primary);\n}\n.project_appearance_icons {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  gap: 5px;\n}\n.project_appearance_iconOption {\n  min-width: 0;\n  display: grid;\n  grid-template-rows: 30px auto;\n  justify-items: center;\n  align-items: center;\n  gap: 2px;\n  padding: 4px 2px 3px;\n  border: 1px solid transparent;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 16px;\n  cursor: pointer;\n}\n.project_appearance_iconOption > span:last-child {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.project_appearance_iconOption[aria-pressed=true] {\n  border-color: var(--dsw-alias-state-business-primary);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_sample {\n  width: 24px;\n  height: 30px;\n}\n.project_appearance_categoryChips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.project_appearance_categoryChip {\n  height: 24px;\n  padding: 0 9px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 22px;\n  cursor: pointer;\n}\n.project_appearance_categoryChip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_compactRow {\n  display: grid;\n  grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr);\n  gap: 16px;\n  align-items: start;\n}\n.project_appearance_segmented {\n  display: flex;\n  gap: 2px;\n  padding: 2px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n}\n.project_appearance_segment {\n  flex: 1;\n  min-width: 0;\n  height: 26px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: calc(var(--dsw-radius-sm) - 2px);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_segment[aria-pressed=true] {\n  background: var(--dsw-alias-interactive-bg-active, var(--dsw-alias-interactive-bg-hover));\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchRow {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  min-height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n.project_appearance_switchText {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_switchTrack {\n  position: relative;\n  flex: none;\n  margin-inline-start: auto;\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n  background: var(--dsw-alias-border-l2);\n  transition: background-color var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchThumb {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--dsw-alias-switch-thumb, #fff);\n  box-shadow: 0 1px 2px #0003;\n  transition: transform var(--ds-transition-duration-fast, .1s) var(--ds-ease-in-out, ease);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchTrack {\n  background: var(--dsw-alias-state-business-primary);\n}\n.project_appearance_switchRow[aria-checked=true] .project_appearance_switchThumb {\n  transform: translateX(14px);\n}\n.project_appearance_error {\n  margin-top: 12px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 12px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n.project_appearance_dialogFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.project_appearance_removeButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 32px;\n  margin-inline-end: auto;\n  padding: 0 10px;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n.project_appearance_outlineButton,\n.project_appearance_primaryButton,\n.project_appearance_removeConfirmButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.project_appearance_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.project_appearance_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.project_appearance_removeConfirmButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.project_appearance_removeConfirm {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 12px 22px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent);\n}\n.project_appearance_removeConfirm p {\n  margin: 0;\n  margin-inline-end: auto;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-primary);\n}\n.project_appearance_removeActions {\n  display: flex;\n  flex: none;\n  gap: 8px;\n}\n.project_appearance_form button:disabled,\n.project_appearance_closeButton:disabled,\n.project_appearance_switchRow:disabled,\n.project_appearance_textButton:disabled {\n  cursor: default;\n  opacity: .5;\n}\n.project_appearance_form button:focus-visible,\n.project_appearance_closeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.project_appearance_input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: hover) {\n  .project_appearance_closeButton:hover,\n  .project_appearance_textButton:hover,\n  .project_appearance_iconOption:hover,\n  .project_appearance_segment:hover:not([aria-pressed=true]),\n  .project_appearance_categoryChip:hover {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_iconOption[aria-pressed=true]:hover {\n    background: transparent;\n  }\n  .project_appearance_outlineButton:hover:not(:disabled) {\n    background: var(--dsw-alias-interactive-bg-hover);\n  }\n  .project_appearance_primaryButton:hover:not(:disabled) {\n    background: var(--dsw-alias-button-primary-hover);\n  }\n  .project_appearance_removeButton:hover:not(:disabled) {\n    background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n  }\n  .project_appearance_removeConfirmButton:hover:not(:disabled) {\n    filter: brightness(1.08);\n  }\n}\n@media (max-width: 680px) {\n  .project_appearance_workbench {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_preview {\n    display: grid;\n    grid-template-columns: minmax(140px, 1.4fr) minmax(0, 1fr);\n    align-items: center;\n    gap: 6px 14px;\n    padding: 12px 17px;\n    border-inline-end: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l2);\n  }\n  .project_appearance_previewEyebrow {\n    grid-column: 2;\n    align-self: end;\n    margin: 0;\n  }\n  .project_appearance_proof {\n    grid-column: 1;\n    grid-row: 1 / 3;\n  }\n  .project_appearance_directory {\n    grid-column: 2;\n    align-self: start;\n    margin: 0;\n    max-height: 74px;\n    overflow: auto;\n  }\n  .project_appearance_editor {\n    padding: 14px 17px;\n  }\n  .project_appearance_dialogHeader,\n  .project_appearance_dialogFooter {\n    padding: 10px 16px;\n  }\n  .project_appearance_removeConfirm {\n    flex-wrap: wrap;\n    padding: 10px 16px;\n  }\n}\n@media (max-width: 560px) {\n  .project_appearance_icons {\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n  }\n  .project_appearance_compactRow {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .project_appearance_editor {\n    padding-inline: 12px;\n  }\n  .project_appearance_preview {\n    grid-template-columns: minmax(130px, 1.5fr) minmax(0, 1fr);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .project_appearance_switchTrack,\n  .project_appearance_switchThumb {\n    transition: none;\n  }\n}\n\n/* src/shelf.module.css */\n.shelf_shelf {\n  box-sizing: border-box;\n  min-width: 0;\n  flex: none;\n  max-height: 100cqh;\n  display: flex;\n  flex-direction: column;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_shelf button {\n  font: inherit;\n  color: inherit;\n  border: 0;\n  background: transparent;\n  cursor: pointer;\n}\n.shelf_shelf button:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.shelf_header {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 4px 2px 6px 8px;\n}\n.shelf_searchTrigger {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  height: 32px;\n  padding: 0 6px 0 9px;\n  border-radius: var(--dsw-radius-md);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l2);\n  color: var(--dsw-alias-label-secondary);\n  text-align: start;\n  transition: background-color 140ms var(--ds-ease-in-out, ease), box-shadow 140ms var(--ds-ease-in-out, ease);\n}\n.shelf_searchTrigger:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l4);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_searchTriggerText {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_searchTrigger:hover .shelf_searchTriggerText {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_kbd {\n  flex: none;\n  display: inline-grid;\n  place-items: center;\n  min-width: 19px;\n  height: 19px;\n  padding: 0 5px;\n  box-sizing: border-box;\n  border-radius: 5px;\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 10%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n  font-family:\n    ui-monospace,\n    SFMono-Regular,\n    Menlo,\n    Consolas,\n    monospace;\n  font-size: 11px;\n  line-height: 1;\n}\n.shelf_headerActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_statusStrip {\n  flex: none;\n  display: flex;\n  align-items: center;\n  padding: 0 10px 5px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_statusStrip .shelf_activity {\n  gap: 8px;\n}\n.shelf_statusStrip .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_iconButton {\n  width: 28px;\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_iconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  padding: 0 8px 14px;\n}\n@container scroll-state(scrollable: bottom) {\n  .shelf_scroll {\n    overflow-y: hidden;\n  }\n}\n.shelf_shelf[data-wide=false] {\n  align-items: center;\n  gap: 4px;\n  padding: 2px 0;\n}\n.shelf_shelf[data-wide=false] .shelf_railButton {\n  width: 36px;\n  height: 36px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-md);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_shelf[data-wide=false] .shelf_railButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_activity {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  line-height: 16px;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n.shelf_activityItem {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n.shelf_spinner {\n  display: inline-block;\n  flex: none;\n  width: 10px;\n  height: 10px;\n  box-sizing: border-box;\n  border: 1.5px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: shelf_bookshelfSpin .85s linear infinite;\n}\n.shelf_waitingDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n.shelf_unreadDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_signalDot {\n  display: inline-block;\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n}\n@keyframes shelf_bookshelfSpin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n.shelf_bookSection {\n  position: relative;\n  min-width: 0;\n}\n.shelf_bookSection + .shelf_bookSection {\n  margin-top: 2px;\n}\n.shelf_bookRow {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-md);\n  transition: background-color 120ms var(--ds-ease-in-out, ease);\n}\n.shelf_bookRow:hover,\n.shelf_bookRow:focus-within {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_bookSection[data-current] .shelf_bookRow::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 11px;\n  bottom: 11px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n  z-index: 1;\n}\n.shelf_bookToggle {\n  flex: 1;\n  min-width: 0;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 6px 4px 6px 6px;\n  border-radius: var(--dsw-radius-md);\n  text-align: start;\n}\n.shelf_bookSection[data-expanded] .shelf_bookRow {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_miniSlot {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.shelf_bookText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.shelf_bookLine {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n}\n.shelf_bookName {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13.5px;\n  line-height: 19px;\n  font-weight: 500;\n}\n.shelf_bookTime {\n  flex: none;\n  font-size: 11px;\n  line-height: 16px;\n  font-weight: 400;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-tertiary);\n  transition: opacity 120ms var(--ds-ease-in-out, ease);\n}\n.shelf_bookQuick {\n  position: absolute;\n  inset-inline-end: 34px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 24px;\n  height: 24px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 120ms var(--ds-ease-in-out, ease);\n}\n.shelf_bookRow[data-quick]:hover .shelf_bookQuick,\n.shelf_bookRow[data-quick]:focus-within .shelf_bookQuick {\n  opacity: 1;\n  pointer-events: auto;\n}\n.shelf_bookRow[data-quick]:hover .shelf_bookTime,\n.shelf_bookRow[data-quick]:focus-within .shelf_bookTime {\n  opacity: 0;\n}\n.shelf_bookQuick:hover {\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_bookMeta {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 16px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activity {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_bookRow .shelf_activityItem[data-running] {\n  color: var(--dsw-alias-state-business-primary);\n}\n.shelf_bookRow .shelf_activityItem[data-waiting] {\n  color: var(--dsw-alias-state-warn-primary);\n}\n.shelf_pinMark {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 14px;\n  height: 16px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n}\n.shelf_chevron {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 20px;\n  color: var(--dsw-alias-label-caption, var(--dsw-alias-label-tertiary));\n  transition: transform 150ms var(--ds-ease-in-out, ease);\n  pointer-events: none;\n}\n.shelf_chevron[data-open] {\n  transform: rotate(90deg);\n}\n.shelf_bookMenu {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  margin-inline-start: -2px;\n  margin-inline-end: 0;\n  opacity: .62;\n}\n.shelf_bookRow:hover .shelf_bookMenu,\n.shelf_bookRow:focus-within .shelf_bookMenu,\n.shelf_bookSection[data-expanded] .shelf_bookMenu,\n.shelf_bookMenu:focus-within {\n  opacity: 1;\n}\n.shelf_bookBody {\n  margin: 4px 0 8px;\n  padding: 8px 4px 6px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: var(--dsw-radius-md);\n  background: color-mix(in srgb, var(--cloth) 7%, var(--dsw-alias-bg-layer-1));\n  transform-origin: top;\n  animation: shelf_bookshelfOpen 160ms var(--ds-ease-in-out, ease);\n}\n@keyframes shelf_bookshelfOpen {\n  from {\n    opacity: 0;\n    transform: translateY(-3px);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n.shelf_tocHead {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 0 4px 4px 8px;\n}\n.shelf_tocTitle {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocActions {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n}\n.shelf_tocTextButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 7px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocTextButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_tocIconButton {\n  width: 26px;\n  height: 26px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_tocIconButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_chapters {\n  display: grid;\n  gap: 1px;\n}\n.shelf_chapter {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n  border-radius: var(--dsw-radius-sm);\n  transition: background-color 120ms var(--ds-ease-in-out, ease);\n}\n.shelf_chapter:hover,\n.shelf_chapter:focus-within,\n.shelf_chapter[data-current] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_chapterOpen {\n  flex: 1;\n  min-width: 0;\n  min-height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 2px 6px 9px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  font-size: 13px;\n  line-height: 20px;\n}\n.shelf_chapterTitle {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_chapter[data-current] .shelf_chapterTitle {\n  font-weight: 500;\n}\n.shelf_chapter[data-current]::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 7px;\n  bottom: 7px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-state-business-primary);\n}\n.shelf_chapter[data-archived] .shelf_chapterTitle {\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterState {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_chapterState .shelf_spinner {\n  color: var(--dsw-alias-state-business-primary);\n}\n.shelf_chapter .shelf_waitingDot {\n  background: var(--dsw-alias-state-warn-primary);\n}\n.shelf_chapterTime {\n  font-size: 12px;\n  line-height: 16px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  margin-inline-end: 1px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_chapterActions {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 2px;\n  min-width: 18px;\n  padding-inline-end: 2px;\n  opacity: .55;\n}\n.shelf_chapter:hover .shelf_chapterActions,\n.shelf_chapter:focus-within .shelf_chapterActions {\n  opacity: 1;\n}\n.shelf_rowIconButton {\n  width: 24px;\n  height: 24px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_rowIconButton:hover {\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_rowError {\n  position: absolute;\n  inset-inline-start: 8px;\n  bottom: 1px;\n  z-index: 1;\n  max-width: calc(100% - 16px);\n  padding: 0 4px;\n  border-radius: var(--dsw-radius-xs);\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n  line-height: 12px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.shelf_bookFoot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  padding: 4px 4px 0;\n}\n.shelf_footButton {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.shelf_footButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.shelf_footButton[aria-pressed=true] {\n  color: var(--dsw-alias-label-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\n}\n.shelf_message {\n  margin: 0;\n  padding: 4px 9px 6px;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.shelf_empty {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 18px 8px;\n}\n.shelf_emptyAction {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 30px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.shelf_emptyAction:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_error {\n  margin: 8px 6px 0;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.shelf_modeButton {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 32px;\n  padding: 5px 8px;\n  border: 0;\n  border-radius: var(--dsw-radius-md);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 17px;\n  cursor: pointer;\n}\n.shelf_modeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.shelf_modeButton:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n@media (hover: none) {\n  .shelf_bookRow[data-quick] .shelf_bookTime {\n    display: none;\n  }\n  .shelf_bookQuick {\n    position: static;\n    transform: none;\n    opacity: 1;\n    pointer-events: auto;\n    margin-inline-start: 2px;\n  }\n  .shelf_bookMenu {\n    opacity: 1;\n  }\n  .shelf_chapterActions {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .shelf_spinner {\n    animation: none;\n  }\n  .shelf_chevron,\n  .shelf_bookRow,\n  .shelf_bookTime,\n  .shelf_bookQuick,\n  .shelf_searchTrigger,\n  .shelf_chapter {\n    transition: none;\n  }\n  .shelf_bookBody {\n    animation: none;\n  }\n}\n\n/* src/overlays.module.css */\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button {\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:focus-visible,\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) input:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n:where(.overlays_paletteDialog, .overlays_catalogDialog, .overlays_folderDialog, .overlays_smallDialog) button:disabled {\n  cursor: default;\n  opacity: .45;\n}\n.overlays_dialogHeader {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 18px 22px 12px;\n}\n.overlays_dialogHeader h2 {\n  display: flex;\n  align-items: baseline;\n  gap: 10px;\n  margin: 0;\n  font-size: 16px;\n  font-weight: 500;\n  line-height: 24px;\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_dialogHeader h2 small {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_closeButton {\n  flex: none;\n  width: 30px;\n  height: 30px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_closeButton:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogDialog {\n  width: min(960px, 100%);\n  max-height: min(840px, 100%);\n}\n.overlays_catalogTools {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 0 22px 14px;\n}\n.overlays_catalogToolRow {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.overlays_searchBox {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_sortWrap {\n  position: relative;\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n}\n.overlays_sortSelect {\n  appearance: none;\n  height: 36px;\n  padding: 0 30px 0 11px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-md);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 17px;\n  cursor: pointer;\n  outline: none;\n}\n.overlays_sortSelect:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 1px;\n}\n.overlays_sortChevron {\n  position: absolute;\n  inset-inline-end: 10px;\n  pointer-events: none;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox:focus-within {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_searchBox input {\n  flex: 1;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n}\n.overlays_searchBox input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_searchBox input::-webkit-search-cancel-button,\n.overlays_searchBox input::-webkit-search-decoration,\n.overlays_paletteInput::-webkit-search-cancel-button,\n.overlays_paletteInput::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.overlays_clearSearch {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-xs);\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n.overlays_clearSearch:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_chipRow {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.overlays_chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 24px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_chipCount {\n  font-size: 11px;\n  line-height: 1;\n  font-variant-numeric: tabular-nums;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_chip[aria-pressed=true] .overlays_chipCount {\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_chip:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_chip[aria-pressed=true] {\n  border-color: transparent;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 16%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_catalogScroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 6px 22px 24px;\n  border-top: 1px solid var(--dsw-alias-border-l2);\n  scrollbar-width: thin;\n}\n.overlays_coverGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));\n  gap: 20px 16px;\n  align-items: start;\n  padding-top: 16px;\n}\n.overlays_coverItem {\n  position: relative;\n  min-width: 0;\n}\n.overlays_coverOpen {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border-radius: 3px 10px 10px 3px;\n  box-shadow: 0 6px 14px -10px #0008, 0 2px 3px #0003;\n  text-align: start;\n  transition: transform 140ms var(--ds-ease-in-out, ease), box-shadow 140ms var(--ds-ease-in-out, ease);\n}\n.overlays_coverOpen:focus-visible {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 3px;\n}\n.overlays_coverItem:hover .overlays_coverOpen {\n  transform: translateY(-2px);\n  box-shadow: 0 12px 22px -12px #0009, 0 3px 5px #0003;\n}\n.overlays_coverItem[data-current] .overlays_coverOpen {\n  outline: 2px solid var(--dsw-alias-state-business-primary);\n  outline-offset: 3px;\n}\n.overlays_coverBadges {\n  position: absolute;\n  top: 7px;\n  inset-inline-end: 7px;\n  z-index: 2;\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--print);\n}\n.overlays_coverPin {\n  display: inline-grid;\n  place-items: center;\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--cloth) 84%, transparent);\n  box-shadow: 0 1px 2px #0002;\n}\n.overlays_coverMenu {\n  display: inline-flex;\n  align-items: center;\n}\n.overlays_coverMenu button {\n  width: 24px;\n  height: 24px;\n  margin: 0;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--cloth) 84%, transparent);\n  color: var(--print);\n  box-shadow: 0 1px 2px #0002;\n}\n.overlays_coverMenu button:hover {\n  background: var(--cloth);\n  color: var(--print);\n}\n.overlays_addBook {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  min-height: 149px;\n  padding: 14px 12px;\n  border: 1px dashed var(--dsw-alias-border-l3);\n  border-radius: 3px 10px 10px 3px;\n  color: var(--dsw-alias-label-secondary);\n  text-align: center;\n  cursor: pointer;\n}\n.overlays_addBook:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_addBookMark {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 12%, transparent);\n  margin-bottom: 2px;\n}\n.overlays_addBook strong {\n  font-size: 13px;\n  font-weight: 500;\n}\n.overlays_addBookHint {\n  font-size: 12px;\n  line-height: 1.5;\n  opacity: .8;\n}\n.overlays_empty {\n  margin: 0;\n  padding: 28px 10px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_catalogEmpty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  padding: 34px 10px;\n}\n.overlays_catalogEmpty .overlays_empty {\n  padding: 0;\n}\n.overlays_clearFilters {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 12px;\n  border: 0.5px solid var(--dsw-alias-border-l3);\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  cursor: pointer;\n}\n.overlays_clearFilters:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteDialog {\n  width: min(640px, 100%);\n  max-height: min(640px, 100%);\n}\n.overlays_paletteInputRow {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 14px 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  color: var(--dsw-alias-label-tertiary);\n  transition: border-color 140ms var(--ds-ease-in-out, ease);\n}\n.overlays_paletteInputRow:focus-within {\n  border-bottom-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 55%, transparent);\n}\n.overlays_paletteInput {\n  flex: 1;\n  min-width: 0;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  outline: none;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 15px;\n  line-height: 22px;\n}\n.overlays_paletteInput::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteInput:focus-visible {\n  outline: none;\n}\n.overlays_paletteClose {\n  flex: none;\n  width: 28px;\n  height: 28px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_paletteClose:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteResults {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 8px;\n  scrollbar-width: thin;\n}\n.overlays_paletteSection + .overlays_paletteSection {\n  margin-top: 6px;\n}\n.overlays_paletteSectionTitle {\n  padding: 8px 10px 4px;\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  letter-spacing: .02em;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteRow {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 7px 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  cursor: pointer;\n}\n.overlays_paletteRow[data-active] {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_paletteRow .overlays_spinner {\n  color: var(--dsw-alias-state-business-primary);\n}\n.overlays_paletteRow .overlays_waitingDot {\n  background: var(--dsw-alias-state-warn-primary);\n}\n.overlays_commandIcon {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: grid;\n  place-items: center;\n  border-radius: var(--dsw-radius-sm);\n  background: color-mix(in srgb, var(--dsw-alias-label-secondary) 10%, transparent);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_resultMini {\n  flex: none;\n  width: 24px;\n  height: 32px;\n  display: block;\n}\n.overlays_resultText {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n.overlays_resultTitle {\n  font-size: 13px;\n  line-height: 19px;\n  color: var(--dsw-alias-label-primary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultMeta {\n  font-size: 12px;\n  line-height: 16px;\n  color: var(--dsw-alias-label-tertiary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_resultSnippet {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_paletteNote {\n  padding: 6px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteEmpty {\n  margin: 0;\n  padding: 28px 12px;\n  text-align: center;\n  font-size: 13px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteFooter {\n  flex: none;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 14px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n.overlays_paletteHint {\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_paletteGallery {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  padding: 0 8px;\n  border-radius: var(--dsw-radius-sm);\n  font-size: 12px;\n  color: var(--dsw-alias-label-secondary);\n  white-space: nowrap;\n}\n.overlays_paletteGallery:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_mark {\n  padding: 0 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent);\n  color: inherit;\n}\n.overlays_folderDialog {\n  width: min(620px, 100%);\n  max-height: min(720px, 100%);\n}\n.overlays_folderForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_folderPath {\n  display: grid;\n  gap: 6px;\n  padding: 0 22px 12px;\n}\n.overlays_fieldLabel {\n  font-size: 12px;\n  line-height: 17px;\n  font-weight: 500;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathRow {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.overlays_pathButton {\n  flex: none;\n  width: 32px;\n  height: 32px;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_pathButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_input {\n  box-sizing: border-box;\n  flex: 1;\n  min-width: 0;\n  width: 100%;\n  height: 34px;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l4);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 13px;\n  line-height: 20px;\n  outline: none;\n}\n.overlays_input::placeholder {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_input:focus {\n  border-color: var(--dsw-alias-state-business-primary);\n}\n.overlays_input:disabled {\n  color: var(--dsw-alias-label-dimmed);\n}\n.overlays_crumbs {\n  flex: none;\n  display: flex;\n  flex-wrap: nowrap;\n  gap: 2px;\n  overflow-x: auto;\n  padding: 0 22px 10px;\n  scrollbar-width: thin;\n}\n.overlays_crumb {\n  flex: none;\n  max-width: 180px;\n  height: 26px;\n  padding: 0 6px;\n  border-radius: var(--dsw-radius-xs);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_crumb:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n.overlays_folderList {\n  flex: 1;\n  min-height: 90px;\n  max-height: 40vh;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 4px 12px;\n  border-block: 1px solid var(--dsw-alias-border-l1);\n  scrollbar-width: thin;\n}\n.overlays_folderRow {\n  width: 100%;\n  height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 0 10px;\n  border-radius: var(--dsw-radius-sm);\n  text-align: start;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  cursor: pointer;\n}\n.overlays_folderRow:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_folderRow span {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.overlays_folderRow svg:last-child {\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_folderRow svg:first-child {\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_folderEmpty {\n  margin: 0;\n  padding: 22px 10px;\n  text-align: center;\n  font-size: 12px;\n  color: var(--dsw-alias-label-tertiary);\n}\n.overlays_error {\n  margin: 0 22px 10px;\n  font-size: 12px;\n  line-height: 17px;\n  color: var(--dsw-alias-state-error-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_smallDialog {\n  width: min(420px, 100%);\n}\n.overlays_smallForm {\n  display: flex;\n  flex-direction: column;\n  min-height: 0;\n}\n.overlays_smallBody {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0 22px;\n}\n.overlays_confirmText {\n  margin: 0;\n  font-size: 14px;\n  line-height: 22px;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n.overlays_note {\n  margin: 0;\n  font-size: 12px;\n  line-height: 18px;\n  color: var(--dsw-alias-label-secondary);\n}\n.overlays_field {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n.overlays_dialogFooter {\n  flex: none;\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 14px 22px;\n}\n.overlays_outlineButton,\n.overlays_primaryButton,\n.overlays_dangerButton {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 32px;\n  padding: 0 14px;\n  border-radius: var(--dsw-radius-md);\n  font-size: 13px;\n  line-height: 20px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n.overlays_outlineButton {\n  border: 0.5px solid transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-border-l3);\n}\n.overlays_primaryButton {\n  border: 0;\n  background: var(--dsw-alias-button-primary-fill);\n  color: var(--dsw-alias-label-primary-foreground);\n}\n.overlays_dangerButton {\n  border: 0;\n  background: var(--dsw-alias-state-error-primary);\n  color: #fff;\n}\n.overlays_dangerButton:hover:not(:disabled) {\n  filter: brightness(1.08);\n}\n.overlays_outlineButton:hover:not(:disabled) {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n.overlays_primaryButton:hover:not(:disabled) {\n  background: var(--dsw-alias-button-primary-hover);\n}\n@media (max-width: 560px) {\n  .overlays_dialogHeader {\n    padding: 14px 16px 10px;\n  }\n  .overlays_catalogTools {\n    padding: 0 16px 12px;\n  }\n  .overlays_catalogScroll {\n    padding: 4px 16px 18px;\n  }\n  .overlays_coverGrid {\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    gap: 14px 12px;\n  }\n  .overlays_folderPath {\n    padding: 0 16px 10px;\n  }\n  .overlays_crumbs {\n    padding: 0 16px 8px;\n  }\n  .overlays_error {\n    margin: 0 16px 8px;\n  }\n  .overlays_dialogFooter {\n    padding: 12px 16px;\n  }\n  .overlays_smallBody {\n    padding: 0 16px;\n  }\n  .overlays_paletteHint {\n    display: none;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .overlays_coverOpen {\n    transition: none;\n  }\n  .overlays_paletteInputRow {\n    transition: none;\n  }\n}\n";
     var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -112,6 +112,7 @@ var IconPanel = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Icon, { 
 ] });
 var IconCheck = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m5 12.5 4.5 4.5L19 7.5" }) });
 var IconArrowLeft = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M19 12H5m6-6-6 6 6 6" }) });
+var IconChevronDown = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { ...props, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m5.5 9 6.5 6.5L18.5 9" }) });
 var Motif = ({ size = 16, children, ...rest }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
   "svg",
   {
@@ -352,6 +353,7 @@ var zh = {
   "shelf.mode": "书架模式",
   "shelf.gallery": "封面墙",
   "shelf.search": "搜索项目或会话",
+  "shelf.searchField": "搜索项目或会话",
   "shelf.add": "添加项目",
   "shelf.addHint": "选择文件夹，装帧封面",
   "shelf.rail": "项目书架",
@@ -365,6 +367,7 @@ var zh = {
   "shelf.unarchiveView": "返回会话",
   "shelf.restore": "恢复会话",
   "shelf.newSession": "新会话",
+  "shelf.newSessionIn": "在“{name}”里新建会话",
   "shelf.count": "{n} 个会话",
   "shelf.countOne": "{n} 个会话",
   "shelf.countCompact": "{n} 会话",
@@ -401,6 +404,13 @@ var zh = {
   "shelf.clearSearch": "清除搜索",
   "shelf.clearFilters": "清除筛选",
   "shelf.openGallery": "浏览封面墙",
+  "shelf.galleryHint": "展开全部大书封",
+  "shelf.nativeHint": "切换到原版工作区列表",
+  "shelf.commands": "快捷操作",
+  "shelf.sortLabel": "排序方式",
+  "shelf.sortDefault": "默认顺序",
+  "shelf.sortRecent": "最近活跃",
+  "shelf.sortName": "按名称",
   "shelf.path": "项目文件夹路径",
   "shelf.chooseFolder": "浏览文件夹",
   "shelf.useFolder": "使用此文件夹",
@@ -486,6 +496,7 @@ var en = {
   "shelf.mode": "Bookshelf mode",
   "shelf.gallery": "Cover wall",
   "shelf.search": "Search projects and conversations",
+  "shelf.searchField": "Search…",
   "shelf.add": "Add project",
   "shelf.addHint": "Choose a folder and design its cover",
   "shelf.rail": "Project bookshelf",
@@ -499,6 +510,7 @@ var en = {
   "shelf.unarchiveView": "Back to conversations",
   "shelf.restore": "Restore conversation",
   "shelf.newSession": "New conversation",
+  "shelf.newSessionIn": "New conversation in “{name}”",
   "shelf.count": "{n} conversations",
   "shelf.countOne": "{n} conversation",
   "shelf.countCompact": "{n} chats",
@@ -535,6 +547,13 @@ var en = {
   "shelf.clearSearch": "Clear search",
   "shelf.clearFilters": "Clear filters",
   "shelf.openGallery": "Browse the cover wall",
+  "shelf.galleryHint": "Browse every cover at full size",
+  "shelf.nativeHint": "Switch to the original workspace list",
+  "shelf.commands": "Quick actions",
+  "shelf.sortLabel": "Sort by",
+  "shelf.sortDefault": "Default order",
+  "shelf.sortRecent": "Recently active",
+  "shelf.sortName": "Name",
   "shelf.path": "Project folder path",
   "shelf.chooseFolder": "Browse folders",
   "shelf.useFolder": "Use this folder",
@@ -754,6 +773,15 @@ function coverText(t, { category = "", status = "developing", hasProject = true,
 function categoryList(books) {
   return [...new Set(books.map((book) => book.category).filter(Boolean))];
 }
+function sortBooks(books, mode = "default") {
+  if (mode !== "recent" && mode !== "name") return books;
+  const collator = new Intl.Collator(void 0, { numeric: true, sensitivity: "base" });
+  const compare = mode === "recent" ? (a, b) => (b.lastActiveAt ?? 0) - (a.lastActiveAt ?? 0) || collator.compare(a.name, b.name) : (a, b) => collator.compare(a.name, b.name);
+  return [
+    ...books.filter((book) => book.pinned).sort(compare),
+    ...books.filter((book) => !book.pinned).sort(compare)
+  ];
+}
 function matchBook(book, query) {
   const needle = query.trim().toLocaleLowerCase();
   if (!needle) return true;
@@ -850,15 +878,39 @@ function ProjectAppearance({
   onChange,
   disabled = false,
   categories = [],
-  language = "zh-CN"
+  language = "zh-CN",
+  autoSelectName = false
 }) {
   const { t } = createCopy(language);
   const nameId = (0, import_react2.useId)();
   const categoryId = (0, import_react2.useId)();
   const categoryListId = (0, import_react2.useId)();
+  const nameSelected = (0, import_react2.useRef)(false);
   const suggestions = [...new Set(categories.map((category) => category.trim()).filter(Boolean))];
   const update = (key, next) => {
     onChange({ ...value, [key]: next });
+  };
+  const stepChoice = (event, items, current, key, apply2) => {
+    const moves = {
+      ArrowRight: 1,
+      ArrowDown: 1,
+      ArrowLeft: -1,
+      ArrowUp: -1
+    };
+    let next;
+    if (event.key === "Home") next = items[0];
+    else if (event.key === "End") next = items.at(-1);
+    else {
+      const delta = moves[event.key];
+      if (delta === void 0) return;
+      const index = Math.max(0, items.indexOf(current));
+      next = items[(index + delta + items.length) % items.length];
+    }
+    if (next === void 0) return;
+    event.preventDefault();
+    apply2(next);
+    const selector = key === "color" ? `[data-color="${next}"]` : `[data-icon="${next}"]`;
+    event.currentTarget.querySelector(selector)?.focus();
   };
   const showUnread = value.notifications === "all";
   const folder = defaultName || folderTitle("");
@@ -876,6 +928,12 @@ function ProjectAppearance({
             maxLength: 120,
             placeholder: defaultName || t("project.name.placeholder"),
             "data-modal-autofocus": true,
+            onFocus: (event) => {
+              if (autoSelectName && !nameSelected.current) {
+                nameSelected.current = true;
+                event.currentTarget.select();
+              }
+            },
             onChange: (event) => {
               update("name", event.target.value);
             }
@@ -900,49 +958,72 @@ function ProjectAppearance({
         t("project.color.label"),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.legendValue, children: t(`project.color.${value.color}`) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.swatches, children: coverColors.map((color) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-        "button",
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "div",
         {
-          type: "button",
-          className: project_appearance_default.swatch,
-          "data-color": color,
-          style: coverInk(color),
-          title: t(`project.color.${color}`),
-          "aria-label": t(`project.color.${color}`),
-          "aria-pressed": value.color === color,
-          disabled,
-          onClick: () => {
-            update("color", color);
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.swatchPaint }),
-            value.color === color && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IconCheck, { size: 13 })
-          ]
-        },
-        color
-      )) })
+          className: project_appearance_default.swatches,
+          onKeyDown: (event) => stepChoice(event, coverColors, value.color, "color", (next) => {
+            update("color", next);
+          }),
+          children: coverColors.map((color) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: project_appearance_default.swatch,
+              "data-color": color,
+              style: coverInk(color),
+              title: t(`project.color.${color}`),
+              "aria-label": t(`project.color.${color}`),
+              "aria-pressed": value.color === color,
+              disabled,
+              onClick: () => {
+                update("color", color);
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.swatchPaint }),
+                value.color === color && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(IconCheck, { size: 13 })
+              ]
+            },
+            color
+          ))
+        }
+      )
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: project_appearance_default.field, disabled, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { className: project_appearance_default.label, children: t("project.icon.label") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.icons, style: coverInk(value.color), children: coverIcons.map((icon) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-        "button",
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("legend", { className: project_appearance_default.label, children: [
+        t("project.icon.label"),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.legendValue, children: t(`project.icon.${value.icon}`) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        "div",
         {
-          type: "button",
-          className: project_appearance_default.iconOption,
-          title: t(`project.icon.${icon}`),
-          "aria-label": t(`project.icon.${icon}`),
-          "aria-pressed": value.icon === icon,
-          disabled,
-          onClick: () => {
-            update("icon", icon);
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.sample, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(MiniCover, { icon }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t(`project.icon.${icon}`) })
-          ]
-        },
-        icon
-      )) })
+          className: project_appearance_default.icons,
+          style: coverInk(value.color),
+          onKeyDown: (event) => stepChoice(event, coverIcons, value.icon, "icon", (next) => {
+            update("icon", next);
+          }),
+          children: coverIcons.map((icon) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: project_appearance_default.iconOption,
+              "data-icon": icon,
+              title: t(`project.icon.${icon}`),
+              "aria-label": t(`project.icon.${icon}`),
+              "aria-pressed": value.icon === icon,
+              disabled,
+              onClick: () => {
+                update("icon", icon);
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: project_appearance_default.sample, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(MiniCover, { icon }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: t(`project.icon.${icon}`) })
+              ]
+            },
+            icon
+          ))
+        }
+      )
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: project_appearance_default.field, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { className: project_appearance_default.label, htmlFor: categoryId, children: t("project.category.label") }),
@@ -1126,7 +1207,18 @@ function ProjectAppearanceDialogContent({
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: project_appearance_default.editor, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ProjectAppearance, { value, defaultName: folder, onChange: change, disabled: pending, language, categories }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              ProjectAppearance,
+              {
+                value,
+                defaultName: folder,
+                onChange: change,
+                disabled: pending,
+                language,
+                categories,
+                autoSelectName: mode === "create"
+              }
+            ),
             error !== null && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: project_appearance_default.error, role: "alert", children: error })
           ] })
         ] }),
@@ -1285,11 +1377,13 @@ async function chooseProjectDirectory({ desktop, uiWorkspace } = {}) {
 var shelf_default = {
   shelf: "shelf_shelf",
   header: "shelf_header",
-  heading: "shelf_heading",
-  headingLabel: "shelf_headingLabel",
+  searchTrigger: "shelf_searchTrigger",
+  searchTriggerText: "shelf_searchTriggerText",
+  kbd: "shelf_kbd",
+  headerActions: "shelf_headerActions",
+  statusStrip: "shelf_statusStrip",
   activity: "shelf_activity",
   activityItem: "shelf_activityItem",
-  headerActions: "shelf_headerActions",
   iconButton: "shelf_iconButton",
   scroll: "shelf_scroll",
   railButton: "shelf_railButton",
@@ -1306,11 +1400,13 @@ var shelf_default = {
   bookLine: "shelf_bookLine",
   bookName: "shelf_bookName",
   bookTime: "shelf_bookTime",
+  bookQuick: "shelf_bookQuick",
   bookMeta: "shelf_bookMeta",
   pinMark: "shelf_pinMark",
   chevron: "shelf_chevron",
   bookMenu: "shelf_bookMenu",
   bookBody: "shelf_bookBody",
+  bookshelfOpen: "shelf_bookshelfOpen",
   tocHead: "shelf_tocHead",
   tocTitle: "shelf_tocTitle",
   tocActions: "shelf_tocActions",
@@ -1343,14 +1439,23 @@ var overlays_default = {
   dialogHeader: "overlays_dialogHeader",
   closeButton: "overlays_closeButton",
   catalogTools: "overlays_catalogTools",
+  catalogToolRow: "overlays_catalogToolRow",
   searchBox: "overlays_searchBox",
+  sortWrap: "overlays_sortWrap",
+  sortSelect: "overlays_sortSelect",
+  sortChevron: "overlays_sortChevron",
   paletteInput: "overlays_paletteInput",
   clearSearch: "overlays_clearSearch",
   chipRow: "overlays_chipRow",
   chip: "overlays_chip",
+  chipCount: "overlays_chipCount",
   catalogScroll: "overlays_catalogScroll",
   coverGrid: "overlays_coverGrid",
   coverItem: "overlays_coverItem",
+  coverOpen: "overlays_coverOpen",
+  coverBadges: "overlays_coverBadges",
+  coverPin: "overlays_coverPin",
+  coverMenu: "overlays_coverMenu",
   addBook: "overlays_addBook",
   addBookMark: "overlays_addBookMark",
   addBookHint: "overlays_addBookHint",
@@ -1363,6 +1468,9 @@ var overlays_default = {
   paletteSection: "overlays_paletteSection",
   paletteSectionTitle: "overlays_paletteSectionTitle",
   paletteRow: "overlays_paletteRow",
+  spinner: "overlays_spinner",
+  waitingDot: "overlays_waitingDot",
+  commandIcon: "overlays_commandIcon",
   resultMini: "overlays_resultMini",
   resultText: "overlays_resultText",
   resultTitle: "overlays_resultTitle",
@@ -1486,7 +1594,7 @@ function Chapter({ session, archived, current, pinned, status, copy, actions, us
   const unread = !archived && !pending && !running && Boolean(status?.completionUnread);
   const when = formatWhen(copy.t, session.updatedAt, now);
   const stamp = fullDate(session.updatedAt, language);
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.chapter, "data-current": current || void 0, "data-archived": archived || void 0, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.chapter, "data-current": current || void 0, "data-chapter-current": current || void 0, "data-archived": archived || void 0, children: [
     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
       "button",
       {
@@ -1553,7 +1661,7 @@ function Highlight({ text, query }) {
   }
   return parts;
 }
-function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, searchSessions }) {
+function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose, onOpenBook, onOpenSession, onOpenGallery, onAddProject, onOpenNative, canAdd, searchSessions }) {
   const { t, language } = copy;
   const [query, setQuery] = (0, import_react3.useState)("");
   const [active, setActive] = (0, import_react3.useState)(0);
@@ -1563,7 +1671,36 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   const all = (0, import_react3.useMemo)(() => searchableSessions(books, archived), [books, archived]);
   const projectMatches = (0, import_react3.useMemo)(() => needle ? books.filter((book) => matchBook(book, query)).slice(0, 12) : [], [books, needle, query]);
   const localSessions = (0, import_react3.useMemo)(() => needle ? all.filter((row) => (row.session.title?.trim() || "").toLocaleLowerCase().includes(needle)).slice(0, 12) : [], [all, needle]);
-  const recent = (0, import_react3.useMemo)(() => needle ? [] : all.slice(0, 9), [all, needle]);
+  const recent = (0, import_react3.useMemo)(() => needle ? [] : all.slice(0, 6), [all, needle]);
+  const commands = (0, import_react3.useMemo)(() => {
+    const list = [];
+    if (canAdd) list.push({
+      id: "add-project",
+      label: t("shelf.add"),
+      hint: t("shelf.addHint"),
+      keywords: "add project folder new 添加 新建 项目 文件夹",
+      Icon: IconFolderPlus,
+      run: onAddProject
+    });
+    list.push({
+      id: "open-gallery",
+      label: t("shelf.gallery"),
+      hint: t("shelf.galleryHint"),
+      keywords: "gallery cover wall 封面墙 浏览 封面",
+      Icon: IconGallery,
+      run: onOpenGallery
+    });
+    list.push({
+      id: "native-workspace",
+      label: t("shelf.original"),
+      hint: t("shelf.nativeHint"),
+      keywords: "native original workspace 原版 工作区 切换",
+      Icon: IconPanel,
+      run: onOpenNative
+    });
+    return list;
+  }, [t, canAdd, onAddProject, onOpenGallery, onOpenNative]);
+  const commandMatches = (0, import_react3.useMemo)(() => needle ? commands.filter((command) => (command.label + " " + command.keywords).toLocaleLowerCase().includes(needle)) : commands, [commands, needle]);
   (0, import_react3.useEffect)(() => {
     const q = query.trim();
     if (!q || q.length < 2) {
@@ -1586,7 +1723,7 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
       }).catch(() => {
         if (alive && !controller.signal.aborted) setRemote({ query: q, status: "error", items: [], hasMore: false, failed: true });
       });
-    }, 300);
+    }, 200);
     return () => {
       alive = false;
       window.clearTimeout(timer);
@@ -1614,9 +1751,19 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   const sections = [];
   if (!needle) {
     if (recent.length) sections.push({ id: "recent", title: t("shelf.recent"), items: recent.map((row) => ({ kind: "session", row })) });
+    if (commandMatches.length) sections.push({
+      id: "commands",
+      title: t("shelf.commands"),
+      items: commandMatches.map((command) => ({ kind: "command", command }))
+    });
   } else {
     if (projectMatches.length) sections.push({ id: "projects", title: t("shelf.searchProject"), items: projectMatches.map((book) => ({ kind: "book", book })) });
     if (localSessions.length) sections.push({ id: "sessions", title: t("shelf.searchSession"), items: localSessions.map((row) => ({ kind: "session", row })) });
+    if (commandMatches.length) sections.push({
+      id: "commands",
+      title: t("shelf.commands"),
+      items: commandMatches.map((command) => ({ kind: "command", command }))
+    });
     const currentQuery = remote.query === query.trim();
     const searching = currentQuery && remote.status === "loading";
     const failed = currentQuery && remote.failed;
@@ -1642,6 +1789,7 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
   function activate(item) {
     if (!item) return;
     if (item.kind === "book") onOpenBook(item.book);
+    else if (item.kind === "command") item.command.run();
     else onOpenSession(item.row.session, item.row.book);
   }
   function onInputKeyDown(event) {
@@ -1728,6 +1876,33 @@ function SearchPalette({ books, sessions, archived, statuses, copy, now, onClose
               ]
             },
             book.key
+          );
+        }
+        if (item.kind === "command") {
+          const command = item.command;
+          const Icon2 = command.Icon;
+          return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              id: "bookshelf-search-option-" + index,
+              role: "option",
+              className: overlays_default.paletteRow,
+              "aria-selected": index === active,
+              "data-active": index === active || void 0,
+              onMouseMove: () => {
+                if (active !== index) setActive(index);
+              },
+              onClick: () => activate(item),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.commandIcon, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon2, { size: 15 }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.resultText, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultTitle, children: command.label }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.resultMeta, children: command.hint })
+                ] })
+              ]
+            },
+            command.id
           );
         }
         return sessionRow(item, index);
@@ -1952,6 +2127,9 @@ function ProjectActionDialog({ request, actions, copy, onRemoved, close }) {
             value: name,
             disabled: busy,
             maxLength: 120,
+            onFocus: (event) => {
+              event.currentTarget.select();
+            },
             onChange: (event) => {
               setName(event.target.value);
               setError("");
@@ -1988,6 +2166,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
   const [catalog, setCatalog] = (0, import_react3.useState)(false);
   const [catalogQuery, setCatalogQuery] = (0, import_react3.useState)("");
   const [catalogCategory, setCatalogCategory] = (0, import_react3.useState)("");
+  const [catalogSort, setCatalogSort] = (0, import_react3.useState)("default");
   const [searchOpen, setSearchOpen] = (0, import_react3.useState)(false);
   const [expandedKey, setExpandedKey] = (0, import_react3.useState)(void 0);
   const [archives, setArchives] = (0, import_react3.useState)(false);
@@ -2051,6 +2230,11 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     if (archives && expandedBook && expandedBook.archivedCount === 0) setArchives(false);
   }, [archives, expandedBook]);
   (0, import_react3.useEffect)(() => {
+    if (!expanded) return;
+    const row = [...rootRef.current?.querySelectorAll("[data-chapter-current]") ?? []].find((node) => node.closest("[data-book]")?.getAttribute("data-book") === expanded);
+    row?.scrollIntoView({ block: "nearest" });
+  }, [expanded, current, archives]);
+  (0, import_react3.useEffect)(() => {
     const onKeyDown = (event) => {
       if (event.key !== "/" || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
       const target = event.target;
@@ -2110,10 +2294,12 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
     setCatalog(false);
     setCatalogQuery("");
     setCatalogCategory("");
+    setCatalogSort("default");
   }
   function openCatalog() {
     setCatalogQuery("");
     setCatalogCategory("");
+    setCatalogSort("default");
     setCatalog(true);
   }
   function openSearch() {
@@ -2233,7 +2419,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
         "data-expanded": open || void 0,
         "data-current": isOwner || void 0,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookRow, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookRow, "data-quick": book.id ? "true" : void 0, children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
               "button",
               {
@@ -2250,25 +2436,40 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.bookText, children: [
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.bookLine, children: [
                       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { className: shelf_default.bookName, children: book.name }),
-                      book.lastActiveAt > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-                        "time",
-                        {
-                          className: shelf_default.bookTime,
-                          dateTime: new Date(book.lastActiveAt).toISOString(),
-                          children: formatWhen(t, book.lastActiveAt, now)
-                        }
-                      )
+                      book.pinned && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.pinMark, title: t("shelf.pinned"), role: "img", "aria-label": t("shelf.pinned"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPin, { size: 11 }) })
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { className: shelf_default.bookMeta, children: meta })
                   ] }),
-                  book.pinned && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.pinMark, title: t("shelf.pinned"), children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPin, { size: 12 }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity, copy, compact: true }),
                   showUnread && activity.unread > 0 && activity.running === 0 && activity.waiting === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.unreadDot, title: t("shelf.unread"), role: "img", "aria-label": t("shelf.unread") }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.chevron, "data-open": open || void 0, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconChevron, { size: 14 }) })
+                  book.lastActiveAt > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    "time",
+                    {
+                      className: shelf_default.bookTime,
+                      dateTime: new Date(book.lastActiveAt).toISOString(),
+                      children: formatWhen(t, book.lastActiveAt, now)
+                    }
+                  )
                 ]
               }
             ),
-            book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.bookMenu, children: renderFactorySlot("contextMenu.button", { target: projectMenuTarget(book), label: t("shelf.menu"), size: "row" }) })
+            book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "button",
+              {
+                type: "button",
+                className: shelf_default.bookQuick,
+                title: t("shelf.newSessionIn", { name: book.name }),
+                "aria-label": t("shelf.newSessionIn", { name: book.name }),
+                onClick: () => {
+                  void Promise.resolve(actions.start(book.id)).catch((reason) => {
+                    setError(errorMessage(reason));
+                  });
+                },
+                children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconNewChat, { size: 14 })
+              }
+            ),
+            book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.bookMenu, children: renderFactorySlot("contextMenu.button", { target: projectMenuTarget(book), label: t("shelf.menu"), size: "row" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.chevron, "data-open": open || void 0, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconChevron, { size: 14 }) })
           ] }),
           open && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.bookBody, children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.tocHead, children: [
@@ -2387,15 +2588,52 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
       }
     )
   ] });
-  const catalogBooks = books.filter((book) => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery));
+  const catalogBooks = sortBooks(books.filter((book) => (!catalogCategory || book.category === catalogCategory) && matchBook(book, catalogQuery)), catalogSort);
   const catalogFiltered = catalogQuery.trim() !== "" || catalogCategory !== "";
+  const categoryCounts = /* @__PURE__ */ new Map();
+  for (const book of books) if (book.category) categoryCounts.set(book.category, (categoryCounts.get(book.category) ?? 0) + 1);
+  const hasActivity = totalActivity.running > 0 || totalActivity.waiting > 0;
+  function onCatalogGridKeyDown(event) {
+    const target = event.target instanceof HTMLElement ? event.target.closest("[data-cover-focus]") : null;
+    if (!target) return;
+    const keys = ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    const grid = event.currentTarget;
+    const items = [...grid.querySelectorAll("[data-cover-focus]")];
+    const index = items.indexOf(target);
+    if (index < 0) return;
+    let next = index;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else {
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+      if (event.key === "ArrowLeft" && index % columns === 0) return;
+      if (event.key === "ArrowRight" && (index % columns === columns - 1 || index === items.length - 1)) return;
+      next = index + (event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" ? columns : -columns);
+      if (next < 0 || next >= items.length) return;
+    }
+    event.preventDefault();
+    items[next]?.focus();
+  }
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
     !wide ? rail : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { ref: rootRef, className: shelf_default.shelf, "data-bookshelf": "", "data-wide": "true", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: shelf_default.header, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: shelf_default.heading, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.headingLabel, children: t("shelf.title") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity: totalActivity, copy, compact: true })
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          "button",
+          {
+            type: "button",
+            className: shelf_default.searchTrigger,
+            title: t("shelf.search") + " (/)",
+            "aria-label": t("shelf.search"),
+            "aria-keyshortcuts": "/",
+            onClick: openSearch,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 15 }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: shelf_default.searchTriggerText, children: t("shelf.searchField") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("kbd", { className: shelf_default.kbd, "aria-hidden": "true", children: "/" })
+            ]
+          }
+        ),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: shelf_default.headerActions, children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
             "button",
@@ -2406,18 +2644,6 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
               "aria-label": t("shelf.gallery"),
               onClick: openCatalog,
               children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconGallery, { size: 16 })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            "button",
-            {
-              type: "button",
-              className: shelf_default.iconButton,
-              title: t("shelf.search") + " (/)",
-              "aria-label": t("shelf.search"),
-              "aria-keyshortcuts": "/",
-              onClick: openSearch,
-              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 16 })
             }
           ),
           canAdd && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -2444,6 +2670,7 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
           )
         ] })
       ] }),
+      hasActivity && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: shelf_default.statusStrip, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Activity, { activity: totalActivity, copy }) }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { ref: bindScrollerRef, className: shelf_default.scroll, children: [
         books.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: shelf_default.empty, children: workspaces.phase === "pending" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: shelf_default.message, children: t("shelf.loading") }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: shelf_default.message, children: t("shelf.empty") }),
@@ -2472,92 +2699,144 @@ function Shelf({ wide, expandSidebar, useWorkspaces, useSessions, useSessionStat
         onOpenSession: (session, book) => {
           actions.open(session.id);
           setExpandedKey(book.key);
+          setShowAll(false);
+          setArchives(prefersArchive(book));
           setSearchOpen(false);
         },
         onOpenGallery: () => {
           setSearchOpen(false);
           openCatalog();
-        }
+        },
+        onAddProject: () => {
+          setSearchOpen(false);
+          void beginAdd();
+        },
+        onOpenNative: () => {
+          setSearchOpen(false);
+          toNative();
+        },
+        canAdd
       }
     ),
     catalog && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Modal, { title: t("shelf.gallery"), onClose: closeCatalog, className: overlays_default.catalogDialog, children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("header", { className: overlays_default.dialogHeader, children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { children: [
           t("shelf.gallery"),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: books.filter((book) => book.id).length })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: catalogFiltered ? `${catalogBooks.length} / ${books.length}` : books.length })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: overlays_default.closeButton, "aria-label": t("shelf.close"), onClick: closeCatalog, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 18 }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogTools, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.searchBox, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            "input",
-            {
-              "data-modal-autofocus": true,
-              type: "search",
-              "aria-label": t("shelf.search"),
-              placeholder: t("shelf.gallerySearch"),
-              value: catalogQuery,
-              onChange: (event) => setCatalogQuery(event.target.value),
-              onKeyDown: (event) => {
-                if (event.key === "Enter" && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0]);
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogToolRow, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.searchBox, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconSearch, { size: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "input",
+              {
+                "data-modal-autofocus": true,
+                type: "search",
+                "aria-label": t("shelf.search"),
+                placeholder: t("shelf.gallerySearch"),
+                value: catalogQuery,
+                onChange: (event) => setCatalogQuery(event.target.value),
+                onKeyDown: (event) => {
+                  if (event.key === "Enter" && !event.nativeEvent.isComposing && catalogBooks[0]) choose(catalogBooks[0]);
+                }
               }
-            }
-          ),
-          catalogQuery !== "" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            "button",
-            {
-              type: "button",
-              className: overlays_default.clearSearch,
-              "aria-label": t("shelf.clearSearch"),
-              title: t("shelf.clearSearch"),
-              onClick: () => setCatalogQuery(""),
-              children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 13 })
-            }
-          )
+            ),
+            catalogQuery !== "" && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "button",
+              {
+                type: "button",
+                className: overlays_default.clearSearch,
+                "aria-label": t("shelf.clearSearch"),
+                title: t("shelf.clearSearch"),
+                onClick: () => setCatalogQuery(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconClose, { size: 13 })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.sortWrap, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              "select",
+              {
+                className: overlays_default.sortSelect,
+                "aria-label": t("shelf.sortLabel"),
+                value: catalogSort,
+                onChange: (event) => setCatalogSort(event.target.value),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "default", children: t("shelf.sortDefault") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "recent", children: t("shelf.sortRecent") }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "name", children: t("shelf.sortName") })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconChevronDown, { size: 13, className: overlays_default.sortChevron })
+          ] })
         ] }),
         categories.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.chipRow, role: "group", "aria-label": t("shelf.filterCategory"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
               className: overlays_default.chip,
+              "aria-label": t("shelf.categoryAll"),
               "aria-pressed": catalogCategory === "",
               onClick: () => setCatalogCategory(""),
-              children: t("shelf.categoryAll")
+              children: [
+                t("shelf.categoryAll"),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.chipCount, "aria-hidden": "true", children: books.length })
+              ]
             }
           ),
-          categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
               className: overlays_default.chip,
+              "aria-label": category,
               "aria-pressed": catalogCategory === category,
               onClick: () => setCatalogCategory(category),
-              children: category
+              children: [
+                category,
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.chipCount, "aria-hidden": "true", children: categoryCounts.get(category) ?? 0 })
+              ]
             },
             category
           ))
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.catalogScroll, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.coverGrid, children: [
-          catalogBooks.map((book) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-            "button",
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: overlays_default.coverGrid, onKeyDown: onCatalogGridKeyDown, children: [
+          catalogBooks.map((book) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "div",
             {
-              type: "button",
               className: overlays_default.coverItem,
+              "data-cover-key": book.key,
               "data-current": book.key === ownerKey || void 0,
-              "aria-current": book.key === ownerKey ? "true" : void 0,
-              ...getTriggerProps(projectMenuTarget(book)),
-              "aria-label": book.name,
-              onClick: () => choose(book),
-              children: cover(book)
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: overlays_default.coverOpen,
+                    "data-cover-focus": "",
+                    "aria-label": book.name,
+                    "aria-current": book.key === ownerKey ? "true" : void 0,
+                    ...getTriggerProps(projectMenuTarget(book)),
+                    onClick: () => choose(book),
+                    children: cover(book)
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: overlays_default.coverBadges, style: coverInk(book.color), children: [
+                  book.pinned && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.coverPin, title: t("shelf.pinned"), "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPin, { size: 12 }) }),
+                  book.id && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.coverMenu, children: renderFactorySlot("contextMenu.button", { target: projectMenuTarget(book), label: t("shelf.menu"), size: "row" }) })
+                ] })
+              ]
             },
             book.key
           )),
-          canAdd && !catalogFiltered && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: overlays_default.addBook, "aria-label": t("shelf.add"), onClick: beginAdd, children: [
+          canAdd && !catalogFiltered && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: overlays_default.addBook, "data-cover-focus": "", "aria-label": t("shelf.add"), onClick: beginAdd, children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.addBookMark, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(IconPlus, { size: 26 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("strong", { children: t("shelf.add") }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: overlays_default.addBookHint, children: t("shelf.addHint") })

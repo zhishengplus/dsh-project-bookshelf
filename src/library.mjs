@@ -149,6 +149,19 @@ export function categoryList(books) {
   return [...new Set(books.map(book => book.category).filter(Boolean))]
 }
 
+/** Order the cover wall without losing the pinned books that lead the shelf. */
+export function sortBooks(books, mode = 'default') {
+  if (mode !== 'recent' && mode !== 'name') return books
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+  const compare = mode === 'recent'
+    ? (a, b) => (b.lastActiveAt ?? 0) - (a.lastActiveAt ?? 0) || collator.compare(a.name, b.name)
+    : (a, b) => collator.compare(a.name, b.name)
+  return [
+    ...books.filter(book => book.pinned).sort(compare),
+    ...books.filter(book => !book.pinned).sort(compare),
+  ]
+}
+
 export function matchBook(book, query) {
   const needle = query.trim().toLocaleLowerCase()
   if (!needle) return true
